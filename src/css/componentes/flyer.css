@@ -1,0 +1,66 @@
+/* Flyer de respaldo, para convocatorias sin flyer propio. Dorado es el principal; lima y amarillo son para variar.
+   Todo se mide con el ancho del flyer, así se ve igual en cualquier tamaño */
+.flyer {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  width: 100%;
+  height: 100%;
+  padding: 0 6.9cqw 25.5cqw;
+  overflow: clip;
+  background: linear-gradient(135deg, #aebb4e 14%, #e3dc8c 54%, #f6efc0 86%);
+  color: var(--verde-noche);
+  font-family: var(--titulos);
+}
+
+.flyer--lima {
+  background: var(--lima);
+}
+
+.flyer--amarillo {
+  background: var(--amarillo);
+}
+
+.flyer__ondas {
+  position: absolute;
+  top: -12.5cqw;
+  left: 0;
+  width: 100%;
+  height: 27.3cqw;
+}
+
+.flyer__ondas--abajo {
+  top: auto;
+  bottom: -13.5cqw;
+  transform: rotate(180deg);
+}
+
+.flyer__orquidea {
+  position: absolute;
+  right: -8.3cqw;
+  bottom: 0;
+  width: 41.4cqw;
+  height: auto;
+}
+
+.flyer__tipo {
+  font-size: 5.2cqw;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -.02em;
+}
+
+.flyer__codigo {
+  margin-block: 1.5cqw;
+  font-size: 15.7cqw;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -.05em;
+}
+
+.flyer__logo {
+  width: 27cqw;
+  height: auto;
+}

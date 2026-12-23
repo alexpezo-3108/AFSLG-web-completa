@@ -1,0 +1,21 @@
+<!-- Trampa para robots: una persona no la ve ni la llena. Si "web" llega con texto, el servidor descarta el mensaje -->
+<div class="solo-lectores" aria-hidden="true">
+  <label for="web">No llenes este campo</label>
+  <input id="web" name="web" type="text" tabindex="-1" autocomplete="off">
+</div>
+<div class="formulario__final">
+  <!-- Aparece si el mensaje no se pudo enviar -->
+  <p class="formulario__aviso" role="alert" hidden data-aviso>No pudimos enviar tu mensaje. Inténtalo de nuevo o escríbenos a <a href="mailto:mesadepartes@afslg.org">mesadepartes@afslg.org</a>.</p>
+  <noscript><p class="formulario__aviso">Para usar este formulario, activa JavaScript en tu navegador. También puedes escribirnos a <a href="mailto:mesadepartes@afslg.org">mesadepartes@afslg.org</a>.</p></noscript>
+  <div class="formulario__enviar">
+    <!-- Espacio del reCAPTCHA v2, de 304 × 78. El texto de ejemplo se ve solo en modo de prueba. Ver docs/05-ANTES-DE-PUBLICAR -->
+    <div class="formulario__captcha" data-captcha><p class="formulario__captcha-ejemplo" data-captcha-ejemplo>Espacio para reCAPTCHA</p></div>
+    <button class="boton boton--principal formulario__boton" type="submit" data-enviar>
+      <span data-enviar-texto>{{texto}}</span>
+      <span class="boton__icono">
+        <img class="boton__flecha" src="/assets/iconos/flecha.svg" alt="" width="16" height="14">
+        <span class="formulario__espera"></span>
+      </span>
+    </button>
+  </div>
+</div>

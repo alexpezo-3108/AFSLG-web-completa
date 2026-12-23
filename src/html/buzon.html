@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="es-PE" data-pagina="buzon">
+<head>
+  <title>Buzón de quejas y sugerencias · Asociación Fondo Social La Granja</title>
+  <meta name="description" content="Envía tu queja, sugerencia o felicitación a la Asociación Fondo Social La Granja. Te responderemos en un plazo de 10 días hábiles.">
+  <!-- incluir: parciales/head.html -->
+</head>
+<body class="con-cabecera-clara">
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <!-- incluir: parciales/cabecera.html -->
+  <!-- incluir: parciales/menu-movil.html -->
+  <!-- incluir: parciales/buscador.html -->
+
+  <main id="contenido">
+    <header class="encabezado encabezado--formulario contenedor">
+      <h1 class="titulo-seccion titulo-resorte" data-entrada>Buzón de quejas y sugerencias</h1>
+      <div class="encabezado__bajada sube" data-entrada>
+        <p>Cuéntanos tu queja, sugerencia o felicitación. Te responderemos en un plazo de 10 días hábiles.</p>
+      </div>
+    </header>
+
+    <div class="buzon contenedor">
+      <!-- PENDIENTE antes de publicar: la dirección que recibe los mensajes funciona igual que en contacto.html -->
+      <section class="formulario formulario--buzon" data-formulario data-destino="{{enlaces.formularioBuzon}}" data-prueba="BZ-2026-0000">
+        <form class="formulario__cuerpo" method="post" enctype="multipart/form-data">
+          <header class="formulario__cabeza formulario__cabeza--corta">
+            <h2>Envíanos tu mensaje</h2>
+            <p>Si prefieres, también puedes acercarte a nuestra oficina en Querocoto.</p>
+          </header>
+          <hr class="formulario__linea">
+
+          <fieldset class="paso">
+            <legend class="paso__titulo"><span class="paso__numero">1</span> ¿Qué deseas enviarnos? *</legend>
+            <div class="campo">
+              <div class="opciones">
+                <!-- incluir: parciales/opcion-buzon.html {"valor":"queja","nombre":"Queja","detalle":"Algo no salió bien en la atención o en un proyecto."} -->
+                <!-- incluir: parciales/opcion-buzon.html {"valor":"sugerencia","nombre":"Sugerencia","detalle":"Una idea para mejorar nuestro trabajo en la comunidad."} -->
+                <!-- incluir: parciales/opcion-buzon.html {"valor":"felicitacion","nombre":"Felicitación","detalle":"Reconoce algo que hicimos bien."} -->
+              </div>
+            </div>
+          </fieldset>
+          <hr class="formulario__linea">
+
+          <fieldset class="paso">
+            <legend class="paso__titulo"><span class="paso__numero">2</span> Tu mensaje</legend>
+            <div class="formulario__campos">
+              <div class="campo">
+                <label class="campo__etiqueta" for="mensaje">Mensaje *</label>
+                <textarea class="campo__control campo__control--texto" id="mensaje" name="mensaje" placeholder="Escribe tu mensaje" maxlength="3000" required data-error="Escribe tu mensaje."></textarea>
+              </div>
+              <!-- incluir: parciales/campo.html {"nombre":"comunidad","solo":"lugar","maximo":"80","etiqueta":"Comunidad o centro poblado","tipo":"text","autocompletar":"off","ejemplo":"Ej. Pacopampa","ayuda":"Opcional. Nos ayuda a ubicar tu caso."} -->
+              <div class="campo">
+                <label class="campo__etiqueta" for="adjunto">Adjuntar foto o documento</label>
+                <!-- El campo de archivo cubre toda la zona: así también se puede soltar el archivo encima -->
+                <div class="carga" data-carga>
+                  <input class="carga__control" id="adjunto" name="adjunto" type="file" accept=".jpg,.jpeg,.png,.pdf" aria-describedby="adjunto-detalle">
+                  <span class="carga__icono"><img src="/assets/iconos/subir.svg" alt="" width="22" height="22"></span>
+                  <p class="carga__texto" data-carga-texto>Arrastra tu archivo aquí o <span>selecciónalo</span></p>
+                  <p class="carga__detalle" id="adjunto-detalle" aria-live="polite">
+                    <span data-carga-detalle>JPG, PNG o PDF · máximo 10 MB · opcional</span>
+                    <button class="carga__quitar" type="button" hidden data-carga-quitar>Quitar archivo</button>
+                  </p>
+                </div>
+              </div>
+            </div>
+          </fieldset>
+          <hr class="formulario__linea">
+
+          <fieldset class="paso">
+            <legend class="paso__titulo"><span class="paso__numero">3</span> Tus datos</legend>
+            <div class="formulario__campos">
+              <div class="formulario__fila">
+                <!-- incluir: parciales/campo.html {"nombre":"nombres","solo":"letras","maximo":"80","etiqueta":"Nombres y apellidos *","tipo":"text","autocompletar":"name","ejemplo":"Ej. María Pérez","obligatorio":"required"} -->
+                <!-- incluir: parciales/campo.html {"nombre":"celular","solo":"celular","maximo":"20","etiqueta":"Celular *","tipo":"tel","autocompletar":"tel","ejemplo":"Ej. 987 654 321","obligatorio":"required"} -->
+              </div>
+              <!-- incluir: parciales/campo.html {"nombre":"correo","solo":"correo","maximo":"120","etiqueta":"Correo electrónico","tipo":"email","autocompletar":"email","ejemplo":"Ej. nombre@correo.com","ayuda":"Opcional. Si no tienes correo, te contactaremos a tu celular."} -->
+            </div>
+          </fieldset>
+          <!-- incluir: parciales/campo-acepto.html -->
+          <!-- incluir: parciales/formulario-enviar.html {"texto":"Enviar al buzón"} -->
+        </form>
+
+        <!-- Reemplaza al formulario cuando el mensaje se envió -->
+        <template data-enviado>
+          <div class="enviado">
+            <img class="enviado__dibujo" src="/assets/iconos/enviado.svg" alt="" width="300" height="240">
+            <div class="enviado__texto">
+              <h2 class="titulo-seccion" tabindex="-1" data-enviado-titulo>¡Recibimos tu <span data-tipo></span>!</h2>
+              <p>Gracias, <span data-nombre></span>. Registramos tu <span data-tipo></span> y la revisaremos con atención. Te responderemos en un plazo máximo de 10 días hábiles al correo o celular que nos dejaste.</p>
+            </div>
+            <!-- incluir: parciales/enviado-acciones.html -->
+          </div>
+        </template>
+      </section>
+    </div>
+  </main>
+
+  <!-- incluir: parciales/footer.html -->
+  <!-- incluir: parciales/aviso-cookies.html -->
+</body>
+</html>

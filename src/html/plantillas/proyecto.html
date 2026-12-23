@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es-PE" data-pagina="proyecto">
+<head>
+  <title>{{titulo}} · Asociación Fondo Social La Granja</title>
+  <meta name="description" content="{{objetivo}}">
+  <!-- incluir: parciales/head.html -->
+</head>
+<body class="con-cabecera-clara">
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <!-- incluir: parciales/cabecera.html -->
+  <!-- incluir: parciales/menu-movil.html -->
+  <!-- incluir: parciales/buscador.html -->
+
+  <!-- Los datos salen de src/datos/proyectos.json. Lo que un proyecto no tiene, no aparece -->
+  <main id="contenido">
+    <article>
+      <header class="proyecto__encabezado contenedor">
+        <nav class="migas" aria-label="Ruta de la página">
+          <ol>
+            <li><a href="/">Inicio</a></li>
+            <li><a href="/proyectos">Proyectos</a></li>
+            <li aria-current="page">{{titulo}}</li>
+          </ol>
+        </nav>
+        <div class="proyecto__portada">
+          <div class="proyecto__foto foto"><img {{portada}} alt="{{portadaAlt}}" sizes="(min-width: 1024px) 90vw, 100vw" fetchpriority="high"></div>
+          <div class="proyecto__texto">
+            <p class="proyecto__etiquetas">
+              <span class="etiqueta etiqueta--blanca">{{filtro}}</span>
+              {{etiquetaEstado}}
+            </p>
+            <h1 class="proyecto__titulo titulo-resorte" data-entrada>{{titulo}}</h1>
+          </div>
+        </div>
+      </header>
+
+      <div class="contenedor">
+        <dl class="proyecto__cifras">
+{{cifras}}
+        </dl>
+      </div>
+
+      <div class="proyecto__cuerpo contenedor">
+        <div class="proyecto__bloques">
+{{video}}          <section aria-labelledby="titulo-objetivo">
+            <h2 class="noticia__subtitulo" id="titulo-objetivo">Objetivo</h2>
+            <div class="noticia__parrafos">
+              <p>{{objetivo}}</p>
+            </div>
+          </section>
+          <section aria-labelledby="titulo-hicimos">
+            <h2 class="noticia__subtitulo" id="titulo-hicimos">{{accionesTitulo}}</h2>
+            <ul class="proyecto__acciones">
+{{acciones}}
+            </ul>
+          </section>
+          <section aria-labelledby="titulo-metas">
+            <h2 class="noticia__subtitulo" id="titulo-metas">{{resultadoTitulo}}</h2>
+            <div class="noticia__parrafos">
+              <p>{{resultado}}</p>
+            </div>
+          </section>
+        </div>
+
+        <section class="ficha-tecnica" aria-labelledby="titulo-ficha">
+          <h2 class="ficha-tecnica__titulo" id="titulo-ficha">Ficha técnica</h2>
+          <dl class="ficha-tecnica__datos">
+{{ficha}}
+          </dl>
+        </section>
+      </div>
+
+{{testimonio}}{{galeria}}      <div class="proyecto__compartir contenedor">
+        <!-- incluir: parciales/compartir.html -->
+      </div>
+    </article>
+
+    <!-- incluir: parciales/otros-proyectos.html -->
+
+    <!-- incluir: parciales/cta-mesa-de-partes.html -->
+  </main>
+  <!-- incluir: parciales/visor-galeria.html {"de": "del proyecto"} -->
+  <!-- incluir: parciales/footer.html -->
+  <!-- incluir: parciales/aviso-cookies.html -->
+</body>
+</html>

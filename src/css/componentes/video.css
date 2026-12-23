@@ -1,0 +1,84 @@
+/* Video de YouTube. Primero se ve su foto; el reproductor se carga recién con el clic */
+.video {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: clip;
+  border-radius: var(--radio);
+  background: var(--verde-noche);
+  color: var(--blanco);
+}
+
+.video iframe,
+.video__foto,
+.video__foto > * {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  object-fit: cover;
+}
+
+.video__titulo {
+  position: absolute;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px 36px;
+  background: linear-gradient(rgb(0 0 0 / .65), rgb(0 0 0 / 0));
+  font-size: 14px;
+  letter-spacing: -.01em;
+}
+
+.video__canal {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  background: var(--blanco);
+}
+
+.video__canal img {
+  width: 26px;
+  height: auto;
+}
+
+.video__play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 56px;
+  height: auto;
+  translate: -50% -50%;
+}
+
+.video__sitio {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 4px;
+  background: rgb(23 23 23 / .8);
+  font-size: 13px;
+}
+
+@media (min-width: 1024px) {
+  .video__play {
+    width: 68px;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .video__play {
+    transition: scale .45s var(--curva-resorte);
+  }
+
+  .video:hover .video__play {
+    scale: 1.1;
+  }
+}

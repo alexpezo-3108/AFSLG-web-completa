@@ -1,0 +1,384 @@
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  border-radius: var(--radio-control);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -.01em;
+  white-space: nowrap;
+}
+
+/* Principal: franjas de color en diagonal que avanzan sin parar a la misma velocidad, con grano encima y la flecha en su recuadro.
+   Son dos degradados que se repiten cada --largo, con ángulos distintos para que se crucen. --avanza los corre un largo
+   completo y vuelve a empezar en el mismo dibujo, así no se nota el corte. Los tonos son cercanos entre sí */
+@property --avanza {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+.boton--principal,
+.boton--corto,
+.boton--oscuro::before,
+.fila-documento__boton--descargar::before {
+  --largo: 190px;
+  background:
+    url('/assets/iconos/ruido.png') 0 0 / 100px,
+    url('/assets/iconos/ruido.png') 37px 21px / 100px,
+    repeating-linear-gradient(145deg,
+      transparent var(--avanza),
+      var(--malla-luz) calc(var(--avanza) + var(--largo) * .3),
+      transparent calc(var(--avanza) + var(--largo) * .6),
+      transparent calc(var(--avanza) + var(--largo))),
+    repeating-linear-gradient(122deg,
+      var(--malla-verde) var(--avanza),
+      var(--malla-base) calc(var(--avanza) + var(--largo) * .28),
+      var(--malla-amarillo) calc(var(--avanza) + var(--largo) * .55),
+      var(--malla-base) calc(var(--avanza) + var(--largo) * .8),
+      var(--malla-verde) calc(var(--avanza) + var(--largo)));
+}
+
+.boton--principal,
+.boton--corto {
+  color: var(--verde-noche);
+}
+
+.boton--principal {
+  justify-content: space-between;
+  gap: 16px;
+  padding: 4px 4px 4px 16px;
+}
+
+.boton__icono {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radio-interior);
+  background: var(--blanco);
+}
+
+.boton__flecha {
+  width: 14px;
+  height: auto;
+}
+
+/* Vidrio: sobre fotos */
+.boton--vidrio {
+  padding-inline: 14px;
+  border: 1px solid var(--vidrio-borde);
+  background: rgb(255 255 255 / .14);
+  color: var(--blanco);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+/* Corto: el mismo fondo, sin flecha, como "Contacto" */
+.boton--corto {
+  height: 48px;
+  padding-inline: 22px;
+}
+
+/* Suave: acciones menores sobre fondo claro */
+.boton--suave {
+  gap: 8px;
+  height: 41px;
+  padding-inline: 20px;
+  background: var(--verde-tenue);
+  color: var(--verde-bosque);
+}
+
+/* Borde: segunda opción junto a un botón principal, sobre fondo claro */
+.boton--borde {
+  padding-inline: 16px;
+  border: 1px solid var(--verde-bosque);
+  color: var(--verde-bosque);
+}
+
+@media (min-width: 1024px) {
+  .boton--principal {
+    height: 53px;
+    padding-left: 22px;
+  }
+
+  .boton--principal .boton__icono {
+    width: 45px;
+    height: 45px;
+  }
+
+  .boton--vidrio {
+    height: 53px;
+    padding-inline: 22px;
+    border-color: rgb(255 255 255 / .7);
+    background: var(--vidrio-medio);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .boton--principal,
+  .boton--corto {
+    animation: avanza-boton 2.4s linear infinite;
+  }
+}
+
+@keyframes avanza-boton {
+  to {
+    --avanza: 190px; /* igual que --largo */
+  }
+}
+
+/* Al pasar el mouse solo aparece un resplandor suave alrededor, lima o blanco. La lupa del navbar usa el blanco.
+   Los transparentes (suave, borde, "Ver" y los del visor) no lo llevan: solo oscurecen o aclaran su fondo */
+.boton--principal,
+.boton--corto,
+.boton--vidrio,
+.visor__boton,
+.visor-galeria__flecha,
+.cabecera__buscar {
+  position: relative;
+}
+
+.boton--principal::after,
+.boton--corto::after,
+.boton--vidrio::after,
+.visor-galeria__flecha::after,
+.cabecera__buscar::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 0 26px 2px var(--resplandor);
+  opacity: 0;
+  pointer-events: none;
+  content: '';
+}
+
+.boton--principal,
+.boton--corto {
+  --resplandor: rgb(214 232 60 / .6);
+}
+
+.boton--vidrio,
+.visor-galeria__flecha,
+.cabecera__buscar {
+  --resplandor: rgb(255 255 255 / .4);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .boton--principal::after,
+  .boton--corto::after,
+  .boton--vidrio::after,
+  .visor-galeria__flecha::after,
+  .cabecera__buscar::after {
+    transition: opacity var(--t-medio) var(--curva-entrada);
+  }
+}
+
+@media (hover: hover) {
+  .boton--principal:hover::after,
+  .boton--corto:hover::after,
+  .boton--vidrio:hover::after,
+  .visor-galeria__flecha:hover::after,
+  .cabecera__buscar:hover::after {
+    opacity: 1;
+  }
+}
+
+/* Oscuro: el mesh del principal en verdes, escondido hasta el hover. Entra con un fade, igual que la flecha (pedido de NERD).
+   Lo usan "Ver convocatoria", donde manda la tarjeta entera, y el botón de descargar de los documentos */
+.boton--oscuro,
+.fila-documento__boton--descargar {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background:
+    url('/assets/iconos/ruido.png') 0 0 / 100px,
+    url('/assets/iconos/ruido.png') 37px 21px / 100px,
+    var(--fondo, var(--oscuro-reposo));
+}
+
+.boton--oscuro::before,
+.fila-documento__boton--descargar::before {
+  --malla-base: var(--oscuro-base);
+  --malla-luz: var(--oscuro-luz);
+  --malla-amarillo: var(--oscuro-amarillo);
+  --malla-verde: var(--oscuro-verde);
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  opacity: 0;
+  content: '';
+}
+
+.boton--oscuro {
+  gap: 10px;
+  height: 44px;
+  padding-inline: 20px;
+  color: var(--blanco);
+  font-size: 14px;
+}
+
+/* En reposo el texto está centrado: se corre la mitad de lo que ocupan la flecha y su espacio */
+.boton--oscuro .boton__texto {
+  transform: translateX(13px);
+}
+
+.boton__entrada {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  opacity: 0;
+}
+
+.tarjeta-convocatoria:is(:active, .esta-presionado) .boton--oscuro {
+  --fondo: var(--oscuro-presionado);
+}
+
+.tarjeta-convocatoria:is(:active, .esta-presionado) .boton__texto {
+  transform: none;
+}
+
+.tarjeta-convocatoria:is(:active, .esta-presionado) .boton__entrada {
+  opacity: 1;
+}
+
+.fila-documento__boton--descargar:is(:active, .esta-presionado) {
+  --fondo: var(--oscuro-presionado);
+}
+
+.tarjeta-convocatoria:has(a:focus-visible) .boton--oscuro::after {
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--lima);
+  border-radius: inherit;
+  content: '';
+}
+
+@media (hover: hover) {
+  .tarjeta-convocatoria:not(:active):hover .boton--oscuro::before,
+  .fila-documento__boton--descargar:not(:active):hover::before {
+    opacity: 1;
+  }
+
+  .tarjeta-convocatoria:hover .boton__texto {
+    transform: none;
+  }
+
+  .tarjeta-convocatoria:hover .boton__entrada {
+    opacity: 1;
+  }
+
+  .boton--suave:hover {
+    background: var(--verde-tenue-hover);
+  }
+
+  .boton--borde:hover {
+    background: var(--verde-tenue);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .boton--oscuro::before,
+  .fila-documento__boton--descargar::before {
+    animation: avanza-boton 5s linear infinite paused;
+    transition: opacity var(--t-medio) ease;
+  }
+
+  .boton--oscuro .boton__texto {
+    transition: transform var(--t-medio) var(--curva-entrada);
+  }
+
+  .boton__entrada {
+    transition: opacity var(--t-medio) ease;
+  }
+
+  .tarjeta-convocatoria:hover .boton--oscuro::before,
+  .fila-documento__boton--descargar:hover::before {
+    animation-play-state: running;
+  }
+
+  /* Al presionar responde de inmediato */
+  .tarjeta-convocatoria:is(:active, .esta-presionado) .boton--oscuro::before,
+  .fila-documento__boton--descargar:is(:active, .esta-presionado)::before {
+    transition: none;
+  }
+}
+
+/* Círculo amarillo con flecha. Es un adorno: el enlace es la tarjeta */
+.boton-redondo {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  background: var(--amarillo);
+}
+
+.enlace-circulo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  color: var(--lima);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -.03em;
+}
+
+.enlace-circulo__texto {
+  position: relative;
+}
+
+/* Como la línea del navbar, pero más fina: se dibuja de izquierda a derecha y se recoge más rápido.
+   La flecha crece apenas, cuando la línea ya va llegando a ella */
+.enlace-circulo__texto::after {
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: currentcolor;
+  transform: scaleX(0);
+  transform-origin: 0 0;
+  transition: transform .22s var(--curva-panel);
+  content: '';
+}
+
+.enlace-circulo img {
+  transition: transform .3s var(--curva-entrada);
+}
+
+.enlace-circulo:focus-visible .enlace-circulo__texto::after {
+  transform: scaleX(1);
+}
+
+@media (hover: hover) {
+  .enlace-circulo:hover .enlace-circulo__texto::after {
+    transform: scaleX(1);
+    transition: transform .5s var(--curva-entrada);
+  }
+
+  .enlace-circulo:hover img {
+    transform: scale(1.1);
+    transition: transform .45s var(--curva-resorte) .1s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .enlace-circulo img,
+  .enlace-circulo:hover img,
+  .enlace-circulo__texto::after,
+  .enlace-circulo:hover .enlace-circulo__texto::after {
+    transition: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  .boton-redondo {
+    width: 52px;
+    height: 52px;
+  }
+}

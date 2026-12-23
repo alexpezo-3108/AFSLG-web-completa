@@ -1,0 +1,50 @@
+<dialog class="menu-movil" aria-label="Menú" data-menu>
+  <div class="menu-movil__fondo" data-cerrar-panel></div>
+  <button class="menu-movil__cerrar" type="button" aria-label="Cerrar menú" data-cerrar-panel>
+    <span></span><span></span><span></span>
+  </button>
+  <div class="menu-movil__capa">
+    <div class="menu-movil__ventana">
+      <nav class="menu-movil__lista" aria-label="Menú" data-lenis-prevent>
+        <ul>
+          <li><a class="menu-movil__item" href="/">Inicio</a></li>
+          <li><a class="menu-movil__item" href="/noticias">Noticias</a></li>
+          <li><a class="menu-movil__item" href="/convocatorias">Convocatorias</a></li>
+          <li><a class="menu-movil__item" href="/proyectos">Proyectos</a></li>
+          <li>
+            <details class="menu-movil__documentos">
+              <summary class="menu-movil__item">
+                Documentos
+                <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7l6 6 6-6"/></svg>
+              </summary>
+              <ul>
+                <!-- documentos: menu -->
+                <li><a href="/documentos">Ver todos los documentos</a></li>
+              </ul>
+            </details>
+          </li>
+          <li><a class="menu-movil__item" href="/nosotros">Nosotros</a></li>
+        </ul>
+        <ul class="menu-movil__secundarios">
+          <li><a class="con-diagonal" href="/contacto">Mesa de partes virtual</a></li>
+          <li><a class="con-diagonal" href="{{enlaces.proveedores}}">Proveedores</a></li>
+          <li><a href="/buzon">Quejas y sugerencias</a></li>
+        </ul>
+        <ul class="menu-movil__redes">
+          <li><a href="{{enlaces.facebook}}" target="_blank" rel="noopener"><img src="/assets/iconos/red-facebook-verde.svg" alt="Facebook" width="51" height="51"></a></li>
+          <li><a href="{{enlaces.instagram}}" target="_blank" rel="noopener"><img src="/assets/iconos/red-instagram-verde.svg" alt="Instagram" width="51" height="51"></a></li>
+          <li><a href="{{enlaces.linkedin}}" target="_blank" rel="noopener"><img src="/assets/iconos/red-linkedin-verde.svg" alt="LinkedIn" width="51" height="51"></a></li>
+          <li><a href="{{enlaces.youtube}}" target="_blank" rel="noopener"><img src="/assets/iconos/red-youtube-verde.svg" alt="YouTube" width="51" height="51"></a></li>
+        </ul>
+      </nav>
+      <div class="menu-movil__pie">
+        <a class="boton boton--principal" href="/contacto">
+          Contacto
+          <span class="boton__icono">
+            <img class="boton__flecha" src="/assets/iconos/flecha.svg" alt="" width="16" height="14">
+          </span>
+        </a>
+      </div>
+    </div>
+  </div>
+</dialog>

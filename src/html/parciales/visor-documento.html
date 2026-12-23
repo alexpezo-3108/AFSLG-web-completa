@@ -1,0 +1,23 @@
+<!-- "Ver" en una lista de documentos abre este panel. Lo llena js/modulos/visor-documento.js -->
+<dialog class="panel-visor panel-visor--documento" aria-label="Documento" data-panel-documento>
+  <div class="visor">
+    <div class="visor__barra">
+      <p class="visor__nombre" data-documento-nombre></p>
+      <div class="visor__controles">
+        <p class="visor__numero"><span class="solo-lectores">Página </span><span data-visor-numero>1</span> <span class="visor__barra-inclinada">/</span> <span data-documento-total></span></p>
+        <button class="visor__boton" type="button" aria-label="Alejar" data-visor-alejar><img src="/assets/iconos/visor-alejar.svg" alt="" width="16" height="16"></button>
+        <span class="visor__zoom" aria-live="polite" data-visor-zoom>100%</span>
+        <button class="visor__boton" type="button" aria-label="Acercar" data-visor-acercar><img src="/assets/iconos/visor-acercar.svg" alt="" width="16" height="16"></button>
+      </div>
+      <div class="visor__acciones">
+        <button class="visor__boton visor__boton--icono" type="button" aria-label="Girar" data-visor-girar><img src="/assets/iconos/visor-girar.svg" alt="" width="18" height="18"></button>
+        <button class="visor__boton visor__boton--icono" type="button" aria-label="Imprimir" data-visor-imprimir><img src="/assets/iconos/visor-imprimir.svg" alt="" width="18" height="18"></button>
+        <a class="visor__boton visor__descargar" href="/documentos" download data-documento-descargar><img src="/assets/iconos/visor-descargar.svg" alt="" width="18" height="18"> <span>Descargar</span></a>
+        <button class="visor__boton visor__cerrar" type="button" aria-label="Cerrar documento" data-cerrar-panel><img src="/assets/iconos/visor-cerrar.svg" alt="" width="16" height="16"></button>
+      </div>
+    </div>
+    <div class="visor__area" tabindex="0" role="group" aria-label="Páginas" autofocus data-visor-area>
+      <div class="visor__paginas" data-documento-paginas></div>
+    </div>
+  </div>
+</dialog>

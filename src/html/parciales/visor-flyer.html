@@ -1,0 +1,11 @@
+  <dialog class="visor-flyer" aria-label="Flyer de la convocatoria" data-visor-flyer>
+    <div class="visor-flyer__fondo" data-cerrar-panel></div>
+    <div class="visor-flyer__contenido">
+      <img class="visor-flyer__imagen" src="{{ruta}}" alt="Flyer de la convocatoria" width="{{ancho}}" height="{{alto}}" loading="lazy">
+      <div class="visor-flyer__pie">
+        <span>{{nombre}}</span>
+        <a class="boton boton--vidrio" href="{{ruta}}" download="{{nombre}}">Descargar flyer</a>
+      </div>
+      <button class="visor-flyer__cerrar" type="button" aria-label="Cerrar flyer" data-cerrar-panel><img src="/assets/iconos/visor-cerrar.svg" alt="" width="16" height="16"></button>
+    </div>
+  </dialog>

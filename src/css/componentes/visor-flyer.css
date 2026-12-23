@@ -1,0 +1,152 @@
+/* Flyer de una convocatoria: tarjeta en la página y visor a pantalla completa */
+.tarjeta-flyer {
+  display: grid;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid var(--linea);
+  border-radius: var(--radio);
+  background: var(--blanco);
+}
+
+.tarjeta-flyer > img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radio-control);
+}
+
+/* Convocatoria sin flyer propio: va el de respaldo, sin "Ampliar flyer" */
+.tarjeta-flyer__respaldo {
+  aspect-ratio: 1;
+  overflow: clip;
+  border-radius: var(--radio-control);
+  container-type: inline-size;
+}
+
+@media (hover: hover) {
+  .tarjeta-flyer:hover .boton--suave {
+    background: var(--verde-tenue-hover);
+  }
+}
+
+.visor-flyer {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  padding: 0;
+  overflow: clip;
+  border: 0;
+  background: none;
+  color: var(--blanco);
+}
+
+.visor-flyer::backdrop {
+  background: none;
+}
+
+.visor-flyer__fondo {
+  position: absolute;
+  inset: 0;
+  background: rgb(23 41 28 / .92);
+}
+
+.visor-flyer__contenido {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  padding: 72px 16px 24px;
+  pointer-events: none; /* un clic fuera del flyer llega al fondo y cierra */
+}
+
+.visor-flyer__contenido > * {
+  pointer-events: auto;
+}
+
+.visor-flyer__imagen {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  min-height: 0;
+  max-height: calc(100svh - 210px);
+  border-radius: var(--radio);
+  box-shadow: 0 16px 40px rgb(0 0 0 / .35);
+}
+
+.visor-flyer__pie {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  gap: 16px;
+  font-size: 14px;
+  letter-spacing: -.01em;
+}
+
+.visor-flyer__pie .boton {
+  height: 44px;
+  padding-inline: 20px;
+  border: 0;
+  background: var(--vidrio-medio);
+}
+
+.visor-flyer__cerrar {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  background: var(--vidrio-medio);
+}
+
+/* Aparece y se va con un fade, como el fondo del buscador. Pedido de NERD */
+.visor-flyer__fondo,
+.visor-flyer__contenido {
+  opacity: 0;
+}
+
+.visor-flyer.esta-abierto .visor-flyer__fondo,
+.visor-flyer.esta-abierto .visor-flyer__contenido {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .visor-flyer__fondo,
+  .visor-flyer__contenido {
+    transition: opacity .4s ease-out;
+  }
+
+  .visor-flyer.esta-abierto .visor-flyer__fondo,
+  .visor-flyer.esta-abierto .visor-flyer__contenido {
+    transition-duration: var(--t-medio);
+  }
+}
+
+@media (min-width: 1024px) {
+  .visor-flyer__contenido {
+    padding-top: 24px;
+  }
+
+  .visor-flyer__imagen {
+    max-width: 620px;
+    max-height: calc(100svh - 160px);
+  }
+
+  .visor-flyer__pie {
+    flex-direction: row;
+  }
+
+  .visor-flyer__cerrar {
+    top: 32px;
+    right: 32px;
+    width: 48px;
+    height: 48px;
+  }
+}

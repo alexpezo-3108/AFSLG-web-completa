@@ -1,0 +1,99 @@
+/* Frase de una persona, sobre verde con luz en dos esquinas, diagonales y líneas de marca */
+.testimonio {
+  position: relative;
+  display: grid;
+  gap: 24px;
+  padding: 28px 24px;
+  overflow: clip;
+  border-radius: var(--radio);
+  background:
+    repeating-linear-gradient(135deg, rgb(255 255 255 / .035) 0 1px, transparent 1px 5px),
+    radial-gradient(circle at 82% -12%, rgb(117 132 52 / .5), transparent 320px),
+    radial-gradient(circle at 0 130%, rgb(117 132 52 / .35), transparent 320px),
+    var(--verde-noche);
+  color: var(--blanco);
+}
+
+.testimonio__lineas {
+  position: absolute;
+  right: -66px;
+  bottom: -112px;
+  display: none;
+  width: 737px;
+  max-width: none;
+  height: auto;
+  opacity: .5;
+  transform: scaleY(-1);
+  pointer-events: none;
+}
+
+.testimonio__lineas--arriba {
+  top: -123px;
+  right: auto;
+  bottom: auto;
+  left: -592px;
+  display: block;
+  transform: scaleX(-1);
+}
+
+.testimonio__foto {
+  width: 64px;
+  height: 64px;
+  overflow: clip;
+  border-radius: 999px;
+}
+
+.testimonio__foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.testimonio__cita {
+  position: relative;
+}
+
+.testimonio blockquote {
+  font-family: var(--titulos);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.32;
+  letter-spacing: -.02em;
+}
+
+.testimonio figcaption {
+  margin-top: 20px;
+  font-size: 13px;
+  letter-spacing: -.01em;
+}
+
+.testimonio__nombre {
+  display: block;
+  color: var(--lima);
+  font-size: 16px;
+}
+
+@media (min-width: 1024px) {
+  .testimonio {
+    grid-template-columns: 140px 1fr;
+    gap: 48px;
+    align-items: center;
+    min-height: 296px;
+    padding: 56px 64px;
+  }
+
+  .testimonio__lineas {
+    display: block;
+  }
+
+  .testimonio__foto {
+    width: 140px;
+    height: 140px;
+  }
+
+  .testimonio blockquote {
+    max-width: 925px;
+    font-size: 32px;
+    line-height: 1.25;
+  }
+}

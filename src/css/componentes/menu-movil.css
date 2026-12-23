@@ -1,0 +1,240 @@
+.menu-movil {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  padding: 0;
+  overflow: clip;
+  border: 0;
+  background: none;
+  color: var(--verde-noche);
+}
+
+.menu-movil::backdrop {
+  background: none;
+}
+
+.menu-movil__fondo {
+  position: absolute;
+  inset: 0;
+  background: rgb(23 51 31 / .5);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+}
+
+.menu-movil__capa {
+  position: absolute;
+  inset: 0 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  width: 100%;
+  max-width: 440px;
+  padding: 72px 12px 12px;
+  pointer-events: none;
+}
+
+.menu-movil__capa > * {
+  pointer-events: auto;
+}
+
+/* Todo entra con un fade y, además, el menú baja un poco desde arriba. Salen igual */
+.menu-movil__fondo,
+.menu-movil__capa {
+  opacity: 0;
+  transition: opacity .3s ease-out, transform .3s var(--curva-panel);
+}
+
+.menu-movil__capa {
+  transform: translateY(-48px);
+}
+
+.menu-movil.esta-abierto .menu-movil__fondo,
+.menu-movil.esta-abierto .menu-movil__capa {
+  opacity: 1;
+  transform: none;
+  transition-duration: .4s, var(--t-medio);
+  transition-timing-function: ease-out, var(--curva-entrada);
+}
+
+/* Es el mismo botón del navbar: nace encima de él y sus tres líneas giran hasta formar la X.
+   menu-movil.js le da su lugar y su color de partida */
+.menu-movil__cerrar {
+  position: absolute;
+  z-index: 1;
+  top: var(--boton-arriba, 14px);
+  right: var(--boton-derecha, 12px);
+  display: grid;
+  align-content: center;
+  justify-content: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radio-control);
+  background: var(--boton-fondo, transparent);
+  transition: background-color .3s var(--curva-panel);
+}
+
+/* Mientras está abierto, las líneas del navbar no se ven detrás de las que giran */
+html:has(.menu-movil[open]) .cabecera__menu span {
+  visibility: hidden;
+}
+
+.menu-movil__cerrar span {
+  width: 22px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--blanco);
+  transition: transform .3s var(--curva-panel), background-color .3s var(--curva-panel);
+}
+
+.menu-movil.esta-abierto .menu-movil__cerrar {
+  background: var(--blanco);
+  transition-duration: .4s;
+}
+
+.menu-movil.esta-abierto .menu-movil__cerrar span {
+  background: var(--verde-noche);
+  transition-duration: .4s;
+}
+
+.menu-movil.esta-abierto .menu-movil__cerrar span:first-child {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.menu-movil.esta-abierto .menu-movil__cerrar span:nth-child(2) {
+  transform: scaleX(0);
+}
+
+.menu-movil.esta-abierto .menu-movil__cerrar span:last-child {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+.menu-movil__ventana {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 0;
+  max-height: 712px;
+  overflow: clip;
+  border-radius: 16px;
+  background: var(--blanco);
+  box-shadow: 0 12px 32px rgb(0 0 0 / .3);
+}
+
+.menu-movil__lista {
+  flex: 1;
+  min-height: 0;
+  padding-block: 8px;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+}
+
+.menu-movil__lista :focus-visible {
+  outline-offset: -3px;
+}
+
+.menu-movil__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 50px;
+  padding-inline: 20px;
+  font-family: var(--titulos);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -.03em;
+}
+
+.menu-movil__lista li + li > .menu-movil__item,
+.menu-movil__documentos,
+.menu-movil__secundarios {
+  border-top: 1px solid var(--linea);
+}
+
+.menu-movil__documentos summary {
+  color: inherit;
+  list-style: none;
+  cursor: pointer;
+}
+
+.menu-movil__documentos summary::-webkit-details-marker {
+  display: none;
+}
+
+.menu-movil__documentos summary svg {
+  color: var(--verde-bosque);
+}
+
+.menu-movil__documentos[open]:not(.esta-cerrando) summary {
+  background: var(--verde-bosque);
+  color: var(--blanco);
+}
+
+.menu-movil__documentos[open]:not(.esta-cerrando) summary svg {
+  color: var(--lima);
+  transform: scaleY(-1);
+}
+
+.menu-movil__documentos ul {
+  background: var(--gris-suave);
+}
+
+.menu-movil__documentos li a,
+.menu-movil__secundarios a {
+  display: flex;
+  align-items: center;
+  height: 48px;
+  padding-inline: 20px;
+  letter-spacing: -.02em;
+}
+
+.menu-movil__documentos li a {
+  height: 50px;
+  padding-left: 32px;
+}
+
+.menu-movil__documentos li:last-child a {
+  color: var(--verde-bosque);
+}
+
+.menu-movil__secundarios {
+  padding-block: 16px;
+  color: var(--gris-texto);
+}
+
+.menu-movil__redes {
+  display: flex;
+  gap: 4px;
+  padding: 12px 16px 4px;
+  border-top: 1px solid var(--linea);
+}
+
+.menu-movil__pie {
+  padding: 12px 16px 16px;
+  border-top: 1px solid var(--linea);
+  background: var(--crema-suave);
+}
+
+.menu-movil__pie .boton {
+  width: 100%;
+}
+
+/* Al desplegarse Documentos, lo que sigue baja por encima de su lista */
+.menu-movil__lista > ul > li,
+.menu-movil__secundarios,
+.menu-movil__redes {
+  background: var(--blanco);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-movil__fondo,
+  .menu-movil__capa,
+  .menu-movil .menu-movil__cerrar,
+  .menu-movil .menu-movil__cerrar span {
+    transition: none;
+  }
+}

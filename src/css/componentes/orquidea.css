@@ -1,0 +1,36 @@
+/* Orquídea con grosor: blanca en Misión del Inicio y con los colores del logo en Nosotros.
+   Su contenedor lleva el ancho y perspective. --giro la hace girar.
+   Grosor: orquidea.js apila copias de la silueta entre el frente y el reverso, a .4px una de otra */
+.orquidea {
+  position: relative;
+  transform-style: preserve-3d;
+  transform: rotateY(var(--giro, 0deg));
+}
+
+.orquidea > * {
+  transform: translateZ(calc(var(--z, 12) * .4px));
+}
+
+.orquidea__capa {
+  position: absolute;
+  inset: 0;
+  background: url('/assets/logos/orquidea-canto.webp') 0 0 / 100% 100%;
+}
+
+.orquidea__capa--reverso {
+  background-image: url('/assets/logos/orquidea-frente.webp');
+}
+
+.orquidea--color .orquidea__capa {
+  background-image: url('/assets/logos/orquidea-color-canto.webp');
+}
+
+.orquidea--color .orquidea__capa--reverso {
+  background-image: url('/assets/logos/orquidea-color-frente.webp');
+}
+
+/* Con clic da una vuelta (orquidea.js) */
+.es-girable {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}

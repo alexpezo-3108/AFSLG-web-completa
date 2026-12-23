@@ -1,0 +1,722 @@
+[
+  {
+    "slug": "riego-la-iraca",
+    "titulo": "Riego tecnificado en La Iraca",
+    "filtro": "Productivo",
+    "estado": "Culminado",
+    "tarjeta": "La Iraca · 2026",
+    "estadoNota": "Obra ejecutada al 100 %",
+    "bajada": "Ocho sistemas de riego por aspersión permitirán irrigar 82,63 hectáreas en beneficio de 188 productores.",
+    "cifras": [
+      [
+        "Inversión",
+        "S/ 8 348 073"
+      ],
+      [
+        "Beneficiarios",
+        "188 productores"
+      ],
+      [
+        "Ubicación",
+        "La Iraca"
+      ],
+      [
+        "Año",
+        "2026"
+      ]
+    ],
+    "ficha": [
+      {
+        "nombre": "Culminación",
+        "valor": "24 nov 2026",
+        "icono": "periodo",
+        "nota": "Fin de la obra"
+      },
+      {
+        "nombre": "Ubicación",
+        "valor": "La Iraca",
+        "icono": "comunidades",
+        "nota": "Centro poblado La Granja"
+      },
+      {
+        "nombre": "Enfoque",
+        "valor": "Productivo",
+        "icono": "enfoque",
+        "nota": "Generación de oportunidades"
+      }
+    ],
+    "objetivo": "Fortalecer la actividad agropecuaria y contribuir al desarrollo económico de las familias beneficiarias de La Iraca.",
+    "acciones": {
+      "titulo": "Qué hicimos",
+      "puntos": [
+        "Construimos seis captaciones, 17,59 km de líneas de conducción y ocho reservorios para 4160 m³ de agua.",
+        "Instalamos ocho sistemas de riego tecnificado por aspersión.",
+        "Incluimos asistencia técnica integral para la sostenibilidad del proyecto.",
+        "Generamos 21 800 jornales de trabajo, de mano de obra calificada y no calificada."
+      ]
+    },
+    "resultado": {
+      "titulo": "Metas logradas",
+      "texto": "Los sistemas permitirán irrigar 82,63 hectáreas de terrenos productivos, en beneficio directo de 188 productores."
+    },
+    "carpeta": "03-riego-la-iraca",
+    "fotos": [
+      {
+        "archivo": "portada",
+        "alt": "Vista aérea de un reservorio de agua en una ladera, con un grupo de personas reunido al fondo",
+        "ancho": 1920,
+        "alto": 1440
+      },
+      {
+        "archivo": "01",
+        "alt": "Grupo de personas reunido junto a un reservorio, visto desde el aire",
+        "ancho": 1600,
+        "alto": 1200
+      },
+      {
+        "archivo": "02",
+        "alt": "Reservorio de agua cercado, visto desde el aire",
+        "ancho": 1600,
+        "alto": 1200
+      },
+      {
+        "archivo": "03",
+        "alt": "Reservorio de agua al pie de un cerro, con un grupo de personas a un lado",
+        "ancho": 1600,
+        "alto": 1200
+      },
+      {
+        "archivo": "04",
+        "alt": "Grupo de personas saluda en un campo verde, frente a los cerros",
+        "ancho": 1600,
+        "alto": 1067
+      },
+      {
+        "archivo": "05",
+        "alt": "Foto grupal de personas con cascos y chalecos, entre árboles",
+        "ancho": 1600,
+        "alto": 1067
+      },
+      {
+        "archivo": "06",
+        "alt": "Tres personas observan en el campo durante una visita",
+        "ancho": 1600,
+        "alto": 1067
+      }
+    ]
+  },
+  {
+    "slug": "ganaderia-la-iraca",
+    "titulo": "Ganadería y producción lechera en La Iraca",
+    "filtro": "Productivo",
+    "estado": "En ejecución",
+    "tarjeta": "La Iraca · En ejecución",
+    "cifras": [
+      [
+        "Inversión",
+        "Más de S/ 5,4 millones"
+      ],
+      [
+        "Beneficiarios",
+        "206 familias"
+      ],
+      [
+        "Ubicación",
+        "La Iraca"
+      ]
+    ],
+    "ficha": [
+      {
+        "nombre": "Culminación prevista",
+        "valor": "30 abr 2027",
+        "icono": "periodo"
+      },
+      {
+        "nombre": "Ubicación",
+        "valor": "La Iraca",
+        "icono": "comunidades",
+        "nota": "Centro poblado La Granja"
+      },
+      {
+        "nombre": "Enfoque",
+        "valor": "Productivo",
+        "icono": "enfoque"
+      }
+    ],
+    "objetivo": "Fortalecer la cadena productiva de la leche, mejorar la productividad ganadera y contribuir al desarrollo económico de las familias beneficiarias.",
+    "acciones": {
+      "titulo": "Qué estamos haciendo",
+      "puntos": [
+        "Instalación de 99,84 hectáreas de pastos mejorados.",
+        "Transferencia de embriones en 72 ejemplares de ganado vacuno.",
+        "Compra de kits e insumos de sanidad animal.",
+        "Asistencia técnica especializada a los productores locales."
+      ]
+    },
+    "resultado": {
+      "titulo": "Metas",
+      "texto": "Mejorar la genética del ganado, fortalecer las capacidades técnicas de los productores y aumentar la producción lechera y los ingresos de 206 familias."
+    },
+    "carpeta": "06-ganaderia-la-iraca",
+    "fotos": [
+      {
+        "archivo": "portada",
+        "alt": "Vaca marrón y blanca amamanta a su ternero en un pastizal",
+        "ancho": 1920,
+        "alto": 1440
+      },
+      {
+        "archivo": "01",
+        "alt": "Dos hombres sujetan a un ternero en una ladera con pasto alto",
+        "ancho": 1600,
+        "alto": 882
+      },
+      {
+        "archivo": "02",
+        "alt": "Vaca negra y su ternero en una ladera, con montañas al fondo",
+        "ancho": 1600,
+        "alto": 882
+      },
+      {
+        "archivo": "03",
+        "alt": "Un hombre con overol acompaña a una vaca echada junto a su cría recién nacida",
+        "ancho": 1448,
+        "alto": 1086
+      },
+      {
+        "archivo": "04",
+        "alt": "Ternero marrón y blanco junto a una vaca en un pastizal",
+        "ancho": 1600,
+        "alto": 900
+      },
+      {
+        "archivo": "05",
+        "alt": "Un hombre lleva a un ternero con una soga en un campo verde",
+        "ancho": 1600,
+        "alto": 1200
+      }
+    ]
+  },
+  {
+    "slug": "becas-inspira",
+    "titulo": "Programa Becas Inspira",
+    "filtro": "Educación",
+    "estado": "En ejecución",
+    "tarjeta": "Querocoto · En ejecución",
+    "cifras": [
+      [
+        "Inversión prevista",
+        "S/ 4,1 millones"
+      ],
+      [
+        "Beneficiarios",
+        "65 jóvenes"
+      ],
+      [
+        "Ubicación",
+        "Querocoto"
+      ]
+    ],
+    "ficha": [
+      {
+        "nombre": "Periodo",
+        "valor": "Agosto de 2025 – julio de 2032",
+        "icono": "periodo"
+      },
+      {
+        "nombre": "Ubicación",
+        "valor": "Querocoto",
+        "icono": "comunidades"
+      },
+      {
+        "nombre": "Enfoque",
+        "valor": "Educación",
+        "icono": "enfoque"
+      }
+    ],
+    "objetivo": "Dar a los jóvenes de Querocoto mayores oportunidades para acceder, permanecer y culminar estudios superiores técnicos y universitarios.",
+    "acciones": {
+      "titulo": "Modalidades",
+      "puntos": [
+        "Becas Inicio: para estudiantes que terminan la secundaria hasta el quinto puesto en el orden de mérito.",
+        "Becas Continuidad: para jóvenes que ingresaron a instituciones públicas de educación superior y mantienen un promedio ponderado por ciclo de 12 o más.",
+        "Apoyo a carreras técnicas de hasta tres años y universitarias de hasta siete."
+      ]
+    },
+    "resultado": {
+      "titulo": "Avances",
+      "texto": "Becas Inicio ha beneficiado a 38 jóvenes de la promoción 2025 y 27 de la promoción 2026. Estudian en la Universidad Señor de Sipán, la Universidad Tecnológica del Perú, CETEMIN, SENATI y Valle Grande."
+    },
+    "carpeta": "07-becas-inspira",
+    "fotos": [
+      {
+        "archivo": "portada",
+        "alt": "Foto grupal de jóvenes con cajas de laptops, junto a sus familias y al equipo",
+        "ancho": 1920,
+        "alto": 1080
+      },
+      {
+        "archivo": "01",
+        "alt": "Jóvenes de pie con las cajas de sus laptops",
+        "ancho": 1600,
+        "alto": 1067
+      },
+      {
+        "archivo": "02",
+        "alt": "Fila de jóvenes con las cajas de sus laptops",
+        "ancho": 1600,
+        "alto": 1067
+      },
+      {
+        "archivo": "03",
+        "alt": "Un hombre habla con un micrófono junto al cartel de la Asociación Fondo Social La Granja",
+        "ancho": 1600,
+        "alto": 1067
+      },
+      {
+        "archivo": "04",
+        "alt": "Una mujer habla con un micrófono junto al cartel de la Asociación Fondo Social La Granja",
+        "ancho": 1600,
+        "alto": 1067
+      },
+      {
+        "archivo": "05",
+        "alt": "Jóvenes sonríen con las cajas de sus laptops",
+        "ancho": 1600,
+        "alto": 1067
+      },
+      {
+        "archivo": "06",
+        "alt": "Público sentado durante la ceremonia",
+        "ancho": 1600,
+        "alto": 1067
+      },
+      {
+        "archivo": "07",
+        "alt": "Una laptop sobre cajas, junto al cartel de la Asociación Fondo Social La Granja",
+        "ancho": 1600,
+        "alto": 1067
+      }
+    ]
+  },
+  {
+    "slug": "kits-escolares",
+    "titulo": "Kits escolares y materiales educativos",
+    "filtro": "Educación",
+    "estado": "Culminado",
+    "tarjeta": "Querocoto · 2026",
+    "cifras": [
+      [
+        "Inversión",
+        "S/ 687 040"
+      ],
+      [
+        "Beneficiarios",
+        "2100 estudiantes"
+      ],
+      [
+        "Ubicación",
+        "Querocoto"
+      ],
+      [
+        "Año",
+        "2026"
+      ]
+    ],
+    "ficha": [
+      {
+        "nombre": "Culminación",
+        "valor": "abr 2026",
+        "icono": "periodo"
+      },
+      {
+        "nombre": "Ubicación",
+        "valor": "Querocoto",
+        "icono": "comunidades"
+      },
+      {
+        "nombre": "Enfoque",
+        "valor": "Educación",
+        "icono": "enfoque"
+      }
+    ],
+    "objetivo": "Mejorar las condiciones de enseñanza y aprendizaje de niñas, niños y adolescentes del distrito de Querocoto.",
+    "acciones": {
+      "titulo": "Qué hicimos",
+      "puntos": [
+        "Entregamos kits a los estudiantes: mochilas, cuadernos, lápices, colores, cartucheras y otros útiles, según cada nivel.",
+        "Entregamos materiales a las instituciones educativas: recursos didácticos, juegos educativos y materiales de escritorio."
+      ]
+    },
+    "resultado": {
+      "titulo": "Metas logradas",
+      "texto": "2100 estudiantes de 68 instituciones educativas de inicial, primaria y secundaria recibieron el apoyo, que reduce la carga económica de sus familias."
+    },
+    "carpeta": "08-kits-escolares",
+    "fotos": [
+      {
+        "archivo": "portada",
+        "alt": "Estudiantes con mochilas y bolsas de útiles en un campo deportivo",
+        "ancho": 1280,
+        "alto": 960
+      },
+      {
+        "archivo": "01",
+        "alt": "Estudiantes y docentes con sus mochilas, sentados en unas graderías",
+        "ancho": 1600,
+        "alto": 720
+      },
+      {
+        "archivo": "02",
+        "alt": "Niñas y niños de inicial muestran sus mochilas de colores",
+        "ancho": 1280,
+        "alto": 960
+      },
+      {
+        "archivo": "03",
+        "alt": "Cinco estudiantes con bolsas de útiles en el patio de su colegio",
+        "ancho": 960,
+        "alto": 1280
+      },
+      {
+        "archivo": "04",
+        "alt": "Niñas y niños de espaldas con sus mochilas, frente a los cerros",
+        "ancho": 1600,
+        "alto": 1200
+      },
+      {
+        "archivo": "05",
+        "alt": "Estudiantes y adultos con los materiales entregados en un aula",
+        "ancho": 1600,
+        "alto": 1200
+      },
+      {
+        "archivo": "06",
+        "alt": "Una mujer y un niño sentados en el campo junto a una mochila",
+        "ancho": 960,
+        "alto": 1280
+      }
+    ]
+  },
+  {
+    "slug": "cocina-comedor-ciro-guevara",
+    "titulo": "Cocina y comedor escolar en la I.E. Ciro Guevara Pérez",
+    "filtro": "Educación",
+    "estado": "Culminado",
+    "tarjeta": "La Granja · 2026",
+    "cifras": [
+      [
+        "Inversión",
+        "S/ 1 153 741"
+      ],
+      [
+        "Beneficiarios",
+        "127 estudiantes"
+      ],
+      [
+        "Ubicación",
+        "La Granja"
+      ],
+      [
+        "Año",
+        "2026"
+      ]
+    ],
+    "ficha": [
+      {
+        "nombre": "Fecha",
+        "valor": "18 feb 2026",
+        "icono": "periodo"
+      },
+      {
+        "nombre": "Ubicación",
+        "valor": "La Granja",
+        "icono": "comunidades"
+      },
+      {
+        "nombre": "Enfoque",
+        "valor": "Educación",
+        "icono": "enfoque"
+      }
+    ],
+    "objetivo": "Mejorar el servicio de alimentación escolar con espacios adecuados, seguros y funcionales.",
+    "acciones": {
+      "titulo": "Qué hicimos",
+      "puntos": [
+        "Construimos un módulo de cocina.",
+        "Construimos un módulo de comedor y aula de usos múltiples (SUM).",
+        "El amoblamiento de ambos módulos está en marcha."
+      ]
+    },
+    "resultado": {
+      "titulo": "Metas logradas",
+      "texto": "Los dos módulos están culminados y benefician directamente a 127 estudiantes."
+    },
+    "carpeta": "01-alimentacion-escolar",
+    "fotos": [
+      {
+        "archivo": "portada",
+        "alt": "Grupo de personas saluda delante de la cocina y el comedor del colegio",
+        "ancho": 1920,
+        "alto": 1280
+      },
+      {
+        "archivo": "01",
+        "alt": "Trabajadores colocan el techo rojo del módulo, visto desde el aire",
+        "ancho": 1600,
+        "alto": 900
+      },
+      {
+        "archivo": "02",
+        "alt": "Interior del comedor con mesas y sillas de madera",
+        "ancho": 1600,
+        "alto": 1067
+      },
+      {
+        "archivo": "03",
+        "alt": "Foto grupal de estudiantes y adultos dentro del comedor",
+        "ancho": 1600,
+        "alto": 1152
+      },
+      {
+        "archivo": "04",
+        "alt": "Cocina con campana, hornillas y ollas grandes",
+        "ancho": 1600,
+        "alto": 1067
+      },
+      {
+        "archivo": "05",
+        "alt": "Ollas grandes sobre las hornillas de la cocina",
+        "ancho": 1600,
+        "alto": 1067
+      },
+      {
+        "archivo": "06",
+        "alt": "Un hombre habla con un micrófono dentro del comedor",
+        "ancho": 1600,
+        "alto": 1067
+      },
+      {
+        "archivo": "07",
+        "alt": "Estudiantes con trajes típicos bailan en el comedor ante el público",
+        "ancho": 1600,
+        "alto": 1067
+      }
+    ]
+  },
+  {
+    "slug": "instituto-tecnologico-querocoto",
+    "titulo": "Módulos prefabricados del Instituto Tecnológico de Querocoto",
+    "filtro": "Educación",
+    "estado": "Culminado y liquidado",
+    "tarjeta": "Querocoto · 2026",
+    "cifras": [
+      [
+        "Beneficiarios",
+        "116 estudiantes y docentes"
+      ],
+      [
+        "Ubicación",
+        "Querocoto"
+      ],
+      [
+        "Año",
+        "2026"
+      ]
+    ],
+    "ficha": [
+      {
+        "nombre": "Culminación",
+        "valor": "16 ene 2026",
+        "icono": "periodo"
+      },
+      {
+        "nombre": "Ubicación",
+        "valor": "Querocoto",
+        "icono": "comunidades"
+      },
+      {
+        "nombre": "Enfoque",
+        "valor": "Educación",
+        "icono": "enfoque"
+      }
+    ],
+    "objetivo": "Mejorar las condiciones de enseñanza y aprendizaje de los estudiantes del Instituto de Educación Superior Tecnológico Público Querocoto.",
+    "acciones": {
+      "titulo": "Qué hicimos",
+      "puntos": [
+        "Construimos dos módulos prefabricados con estructura metálica.",
+        "Habilitamos tres aulas, un laboratorio, un almacén y servicios higiénicos."
+      ]
+    },
+    "resultado": {
+      "titulo": "Metas logradas",
+      "texto": "116 estudiantes y docentes cuentan con mejores espacios para la formación técnica profesional."
+    },
+    "carpeta": "04-instituto-querocoto",
+    "fotos": [
+      {
+        "archivo": "portada",
+        "alt": "Dos módulos blancos de techo rojo, con un grupo de personas delante",
+        "ancho": 1920,
+        "alto": 1080
+      },
+      {
+        "archivo": "01",
+        "alt": "Los dos módulos de techo rojo vistos desde el aire, junto a un tractor",
+        "ancho": 1600,
+        "alto": 900
+      },
+      {
+        "archivo": "02",
+        "alt": "Vista aérea de los módulos entre campos verdes y viveros",
+        "ancho": 1600,
+        "alto": 900
+      }
+    ]
+  },
+  {
+    "slug": "puentes-pariamarca",
+    "titulo": "Cinco puentes peatonales en Pariamarca",
+    "filtro": "Infraestructura",
+    "estado": "Culminado y liquidado",
+    "tarjeta": "Pariamarca · 2025",
+    "cifras": [
+      [
+        "Inversión",
+        "S/ 460 578"
+      ],
+      [
+        "Beneficiarios",
+        "1236 habitantes"
+      ],
+      [
+        "Ubicación",
+        "Pariamarca"
+      ],
+      [
+        "Año",
+        "2025"
+      ]
+    ],
+    "ficha": [
+      {
+        "nombre": "Fecha",
+        "valor": "10 nov 2025",
+        "icono": "periodo"
+      },
+      {
+        "nombre": "Ubicación",
+        "valor": "Pariamarca",
+        "icono": "comunidades"
+      },
+      {
+        "nombre": "Enfoque",
+        "valor": "Infraestructura",
+        "icono": "enfoque"
+      }
+    ],
+    "objetivo": "Mejorar el tránsito, la conexión y la seguridad de los habitantes de Pariamarca.",
+    "acciones": {
+      "titulo": "Qué hicimos",
+      "puntos": [
+        "Construimos cinco puentes peatonales de madera."
+      ]
+    },
+    "resultado": {
+      "titulo": "Metas logradas",
+      "texto": "1236 habitantes se desplazan con menos riesgos y acceden mejor a los servicios básicos y a sus actividades educativas, económicas y sociales."
+    },
+    "carpeta": "02-puentes-pariamarca",
+    "fotos": [
+      {
+        "archivo": "portada",
+        "alt": "Grupo de personas en un puente peatonal de madera con techo rojo",
+        "ancho": 1920,
+        "alto": 1303
+      },
+      {
+        "archivo": "01",
+        "alt": "Personas a la entrada de un puente de madera techado",
+        "ancho": 1600,
+        "alto": 1086
+      },
+      {
+        "archivo": "02",
+        "alt": "Puente de techo rojo sobre una quebrada, con un grupo de personas al lado",
+        "ancho": 1600,
+        "alto": 1086
+      },
+      {
+        "archivo": "03",
+        "alt": "Grupo de personas en el camino, junto a un puente de techo rojo",
+        "ancho": 1600,
+        "alto": 1086
+      }
+    ]
+  },
+  {
+    "slug": "centro-salud-querocoto",
+    "titulo": "Módulo prefabricado del Centro de Salud de Querocoto",
+    "filtro": "Infraestructura",
+    "estado": "Culminado y liquidado",
+    "tarjeta": "Querocoto · 2024",
+    "cifras": [
+      [
+        "Inversión",
+        "Más de S/ 570 000"
+      ],
+      [
+        "Beneficiarios",
+        "8500 habitantes (aprox.)"
+      ],
+      [
+        "Ubicación",
+        "Querocoto"
+      ],
+      [
+        "Año",
+        "2024"
+      ]
+    ],
+    "ficha": [
+      {
+        "nombre": "Culminación",
+        "valor": "30 ago 2024",
+        "icono": "periodo"
+      },
+      {
+        "nombre": "Ubicación",
+        "valor": "Querocoto",
+        "icono": "comunidades"
+      },
+      {
+        "nombre": "Enfoque",
+        "valor": "Infraestructura",
+        "icono": "enfoque"
+      }
+    ],
+    "objetivo": "Ampliar la capacidad operativa del Centro de Salud de Querocoto, de categoría I-3, y mejorar la atención a la población.",
+    "acciones": {
+      "titulo": "Qué hicimos",
+      "puntos": [
+        "Construimos seis ambientes: consultorio médico, psicología, tópico de emergencias, observación de emergencias, atención diferenciada y gerencia.",
+        "Implementamos sistemas de agua y saneamiento e instalaciones eléctricas.",
+        "Instalamos conectividad y videovigilancia."
+      ]
+    },
+    "resultado": {
+      "titulo": "Metas logradas",
+      "texto": "Cerca de 8500 habitantes de Querocoto y sus caseríos acceden a servicios de salud en mejores condiciones."
+    },
+    "carpeta": "05-centro-salud-querocoto",
+    "fotos": [
+      {
+        "archivo": "portada",
+        "alt": "Vista aérea del centro de salud de Querocoto, con un grupo de personas en la entrada",
+        "ancho": 1920,
+        "alto": 1280
+      }
+    ]
+  }
+]

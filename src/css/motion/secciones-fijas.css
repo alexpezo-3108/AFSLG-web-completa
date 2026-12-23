@@ -1,0 +1,258 @@
+/*
+  Secciones que se quedan quietas mientras el scroll mueve lo de adentro. Solo en laptop.
+  --p va de 0 a 1 en toda la sección y la pone secciones-fijas.js.
+  Cada etapa sale de clamp(0, (--p - inicio) / duración, 1).
+*/
+.con-movimiento .fija {
+  --p: 0;
+  --llega: 0;
+}
+
+/* Orquídea de Misión: baja con el scroll desde el borde de arriba de la sección hasta quedar sobre la frase.
+   --b cuenta en alturas de pantalla. En móvil, la sección no se queda quieta y termina antes */
+.con-movimiento .mision__orquidea {
+  --b: clamp(0, (var(--llega) - .3) / .5, 1);
+  --baja: calc(var(--b) * var(--b) * (3 - 2 * var(--b)));
+  transform: translateY(calc((1 - var(--baja)) * (60px - 50cqh)));
+}
+
+/* Da una vuelta completa mientras baja y termina de frente */
+.con-movimiento .orquidea {
+  --giro: calc(var(--baja) * 360deg - 360deg);
+}
+
+.con-movimiento .mision__velo {
+  container-type: size;
+}
+
+/* En móvil, las fotos entran claras y se oscurecen mientras baja la orquídea, al mismo ritmo. En laptop, con la foto que se aleja */
+@media (max-width: 1023px) {
+  .con-movimiento .mision__velo::before {
+    --b: clamp(0, (var(--llega) - .3) / .5, 1);
+    opacity: calc(var(--b) * var(--b) * (3 - 2 * var(--b)));
+  }
+}
+
+/* Enfoques: al llegar, las tarjetas suben juntas desde abajo por su cuenta, sin seguir al scroll.
+   Usan translate y rotate para no mezclarse con el transform que gira la rueda */
+.con-movimiento .enfoques__escena {
+  overflow: clip;
+}
+
+.con-movimiento .enfoques__rueda,
+.con-movimiento .enfoques__avance {
+  translate: 0 100svh;
+}
+
+.con-movimiento .enfoques__rueda.esta-visible,
+.con-movimiento .enfoques__rueda.esta-visible + .enfoques__avance {
+  translate: none;
+  transition: translate var(--t-largo) var(--curva-entrada);
+}
+
+@media (min-width: 1024px) {
+  .con-movimiento .mision__orquidea {
+    --b: clamp(0, (var(--llega) + var(--p) * 2 - .3) / 1.94, 1);
+  }
+
+  .con-movimiento .fija__pantalla {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    overflow: clip;
+  }
+
+  /* ¿Qué es? · 0–12 %: fotos grandes. 12–65 %: se recogen a los lados. 10–34 %: el título sale por la izquierda.
+     36–64 %: el título entra desde la derecha. 50–95 %: sube el texto y luego las cifras.
+     Sin movimiento queda --mueve: 1, que es el cuadro final */
+  .que-es {
+    --mueve: 1;
+  }
+
+  .que-es__foto--paisaje {
+    clip-path: inset(calc(var(--mueve) * 6.5%) calc(var(--mueve) * 24%) calc(var(--mueve) * 6.5%) 0 round var(--radio));
+    transform: translateY(calc(var(--mueve) * 13 * var(--u))) scale(calc(1 - var(--mueve) * .066));
+    transform-origin: 0 0;
+  }
+
+  .que-es__foto--personas {
+    clip-path: inset(0 0 0 calc(var(--mueve) * 55.7%) round var(--radio));
+    transform: translateX(calc(var(--mueve) * -235.5 * var(--u)));
+  }
+
+  .que-es__foto--mirador {
+    clip-path: inset(0 calc(var(--mueve) * 80.7%) 0 0 round var(--radio));
+    transform: translate(calc(var(--mueve) * 627 * var(--u)), calc(var(--mueve) * 5 * var(--u)));
+  }
+
+  .que-es .que-es__foto img {
+    transform: none;
+  }
+
+  .con-movimiento .que-es {
+    --x: clamp(0, (var(--p) - .12) / .53, 1);
+    --mueve: calc(var(--x) * var(--x) * (3 - 2 * var(--x)));
+    height: 240svh;
+  }
+
+  .con-movimiento .que-es__pantalla {
+    display: grid;
+    place-items: center;
+  }
+
+  /* El título hace dos recorridos rectos. --lado cambia de 0 a 1 de golpe entre los dos, cuando no se ve:
+     0: abajo a la izquierda, sale por el borde izquierdo. 1: en su lugar final, entra desde la derecha.
+     Al entrar se recorta justo en el borde de la foto del mirador, así aparece desde detrás de ella */
+  .con-movimiento .que-es__titulo {
+    --lado: clamp(0, (var(--p) - .35) * 10000, 1);
+    --sale: clamp(0, (var(--p) - .1) / .24, 1);
+    --entra: clamp(0, (var(--p) - .36) / .28, 1);
+    --izquierda: calc(-666 * var(--u) - var(--sale) * var(--sale) * (580 * var(--u) + (100vw - 1440 * var(--u)) / 2));
+    --derecha: calc((1 - var(--entra)) * (1 - var(--entra)) * 820 * var(--u));
+    clip-path: inset(-20% calc(var(--lado) * (var(--derecha) + (597 - 627 * var(--mueve)) * var(--u)) - (1 - var(--lado)) * 60px) -20% -20%);
+    transform:
+      translate(
+        calc((1 - var(--lado)) * var(--izquierda) + var(--lado) * var(--derecha)),
+        calc((1 - var(--lado)) * 483 * var(--u)))
+      scale(calc(.79 + var(--lado) * .21));
+    transform-origin: 100% 0;
+  }
+
+  .con-movimiento .que-es__parrafo,
+  .con-movimiento .que-es__cifras {
+    clip-path: inset(-4px);
+  }
+
+  .con-movimiento .que-es__parrafo > * {
+    transform: translateY(calc((1 - clamp(0, (var(--p) - .5) / .25, 1)) * (100% + 24px)));
+  }
+
+  .con-movimiento .que-es__cifras > * {
+    transform: translateY(calc((1 - clamp(0, (var(--p) - .7) / .2, 1)) * (100% + 24px)));
+  }
+
+  /* Misión · 0–4 %: solo se ve la foto del equipo, con un margen alrededor. 4–50 %: se aleja, se ven las otras
+     y el velo oscurece al mismo ritmo. 62 %: la orquídea termina de bajar. 63 %: entra la frase.
+     Escala inicial de 3.3: así las otras fotos empiezan fuera de la pantalla */
+  .con-movimiento .mision {
+    --x: clamp(0, (var(--p) - .04) / .46, 1);
+    --lejos: calc(var(--x) * var(--x) * (3 - 2 * var(--x)));
+    height: 300svh;
+  }
+
+  .con-movimiento .mision__escena {
+    --aire: 24px;
+    container-type: size;
+  }
+
+  /* La orquídea sale desde el borde de arriba de la foto: sobre el margen no se ve.
+     El recorte se mide desde el centro de la escena, donde está la frase */
+  .con-movimiento .mision__frase {
+    clip-path: inset(calc(50% - 50cqh + var(--aire)) -50cqw -50cqh);
+  }
+
+  .con-movimiento .mision__mosaico {
+    --escala: calc(1 + 2.3 * (1 - var(--lejos)));
+    transform: scale(var(--escala));
+  }
+
+  /* La foto del equipo nunca pasa de la pantalla menos --aire por lado: lo que sobra se recorta.
+     El ancho y el alto salen de la grilla de .mision__mosaico */
+  .con-movimiento .mision__foto--comunidad {
+    --ancho: calc((100cqw - 32px) * 502 / 1408);
+    --alto: calc((100cqh - 80px) / 3 + 16px);
+    clip-path: inset(
+      max(0px, (var(--alto) - (100cqh - 2 * var(--aire)) / var(--escala)) / 2)
+      max(0px, (var(--ancho) - (100cqw - 2 * var(--aire)) / var(--escala)) / 2)
+      round calc(var(--radio) / var(--escala))
+    );
+  }
+
+  .con-movimiento .mision__velo::before {
+    opacity: var(--lejos);
+  }
+
+  /* Enfoques en laptop · El título y la bajada se quedan arriba todo el tiempo. 0–15 %: quieto, para leer.
+     15–95 %: la rueda gira de -16° a -64°, 16° por tarjeta: de las tres primeras a las tres últimas */
+  .con-movimiento .enfoques {
+    --u: max(.8px, min(1px, 100svh / 900, 100vw / 1280));
+    --textos-alto: 134px;
+    /* Tamaño de las tarjetas; --u queda para la rueda y los espacios. En ventanas muy bajas crecen menos, para no tapar el título */
+    --crecen: 1.13;
+    --sube: 16px; /* cuánto más arriba va el título */
+    --base: min(var(--crecen) * var(--u), (100svh - var(--textos-alto) - 152 * var(--u) - 30px) / 392);
+    --t: calc(1.04 * var(--base)); /* crecen desde su centro, sin mover lo demás */
+    --libre: calc((100svh - var(--textos-alto) - 152 * var(--u) - 392 * var(--base)) * .55);
+    --arriba: max(16px, var(--libre) - var(--sube)); /* aire sobre el título */
+    --gira: clamp(0, (var(--p) - .15) / .8, 1);
+    height: 360svh;
+  }
+
+  .con-movimiento .enfoques__escena {
+    padding: var(--arriba) 0 0;
+  }
+
+  /* --leer: cuánto más abajo del centro queda el abanico, para compartir la pantalla con el título */
+  .con-movimiento .enfoques__rueda {
+    --leer: calc(var(--libre) + var(--textos-alto) + 88 * var(--u) + 196 * var(--base) - 50svh);
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: block;
+    width: 0;
+    height: 0;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    transform: translateY(var(--leer))
+      rotate(calc(-16deg - var(--gira) * 48deg));
+    transform-origin: 0 calc(1640 * var(--u));
+    touch-action: pan-y;
+  }
+
+  /* Al entrar sube y gira hacia la izquierda, igual que con el scroll, hasta su posición */
+  .con-movimiento .enfoques__rueda:not(.esta-visible) {
+    rotate: 28deg;
+  }
+
+  .con-movimiento .enfoques__rueda.esta-visible {
+    rotate: 0deg;
+    transition-property: translate, rotate;
+  }
+
+  .con-movimiento .enfoques__tarjeta {
+    position: absolute;
+    top: calc(-196 * var(--t));
+    left: calc(-150 * var(--t));
+    width: calc(300 * var(--t));
+    height: calc(392 * var(--t));
+    min-height: 0;
+    padding: calc(54 * var(--t)) calc(18 * var(--t)) 0;
+    box-shadow: var(--sombra-tarjeta);
+    transform: rotate(calc(var(--lugar) * 16deg));
+    transform-origin: 50% calc(196 * var(--t) + 1640 * var(--u));
+  }
+
+  .con-movimiento .enfoques__tarjeta h3 {
+    font-size: calc(24 * var(--t));
+  }
+
+  .con-movimiento .enfoques__tarjeta p {
+    font-size: calc(17 * var(--t));
+  }
+
+  .enfoques__tarjeta:nth-child(1) { --lugar: 0; }
+  .enfoques__tarjeta:nth-child(2) { --lugar: 1; }
+  .enfoques__tarjeta:nth-child(3) { --lugar: 2; }
+  .enfoques__tarjeta:nth-child(4) { --lugar: 3; }
+  .enfoques__tarjeta:nth-child(5) { --lugar: 4; }
+  .enfoques__tarjeta:nth-child(6) { --lugar: 5; }
+}
+
+/* En pantallas anchas y no muy altas, como 1920 con las barras del navegador, las tarjetas crecen menos: el título no choca con el navbar */
+@media (min-width: 1600px) and (max-height: 960px) and (prefers-reduced-motion: no-preference) {
+  .con-movimiento .enfoques {
+    --crecen: 1;
+    --sube: 6px;
+  }
+}

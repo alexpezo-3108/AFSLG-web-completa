@@ -1,0 +1,492 @@
+/* Una sola barra con dos formas: completa al inicio de la página y pastilla (.es-pastilla) en el resto.
+   navbar.js decide la forma y cuándo se oculta (.esta-oculta) */
+.cabecera {
+  --alto: 56px;
+  --superior: 0px; /* alto de la fila de arriba, solo en laptop */
+  --respiro: 10px; /* aire sobre el logo cuando está completa */
+  --separacion: 8px; /* de la pastilla al borde de arriba */
+  --lado: 8px; /* de la pastilla a los bordes de los lados */
+  --logo: 130px;
+  --logo-pastilla: calc(98 / 130); /* 98 px */
+  --cambio: var(--t-medio) var(--curva-panel);
+  position: absolute;
+  z-index: 20;
+  inset: 0 0 auto;
+  color: var(--blanco);
+  pointer-events: none;
+  transition: translate var(--t-rapido) var(--curva-entrada), transform var(--t-largo) var(--curva-entrada);
+}
+
+.cabecera a,
+.cabecera button,
+.submenu {
+  pointer-events: auto;
+}
+
+/* Sin JavaScript se queda arriba y no acompaña el scroll */
+.esta-iniciado .cabecera {
+  position: fixed;
+}
+
+.cabecera.esta-oculta {
+  translate: 0 -130%;
+  transition: translate .45s var(--curva-panel);
+}
+
+/* Fondo de la pastilla. Al llegar arriba baja con los enlaces y desaparece con un fade */
+.cabecera__fondo {
+  position: absolute;
+  z-index: -1;
+  top: var(--separacion);
+  right: var(--lado);
+  left: var(--lado);
+  height: var(--alto);
+  overflow: clip;
+  border-radius: var(--radio);
+  background: var(--degradado-navbar);
+  box-shadow: var(--sombra-flotante);
+  opacity: 0;
+  transform: translateY(calc(var(--superior) + var(--respiro) - var(--separacion)));
+  transition: opacity var(--cambio), transform var(--cambio), box-shadow var(--t-rapido) var(--curva-entrada);
+}
+
+.es-pastilla .cabecera__fondo {
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+}
+
+/* Sobre secciones verdes la sombra se refuerza y el tono oscuro se desliza por dentro */
+.es-oscura .cabecera__fondo {
+  box-shadow: var(--sombra-flotante-oscura);
+}
+
+.cabecera__fondo::before {
+  position: absolute;
+  inset: 0;
+  background: var(--degradado-navbar-oscuro);
+  transform: translateX(-101%);
+  transition: transform var(--t-rapido) var(--curva-entrada);
+  content: '';
+}
+
+.es-oscura .cabecera__fondo::before {
+  transform: none;
+}
+
+.cabecera__superior,
+.enlaces-principales,
+.cabecera__contacto {
+  display: none;
+}
+
+.cabecera__principal {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--alto);
+  margin-top: var(--respiro);
+  padding-right: 12px;
+  transition: transform var(--cambio);
+}
+
+.es-pastilla .cabecera__principal {
+  transform: translateY(calc(var(--separacion) - var(--superior) - var(--respiro)));
+}
+
+/* Arriba de todo el logo es más grande. Al bajar se achica desde su borde izquierdo */
+.cabecera__logo {
+  transform-origin: 0 50%;
+  transition: transform var(--cambio);
+}
+
+.con-logo-chico .cabecera__logo {
+  transform: scale(var(--logo-pastilla));
+}
+
+/* Logo a color encima del blanco, solo en la cabecera clara */
+.cabecera .cabecera__logo-color {
+  display: none;
+  position: absolute;
+  inset: 0 auto auto 0;
+}
+
+.cabecera__logo img {
+  width: var(--logo);
+  height: auto;
+}
+
+.cabecera__acciones {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cabecera__buscar {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--vidrio-borde);
+  border-radius: var(--radio-control);
+  background: var(--vidrio);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+/* Sin JavaScript no hay buscador */
+@media (scripting: none) {
+  .cabecera__buscar {
+    display: none;
+  }
+}
+
+.cabecera__menu {
+  display: grid;
+  align-content: center;
+  justify-content: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+}
+
+.cabecera__menu span {
+  width: 22px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--blanco);
+}
+
+@media (min-width: 1024px) {
+  .cabecera {
+    --alto: 60px;
+    --superior: 37px;
+    --separacion: 16px;
+    --logo: 154px;
+    --logo-pastilla: calc(112 / 154); /* 112 px */
+    --aire: 24px; /* del borde de la pastilla al logo */
+    --lado: calc(max(var(--margen), (100% - var(--ancho-maximo)) / 2) - var(--aire));
+    font-size: 15px;
+    line-height: 18px;
+    letter-spacing: -.01em;
+  }
+
+  /* Desenfoque que se va perdiendo hacia abajo */
+  .cabecera::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    -webkit-backdrop-filter: blur(3px);
+    backdrop-filter: blur(3px);
+    -webkit-mask-image: linear-gradient(#000 35%, transparent);
+    mask-image: linear-gradient(#000 35%, transparent);
+    clip-path: inset(0);
+    transition: clip-path var(--cambio);
+    content: '';
+  }
+
+  .cabecera.es-pastilla::before {
+    clip-path: inset(0 0 100%);
+  }
+
+  .cabecera__superior {
+    display: block;
+    height: var(--superior);
+    border-bottom: 1px solid var(--vidrio-linea);
+    background: var(--sombra-barra);
+    font-size: 14px;
+    transition: transform var(--cambio), visibility 0s;
+  }
+
+  .es-pastilla .cabecera__superior {
+    visibility: hidden;
+    transform: translateY(-101%);
+    transition-delay: 0s, var(--t-medio);
+  }
+
+  .cabecera__superior ul {
+    display: flex;
+    justify-content: flex-end;
+    gap: 32px;
+  }
+
+  .cabecera__superior a {
+    display: block;
+    padding-block: 9px;
+  }
+
+  .cabecera__principal {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    padding-right: var(--margen);
+  }
+
+  .enlaces-principales {
+    display: flex;
+  }
+
+  .enlaces-principales > li > a {
+    display: block;
+    padding: 10px 14px;
+    border-radius: var(--radio-control);
+  }
+
+  .cabecera:not(.es-pastilla) .enlaces-principales > li > [aria-current] {
+    color: var(--lima);
+  }
+
+  /* La página actual lleva siempre la misma línea del hover. linea-navbar.js la ajusta al borde de las letras */
+  .enlaces-principales > li > [aria-current] {
+    position: relative;
+  }
+
+  .enlaces-principales > li > [aria-current]::after {
+    position: absolute;
+    right: var(--aire-derecha, 14px);
+    bottom: 1px;
+    left: var(--aire-izquierda, 14px);
+    height: 1px;
+    background: var(--lima);
+    content: '';
+  }
+
+  .cabecera nav {
+    position: relative;
+  }
+
+  /* Línea bajo la opción señalada. Ocupa todo el menú y se recorta
+     entre --inicio y --fin, que pone linea-navbar.js: así sus bordes quedan nítidos */
+  .linea-navbar {
+    position: absolute;
+    bottom: 1px;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: var(--lima);
+    pointer-events: none;
+    clip-path: inset(0 calc(100% - var(--fin, 0px)) 0 var(--inicio, 0px));
+    transition: clip-path .12s var(--curva-panel);
+  }
+
+  .linea-navbar.esta-visible {
+    transition: clip-path .4s var(--curva-entrada);
+  }
+
+  .linea-navbar.sin-movimiento {
+    transition: none;
+  }
+
+  /* Puente para que el mouse llegue al submenú sin cerrarlo */
+  .submenu:hover::after {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    height: 20px;
+    content: '';
+  }
+
+  .cabecera__acciones {
+    justify-content: flex-end;
+    gap: 8px;
+    transition: transform var(--cambio);
+  }
+
+  /* En la pastilla quedan a 10px del borde derecho, igual que arriba y abajo */
+  .es-pastilla .cabecera__acciones {
+    transform: translateX(calc(var(--aire) - 10px));
+  }
+
+  .cabecera__buscar {
+    width: 40px;
+    height: 40px;
+  }
+
+  .cabecera__contacto {
+    display: inline-flex;
+    height: 40px;
+    padding-inline: 18px;
+  }
+
+  .cabecera__menu {
+    display: none;
+  }
+}
+
+/* Cabecera clara: páginas que empiezan sobre fondo crema. Solo cambia mientras está completa, la pastilla es la misma.
+   El logo a color se recoge hacia arriba y deja ver el blanco */
+.con-cabecera-clara .cabecera {
+  transition: translate var(--t-rapido) var(--curva-entrada), transform var(--t-largo) var(--curva-entrada), color var(--cambio);
+}
+
+.con-cabecera-clara .cabecera.esta-oculta {
+  transition: translate .45s var(--curva-panel);
+}
+
+.con-cabecera-clara .cabecera:not(.es-pastilla) {
+  color: var(--verde-noche);
+}
+
+.con-cabecera-clara .cabecera__logo {
+  position: relative;
+}
+
+.con-cabecera-clara .cabecera__logo img {
+  clip-path: inset(0);
+  transition: clip-path var(--cambio);
+}
+
+.con-cabecera-clara .cabecera__logo-color {
+  display: block;
+}
+
+.con-cabecera-clara .cabecera:not(.es-pastilla) .cabecera__logo img:not(.cabecera__logo-color) {
+  clip-path: inset(100% 0 0);
+}
+
+.con-cabecera-clara .es-pastilla .cabecera__logo-color {
+  clip-path: inset(0 0 100%);
+}
+
+.con-cabecera-clara .cabecera:not(.es-pastilla) .cabecera__buscar {
+  --resplandor: rgb(170 204 74 / .55);
+  border-color: rgb(23 51 31 / .15);
+  background: rgb(23 51 31 / .06);
+}
+
+.con-cabecera-clara .cabecera:not(.es-pastilla) .cabecera__buscar img {
+  content: url('/assets/iconos/lupa-verde.svg');
+}
+
+.con-cabecera-clara .cabecera:not(.es-pastilla) .cabecera__menu {
+  border-radius: var(--radio-control);
+  background: var(--verde-bosque);
+}
+
+@media (min-width: 1024px) {
+  .con-cabecera-clara .cabecera__superior {
+    border-color: transparent;
+    background: var(--verde-bosque);
+    color: var(--blanco);
+  }
+
+  .con-cabecera-clara .cabecera:not(.es-pastilla) .enlaces-principales > li > [aria-current] {
+    color: var(--oliva);
+  }
+
+  .con-cabecera-clara .cabecera:not(.es-pastilla) .enlaces-principales > li > [aria-current]::after,
+  .con-cabecera-clara .cabecera:not(.es-pastilla) .linea-navbar {
+    background: var(--oliva);
+  }
+}
+
+/* Flecha diagonal de "Mesa de partes virtual" y "Proveedores". Toma el color del texto */
+.con-diagonal::after {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin-left: 4px;
+  background: currentcolor;
+  mask: url('/assets/iconos/externo.svg') center / contain no-repeat;
+  vertical-align: -2px;
+  content: '';
+}
+
+@media (hover: hover) {
+  .con-diagonal::after {
+    transition: transform var(--t-rapido) var(--curva-entrada);
+  }
+
+  .con-diagonal:hover::after {
+    transform: translate(2px, -2px);
+  }
+}
+
+/* Submenú de Documentos: se despliega de arriba hacia abajo */
+.submenu {
+  position: relative;
+}
+
+.submenu__panel {
+  position: absolute;
+  z-index: 1;
+  top: calc(100% + 19px);
+  left: 0;
+  width: 280px;
+  padding: 8px;
+  border-radius: var(--radio);
+  background: var(--blanco);
+  box-shadow: var(--sombra-panel);
+  color: var(--verde-noche);
+  clip-path: inset(0 0 100%);
+  visibility: hidden;
+  transition: clip-path var(--t-rapido) var(--curva-panel), visibility 0s var(--t-rapido);
+}
+
+/* El -40px deja ver la sombra */
+.submenu:hover > .submenu__panel,
+.submenu:focus-within > .submenu__panel {
+  clip-path: inset(0 -40px -48px);
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.submenu.esta-cerrado > .submenu__panel {
+  clip-path: inset(0 0 100%);
+  visibility: hidden;
+}
+
+.submenu__panel a {
+  display: block;
+  padding: 11px 14px;
+  border-radius: var(--radio-control);
+}
+
+.submenu__panel a:hover {
+  background: rgb(50 80 42 / .08);
+}
+
+.submenu__todos {
+  margin-top: 2px;
+  padding-top: 2px;
+  border-top: .75px solid rgb(0 0 0 / .1);
+  color: var(--verde-bosque);
+}
+
+/* Cambio de forma mientras está oculta: no se anima */
+.cabecera.sin-movimiento,
+.cabecera.sin-movimiento::before,
+.cabecera.sin-movimiento *,
+.cabecera.sin-movimiento *::before {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cabecera,
+  .cabecera.esta-oculta,
+  .cabecera::before,
+  .cabecera__fondo,
+  .cabecera__fondo::before,
+  .cabecera__superior,
+  .es-pastilla .cabecera__superior,
+  .cabecera__principal,
+  .con-cabecera-clara .cabecera,
+  .con-cabecera-clara .cabecera__logo img,
+  .cabecera__logo,
+  .cabecera__acciones,
+  .linea-navbar,
+  .linea-navbar.esta-visible,
+  .submenu__panel {
+    transition: none;
+  }
+}
+
+@media (hover: hover) {
+  .cabecera__superior a:hover,
+  /* Sin JavaScript no está la línea que sigue al mouse */
+  html:not(.esta-iniciado) .enlaces-principales > li > a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 6px;
+  }
+}

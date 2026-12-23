@@ -1,0 +1,44 @@
+/* Fotos que siguen al scroll. --avance la pone fotos.js y va de 0 a 1 */
+.foto {
+  --falta: calc(1 - var(--avance, 1));
+  overflow: clip;
+  border-radius: var(--radio);
+}
+
+.foto img,
+.foto > .foto-vacia {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.foto--crece {
+  clip-path: inset(calc(var(--falta) * var(--recorte-alto, 6.5%)) calc(var(--falta) * var(--recorte-ancho, 8%)) round var(--radio));
+}
+
+.foto--crece img,
+.foto--crece > .foto-vacia {
+  transform: scale(calc(1 + var(--falta) * .13));
+}
+
+.foto--zoom img,
+.foto--zoom > .foto-vacia {
+  transform: scale(calc(1 + var(--falta) * .16));
+}
+
+/* Al pasar el mouse, la foto crece dentro de su marco */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .tarjeta-noticia .foto img,
+  .explora__tarjeta .foto img {
+    transition: scale var(--t-medio) var(--curva-entrada);
+  }
+
+  .tarjeta-noticia--destacada .foto img {
+    transition: scale var(--t-medio) var(--curva-entrada), filter .35s var(--curva-entrada);
+  }
+
+  .tarjeta-noticia:hover .foto img,
+  .explora__tarjeta:hover .foto img {
+    scale: 1.05;
+  }
+}

@@ -1,0 +1,129 @@
+/* Privacidad y Términos. Son para leer: no llevan animaciones */
+.legal {
+  max-width: calc(760px + 2 * var(--margen));
+  padding-block: 160px 72px;
+}
+
+.legal__encabezado {
+  margin-bottom: 64px;
+  text-align: center;
+}
+
+.legal__encabezado p {
+  margin-top: 16px;
+  font-size: 15px;
+  letter-spacing: -.01em;
+}
+
+.legal__texto {
+  display: grid;
+  gap: 32px;
+  font-weight: 600;
+  letter-spacing: -.03em;
+}
+
+.legal__intro {
+  padding-bottom: 32px;
+  border-bottom: 1px solid var(--linea);
+  color: var(--verde-noche);
+}
+
+.legal__subtitulo {
+  margin-bottom: 12px;
+  color: var(--verde-noche);
+  font-family: var(--titulos);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.22;
+  letter-spacing: -.02em;
+}
+
+.legal__lista {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.legal__lista li {
+  position: relative;
+  padding-left: 19px;
+}
+
+.legal__lista li::before {
+  position: absolute;
+  top: calc(.5lh - 3.5px);
+  left: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--lima);
+  content: '';
+}
+
+/* Cierre con el logo y quién firma */
+.firma {
+  display: grid;
+  gap: 12px;
+  padding-top: 32px;
+  border-top: 1px solid var(--linea);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: -.01em;
+}
+
+.firma img {
+  width: 150px;
+  height: auto;
+}
+
+.firma p {
+  display: grid;
+  gap: 2px;
+}
+
+.firma strong {
+  color: var(--verde-noche);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -.02em;
+}
+
+@media (min-width: 1024px) {
+  .legal {
+    padding-block: 252px 120px;
+  }
+
+  .legal__encabezado {
+    margin-bottom: 84px;
+  }
+
+  .legal__texto {
+    gap: 40px;
+    font-size: 17px;
+    line-height: 1.54;
+  }
+
+  .legal__intro {
+    padding-bottom: 40px;
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.6;
+  }
+
+  .legal__subtitulo {
+    font-size: 24px;
+  }
+
+  .firma {
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 24px;
+    padding-top: 40px;
+    line-height: 1.5;
+  }
+
+  .firma img {
+    width: 188px;
+  }
+}

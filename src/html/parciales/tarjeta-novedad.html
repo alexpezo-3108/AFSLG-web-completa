@@ -1,0 +1,12 @@
+          <article class="tarjeta-noticia tarjeta-noticia--destacada">
+            <div class="tarjeta-noticia__foto foto foto--zoom">
+              <img {{portada}} alt="" sizes="(min-width: 1024px) 50vw, 100vw" loading="lazy">
+            </div>
+            <span class="etiqueta">Noticia</span>
+            <div class="tarjeta-noticia__texto">
+              <p class="tarjeta-noticia__datos"><time datetime="{{fecha}}">{{fechaVisible}}</time></p>
+              <h3 class="tarjeta-noticia__titulo"><a href="/noticias/{{slug}}">{{titulo}}</a></h3>
+              <p>{{bajada}}</p>
+            </div>
+            <span class="boton-redondo"><img src="/assets/iconos/flecha-diagonal.svg" alt="" width="18" height="18"></span>
+          </article>

@@ -1,0 +1,179 @@
+/* Documentos de una convocatoria. En móvil el peso y la fecha van juntos bajo el nombre; en laptop la fecha tiene su columna */
+.documentos__cabecera {
+  display: none;
+}
+
+.fila-documento {
+  display: grid;
+  grid-template: 'icono nombre acciones' auto 'icono datos acciones' auto / auto 1fr auto;
+  align-items: center;
+  column-gap: 12px;
+  padding-block: 16px;
+  border-bottom: 1px solid var(--linea);
+}
+
+.fila-documento[hidden] {
+  display: none;
+}
+
+.fila-documento__icono {
+  display: grid;
+  grid-area: icono;
+  place-content: center;
+  justify-items: center;
+  gap: 2px;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radio-control);
+  background: linear-gradient(#f0614a, #d43d2a);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .18);
+  color: var(--blanco);
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 11px;
+  letter-spacing: .06em;
+}
+
+.fila-documento__icono--xls {
+  background: linear-gradient(#3fa35b, #24803f);
+}
+
+.fila-documento__icono--doc {
+  background: linear-gradient(#4a8fd9, #2b6cb8);
+}
+
+.fila-documento__nombre {
+  grid-area: nombre;
+  color: var(--verde-noche);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -.03em;
+}
+
+.fila-documento__nombre .etiqueta {
+  display: block;
+  width: fit-content;
+  margin-block: 6px 2px;
+}
+
+.fila-documento__datos {
+  display: flex;
+  flex-wrap: wrap;
+  grid-area: datos;
+  font-size: 13px;
+  letter-spacing: -.01em;
+}
+
+.fila-documento__peso::after {
+  margin-inline: 4px;
+  content: '·';
+}
+
+.fila-documento__acciones {
+  display: flex;
+  grid-area: acciones;
+  gap: 8px;
+}
+
+.fila-documento__boton {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+}
+
+/* El de descargar lleva el fondo del botón oscuro */
+.fila-documento__boton:not(.fila-documento__boton--descargar) {
+  background: var(--verde-tenue);
+}
+
+@media (hover: hover) {
+  .fila-documento__boton:not(.fila-documento__boton--descargar):hover {
+    background: var(--verde-tenue-hover);
+  }
+}
+
+/* Todavía no se publica: sin botones y con el ícono apagado */
+.fila-documento--pendiente .fila-documento__icono {
+  opacity: .3;
+}
+
+.fila-documento--pendiente .fila-documento__nombre {
+  color: var(--gris-texto);
+  font-weight: 500;
+}
+
+.fila-documento__aviso {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+@media (min-width: 1024px) {
+  .documentos__cabecera,
+  .fila-documento {
+    display: grid;
+    grid-template-columns: 48px 1fr var(--ancho-fecha, 150px) 88px;
+    column-gap: 16px;
+    padding-inline: var(--margen-fila, 8px);
+  }
+
+  .documentos__cabecera {
+    padding-bottom: 14px;
+    border-bottom: 2px solid var(--linea);
+    color: rgb(77 77 74 / .85);
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -.03em;
+  }
+
+  .documentos__cabecera > :first-child {
+    grid-column: 1 / 3;
+  }
+
+  .fila-documento {
+    grid-template-areas: 'icono nombre fecha acciones' 'icono peso fecha acciones';
+  }
+
+  .fila-documento__icono {
+    width: 48px;
+    height: 48px;
+  }
+
+  .fila-documento__nombre .etiqueta {
+    display: inline-block;
+    margin-block: 0;
+    margin-left: 6px;
+  }
+
+  .fila-documento__datos {
+    display: contents;
+  }
+
+  .fila-documento__peso,
+  .fila-documento__fecha {
+    font-size: 13px;
+    letter-spacing: -.01em;
+  }
+
+  .fila-documento__peso {
+    grid-area: peso;
+  }
+
+  .fila-documento__peso::after {
+    content: none;
+  }
+
+  .fila-documento__fecha {
+    grid-area: fecha;
+  }
+
+  .fila-documento__acciones {
+    justify-content: flex-end;
+  }
+
+  .fila-documento--pendiente {
+    grid-template-areas: 'icono nombre fecha fecha';
+  }
+}

@@ -1,0 +1,503 @@
+[
+  {
+    "slug": "riego-la-iraca",
+    "titulo": "Culmina el proyecto de riego tecnificado en La Iraca",
+    "bajada": "Ocho sistemas de riego por aspersión permitirán irrigar 82,63 hectáreas en beneficio de 188 productores.",
+    "fecha": "2026-11-24",
+    "fechaVisible": "24 nov 2026",
+    "lugar": "La Iraca, Querocoto",
+    "proyecto": "riego-la-iraca",
+    "carpeta": "03-riego-la-iraca",
+    "fotos": [
+      {
+        "archivo": "portada",
+        "alt": "Vista aérea de un reservorio de agua en una ladera, con un grupo de personas reunido al fondo",
+        "ancho": 1920,
+        "alto": 1440
+      },
+      {
+        "archivo": "01",
+        "alt": "Grupo de personas reunido junto a un reservorio, visto desde el aire",
+        "ancho": 1600,
+        "alto": 1200
+      },
+      {
+        "archivo": "02",
+        "alt": "Reservorio de agua cercado, visto desde el aire",
+        "ancho": 1600,
+        "alto": 1200
+      },
+      {
+        "archivo": "03",
+        "alt": "Reservorio de agua al pie de un cerro, con un grupo de personas a un lado",
+        "ancho": 1600,
+        "alto": 1200
+      },
+      {
+        "archivo": "04",
+        "alt": "Grupo de personas saluda en un campo verde, frente a los cerros",
+        "ancho": 1600,
+        "alto": 1067
+      },
+      {
+        "archivo": "05",
+        "alt": "Foto grupal de personas con cascos y chalecos, entre árboles",
+        "ancho": 1600,
+        "alto": 1067
+      },
+      {
+        "archivo": "06",
+        "alt": "Tres personas observan en el campo durante una visita",
+        "ancho": 1600,
+        "alto": 1067
+      }
+    ],
+    "cuerpo": [
+      {
+        "parrafo": "La Asociación Fondo Social La Granja (AFSLG) culminó al 100 % la ejecución del proyecto “Creación del servicio de provisión de agua para riego en La Iraca del centro poblado La Granja”, con una inversión de S/ 8 348 073,67, contribuyendo al fortalecimiento de la actividad agropecuaria y al desarrollo económico de las familias beneficiarias."
+      },
+      {
+        "parrafo": "El proyecto beneficia directamente a 188 productores mediante la implementación de ocho sistemas de riego tecnificado por aspersión, que permitirán irrigar 82,63 hectáreas de terrenos productivos, optimizando el aprovechamiento del recurso hídrico y mejorando las condiciones para la producción agropecuaria."
+      },
+      {
+        "cifras": [
+          [
+            "188",
+            "productores beneficiados"
+          ],
+          [
+            "82,63",
+            "hectáreas con riego"
+          ],
+          [
+            "8",
+            "sistemas de riego"
+          ]
+        ]
+      },
+      {
+        "subtitulo": "Qué comprende la obra"
+      },
+      {
+        "parrafo": "Entre sus principales componentes, la obra comprende la construcción de seis captaciones, 17,59 km de líneas de conducción y ocho reservorios con una capacidad total de almacenamiento de 4160 m³ de agua. Asimismo, contempla asistencia técnica integral orientada a garantizar la sostenibilidad de la intervención."
+      },
+      {
+        "parrafo": "Durante su ejecución, el proyecto también contribuyó a dinamizar la economía mediante la generación de 21 800 jornales de trabajo, correspondientes a mano de obra calificada y no calificada."
+      },
+      {
+        "parrafo": "Con la culminación de esta importante infraestructura, la AFSLG reafirma su compromiso con el desarrollo sostenible de su zona de influencia, promoviendo inversiones que contribuyan a mejorar la productividad, incrementar los ingresos de los productores y generar mejores oportunidades de desarrollo para las familias de Querocoto."
+      }
+    ]
+  },
+  {
+    "slug": "kits-escolares",
+    "titulo": "Entregamos kits escolares a 2100 estudiantes de Querocoto",
+    "bajada": "Con una inversión de S/ 687 040, la iniciativa benefició a 2100 estudiantes y 68 instituciones educativas de los niveles de inicial, primaria y secundaria del distrito.",
+    "fecha": "2026-04",
+    "fechaVisible": "abr 2026",
+    "lugar": "Querocoto, Chota",
+    "proyecto": "kits-escolares",
+    "carpeta": "08-kits-escolares",
+    "fotos": [
+      {
+        "archivo": "portada",
+        "alt": "Estudiantes con mochilas y bolsas de útiles en un campo deportivo",
+        "ancho": 1280,
+        "alto": 960
+      },
+      {
+        "archivo": "01",
+        "alt": "Estudiantes y docentes con sus mochilas, sentados en unas graderías",
+        "ancho": 1600,
+        "alto": 720
+      },
+      {
+        "archivo": "02",
+        "alt": "Niñas y niños de inicial muestran sus mochilas de colores",
+        "ancho": 1280,
+        "alto": 960
+      },
+      {
+        "archivo": "03",
+        "alt": "Cinco estudiantes con bolsas de útiles en el patio de su colegio",
+        "ancho": 960,
+        "alto": 1280
+      },
+      {
+        "archivo": "04",
+        "alt": "Niñas y niños de espaldas con sus mochilas, frente a los cerros",
+        "ancho": 1600,
+        "alto": 1200
+      },
+      {
+        "archivo": "05",
+        "alt": "Estudiantes y adultos con los materiales entregados en un aula",
+        "ancho": 1600,
+        "alto": 1200
+      },
+      {
+        "archivo": "06",
+        "alt": "Una mujer y un niño sentados en el campo junto a una mochila",
+        "ancho": 960,
+        "alto": 1280
+      }
+    ],
+    "cuerpo": [
+      {
+        "parrafo": "La Asociación Fondo Social La Granja (AFSLG) culminó la entrega de kits escolares y materiales educativos a estudiantes e instituciones educativas de Educación Básica Regular (EBR) del distrito de Querocoto, con el propósito de mejorar las condiciones de enseñanza y aprendizaje de niñas, niños y adolescentes."
+      },
+      {
+        "cifras": [
+          [
+            "2100",
+            "estudiantes"
+          ],
+          [
+            "68",
+            "instituciones educativas"
+          ],
+          [
+            "S/ 687 040",
+            "de inversión"
+          ]
+        ]
+      },
+      {
+        "parrafo": "La intervención comprendió dos componentes principales:"
+      },
+      {
+        "lista": [
+          "Entrega de kits escolares a estudiantes: conformados por mochilas, cuadernos, lápices, colores, cartucheras y otros útiles escolares, seleccionados de acuerdo con las necesidades de cada nivel educativo.",
+          "Entrega de materiales a instituciones educativas: destinados a fortalecer las actividades pedagógicas de los docentes, mediante la dotación de recursos didácticos, juegos educativos, materiales de escritorio y otros insumos para el desarrollo de las sesiones de aprendizaje."
+        ]
+      },
+      {
+        "parrafo": "Esta iniciativa benefició directamente a 2100 estudiantes de 68 instituciones educativas del distrito, contribuyendo a reducir la carga económica de las familias y facilitando el acceso a recursos esenciales para el desarrollo de las actividades escolares."
+      },
+      {
+        "parrafo": "Con esta intervención, la AFSLG reafirma su compromiso con una educación de calidad y con igualdad de oportunidades, promoviendo mejores condiciones para el aprendizaje y el desarrollo integral de los estudiantes de su zona de influencia."
+      }
+    ]
+  },
+  {
+    "slug": "cocina-comedor-ciro-guevara",
+    "titulo": "Nuevos módulos de cocina y comedor para la I.E. Ciro Guevara Pérez",
+    "bajada": "La obra beneficia a 127 estudiantes de La Granja con espacios adecuados y seguros para su alimentación escolar.",
+    "fecha": "2026-02-18",
+    "fechaVisible": "18 feb 2026",
+    "lugar": "La Granja, Querocoto",
+    "proyecto": "cocina-comedor-ciro-guevara",
+    "carpeta": "01-alimentacion-escolar",
+    "fotos": [
+      {
+        "archivo": "portada",
+        "alt": "Grupo de personas saluda delante de la cocina y el comedor del colegio",
+        "ancho": 1920,
+        "alto": 1280
+      },
+      {
+        "archivo": "01",
+        "alt": "Trabajadores colocan el techo rojo del módulo, visto desde el aire",
+        "ancho": 1600,
+        "alto": 900
+      },
+      {
+        "archivo": "02",
+        "alt": "Interior del comedor con mesas y sillas de madera",
+        "ancho": 1600,
+        "alto": 1067
+      },
+      {
+        "archivo": "03",
+        "alt": "Foto grupal de estudiantes y adultos dentro del comedor",
+        "ancho": 1600,
+        "alto": 1152
+      },
+      {
+        "archivo": "04",
+        "alt": "Cocina con campana, hornillas y ollas grandes",
+        "ancho": 1600,
+        "alto": 1067
+      },
+      {
+        "archivo": "05",
+        "alt": "Ollas grandes sobre las hornillas de la cocina",
+        "ancho": 1600,
+        "alto": 1067
+      },
+      {
+        "archivo": "06",
+        "alt": "Un hombre habla con un micrófono dentro del comedor",
+        "ancho": 1600,
+        "alto": 1067
+      },
+      {
+        "archivo": "07",
+        "alt": "Estudiantes con trajes típicos bailan en el comedor ante el público",
+        "ancho": 1600,
+        "alto": 1067
+      }
+    ],
+    "cuerpo": [
+      {
+        "parrafo": "La Asociación Fondo Social La Granja (AFSLG) culminó la ejecución de dos módulos de infraestructura educativa destinados a mejorar las condiciones del servicio de alimentación escolar de la I.E. Ciro Guevara Pérez, beneficiando directamente a 127 estudiantes."
+      },
+      {
+        "parrafo": "El proyecto comprende la construcción de un módulo de cocina y un módulo de comedor – aula de usos múltiples (SUM), diseñados para brindar espacios adecuados, seguros y funcionales a la comunidad educativa."
+      },
+      {
+        "cifras": [
+          [
+            "127",
+            "estudiantes beneficiados"
+          ],
+          [
+            "2",
+            "módulos culminados"
+          ],
+          [
+            "S/ 1 153 741",
+            "de inversión total"
+          ]
+        ]
+      },
+      {
+        "parrafo": "Con una inversión total de S/ 1 153 741, que comprende ambos módulos y su amoblamiento, esta intervención busca contribuir al bienestar de los estudiantes y generar mejores condiciones para su desarrollo y aprendizaje."
+      },
+      {
+        "parrafo": "Actualmente, ambos módulos se encuentran culminados y el proceso de amoblamiento está en marcha, como parte de las acciones orientadas a garantizar su adecuada implementación."
+      },
+      {
+        "parrafo": "Con este proyecto, la AFSLG reafirma su compromiso con el fortalecimiento de la educación, la mejora de la infraestructura educativa y el bienestar de las niñas, niños y adolescentes de su zona de influencia."
+      }
+    ]
+  },
+  {
+    "slug": "instituto-tecnologico-querocoto",
+    "titulo": "Nuevas aulas y laboratorio para el Instituto Tecnológico de Querocoto",
+    "bajada": "Dos módulos prefabricados con tres aulas, un laboratorio, un almacén y servicios higiénicos benefician a 116 estudiantes y docentes del IESTP Querocoto.",
+    "fecha": "2026-01-16",
+    "fechaVisible": "16 ene 2026",
+    "lugar": "Querocoto, Chota",
+    "proyecto": "instituto-tecnologico-querocoto",
+    "carpeta": "04-instituto-querocoto",
+    "fotos": [
+      {
+        "archivo": "portada",
+        "alt": "Dos módulos blancos de techo rojo, con un grupo de personas delante",
+        "ancho": 1920,
+        "alto": 1080
+      },
+      {
+        "archivo": "01",
+        "alt": "Los dos módulos de techo rojo vistos desde el aire, junto a un tractor",
+        "ancho": 1600,
+        "alto": 900
+      },
+      {
+        "archivo": "02",
+        "alt": "Vista aérea de los módulos entre campos verdes y viveros",
+        "ancho": 1600,
+        "alto": 900
+      }
+    ],
+    "cuerpo": [
+      {
+        "parrafo": "La Asociación Fondo Social La Granja (AFSLG) culminó al 100 % la ejecución del proyecto de construcción de ambientes prefabricados para el Instituto de Educación Superior Tecnológico Público Querocoto, con el objetivo de mejorar las condiciones de enseñanza y aprendizaje de los estudiantes del distrito."
+      },
+      {
+        "parrafo": "El proyecto comprendió la construcción de dos módulos prefabricados con estructura metálica, que albergan tres aulas, un laboratorio, un almacén y servicios higiénicos. Estos espacios brindan mejores condiciones de infraestructura para el desarrollo de las actividades académicas y la formación técnica profesional."
+      },
+      {
+        "cifras": [
+          [
+            "116",
+            "estudiantes y docentes"
+          ],
+          [
+            "2",
+            "módulos prefabricados"
+          ],
+          [
+            "3",
+            "aulas"
+          ]
+        ]
+      },
+      {
+        "parrafo": "Esta intervención beneficia directamente a 116 estudiantes y docentes de la institución educativa, contribuyendo al fortalecimiento de la educación superior tecnológica y generando mejores oportunidades de desarrollo profesional para los jóvenes del distrito."
+      },
+      {
+        "parrafo": "Con la culminación y liquidación de este proyecto, la AFSLG reafirma su compromiso con el desarrollo sostenible de su zona de influencia, promoviendo inversiones que contribuyan a mejorar la calidad educativa y fortalecer las capacidades de la población."
+      }
+    ]
+  },
+  {
+    "slug": "puentes-pariamarca",
+    "titulo": "Cinco nuevos puentes peatonales para Pariamarca",
+    "bajada": "La obra, con una inversión de S/ 460 578, mejora la seguridad y el acceso a servicios básicos de 1236 habitantes.",
+    "fecha": "2025-11-10",
+    "fechaVisible": "10 nov 2025",
+    "lugar": "Pariamarca, Querocoto",
+    "proyecto": "puentes-pariamarca",
+    "carpeta": "02-puentes-pariamarca",
+    "fotos": [
+      {
+        "archivo": "portada",
+        "alt": "Grupo de personas en un puente peatonal de madera con techo rojo",
+        "ancho": 1920,
+        "alto": 1303
+      },
+      {
+        "archivo": "01",
+        "alt": "Personas a la entrada de un puente de madera techado",
+        "ancho": 1600,
+        "alto": 1086
+      },
+      {
+        "archivo": "02",
+        "alt": "Puente de techo rojo sobre una quebrada, con un grupo de personas al lado",
+        "ancho": 1600,
+        "alto": 1086
+      },
+      {
+        "archivo": "03",
+        "alt": "Grupo de personas en el camino, junto a un puente de techo rojo",
+        "ancho": 1600,
+        "alto": 1086
+      }
+    ],
+    "cuerpo": [
+      {
+        "parrafo": "La Asociación Fondo Social La Granja (AFSLG) culminó la construcción de cinco puentes peatonales de madera en el centro poblado Pariamarca, una intervención orientada a mejorar las condiciones de transitabilidad, conectividad y seguridad de sus habitantes."
+      },
+      {
+        "parrafo": "Con una inversión total de S/ 460 578, el proyecto beneficia a 1236 habitantes, facilitando su desplazamiento cotidiano y contribuyendo a mejorar las condiciones de acceso a los servicios básicos y el desarrollo de sus actividades educativas, económicas y sociales."
+      },
+      {
+        "cifras": [
+          [
+            "5",
+            "puentes peatonales"
+          ],
+          [
+            "1236",
+            "habitantes beneficiados"
+          ],
+          [
+            "S/ 460 578",
+            "de inversión total"
+          ]
+        ]
+      },
+      {
+        "parrafo": "Esta infraestructura busca reducir los riesgos durante el desplazamiento de la población, proporcionando mejores condiciones de accesibilidad y favoreciendo la integración de la comunidad."
+      },
+      {
+        "parrafo": "Actualmente, el proyecto se encuentra culminado y liquidado, consolidándose como una intervención que contribuye a mejorar la calidad de vida de las familias de Pariamarca."
+      },
+      {
+        "parrafo": "Con esta obra, la AFSLG reafirma su compromiso con el desarrollo sostenible de su zona de influencia, promoviendo proyectos de infraestructura que responden a las necesidades de la población y contribuyen a su bienestar."
+      }
+    ]
+  },
+  {
+    "slug": "becas-inspira",
+    "titulo": "Becas Inspira: 65 jóvenes de Querocoto acceden a estudios superiores",
+    "bajada": "Con una inversión prevista de S/ 4,1 millones, el programa promueve el acceso y la continuidad de estudios superiores de los jóvenes del distrito, registrando 65 beneficiarios de Becas Inicio entre las promociones 2025 y 2026.",
+    "fecha": "2025",
+    "fechaVisible": "2025",
+    "lugar": "Querocoto, Chota",
+    "proyecto": "becas-inspira",
+    "carpeta": "07-becas-inspira",
+    "fotos": [
+      {
+        "archivo": "portada",
+        "alt": "Foto grupal de jóvenes con cajas de laptops, junto a sus familias y al equipo",
+        "ancho": 1920,
+        "alto": 1080
+      },
+      {
+        "archivo": "01",
+        "alt": "Jóvenes de pie con las cajas de sus laptops",
+        "ancho": 1600,
+        "alto": 1067
+      },
+      {
+        "archivo": "02",
+        "alt": "Fila de jóvenes con las cajas de sus laptops",
+        "ancho": 1600,
+        "alto": 1067
+      },
+      {
+        "archivo": "03",
+        "alt": "Un hombre habla con un micrófono junto al cartel de la Asociación Fondo Social La Granja",
+        "ancho": 1600,
+        "alto": 1067
+      },
+      {
+        "archivo": "04",
+        "alt": "Una mujer habla con un micrófono junto al cartel de la Asociación Fondo Social La Granja",
+        "ancho": 1600,
+        "alto": 1067
+      },
+      {
+        "archivo": "05",
+        "alt": "Jóvenes sonríen con las cajas de sus laptops",
+        "ancho": 1600,
+        "alto": 1067
+      },
+      {
+        "archivo": "06",
+        "alt": "Público sentado durante la ceremonia",
+        "ancho": 1600,
+        "alto": 1067
+      },
+      {
+        "archivo": "07",
+        "alt": "Una laptop sobre cajas, junto al cartel de la Asociación Fondo Social La Granja",
+        "ancho": 1600,
+        "alto": 1067
+      }
+    ],
+    "cuerpo": [
+      {
+        "parrafo": "La Asociación Fondo Social La Granja (AFSLG), comprometida con el fortalecimiento de la educación y el desarrollo del talento local, viene implementando el programa educativo «Becas Inspira», una iniciativa que busca brindar mayores oportunidades de acceso, permanencia y culminación de estudios superiores técnicos y universitarios a los jóvenes del distrito de Querocoto."
+      },
+      {
+        "cifras": [
+          [
+            "65",
+            "beneficiarios de Becas Inicio"
+          ],
+          [
+            "38",
+            "de la promoción 2025"
+          ],
+          [
+            "27",
+            "de la promoción 2026"
+          ]
+        ]
+      },
+      {
+        "parrafo": "El programa contempla dos modalidades de intervención:"
+      },
+      {
+        "lista": [
+          "Becas Inicio: dirigidas a estudiantes que culminan la educación secundaria ocupando hasta el quinto puesto en el orden de mérito.",
+          "Becas Continuidad: dirigidas a jóvenes que ingresaron a instituciones públicas de educación superior y mantienen un promedio ponderado por ciclo igual o superior a 12."
+        ]
+      },
+      {
+        "parrafo": "A través de la modalidad Becas Inicio, el programa ha beneficiado a 38 jóvenes de la promoción 2025 y 27 de la promoción 2026, quienes tienen la oportunidad de formarse en reconocidas instituciones de educación superior, como la Universidad Señor de Sipán, la Universidad Tecnológica del Perú, CETEMIN, SENATI y Valle Grande."
+      },
+      {
+        "parrafo": "La intervención contempla el apoyo a carreras técnicas de hasta tres años y carreras universitarias de hasta siete años, promoviendo la formación de futuros profesionales y el fortalecimiento del capital humano del distrito."
+      },
+      {
+        "parrafo": "Mediante el programa Becas Inspira, la AFSLG reafirma su compromiso con la educación como motor de transformación social, generando oportunidades que permitan a los jóvenes alcanzar sus metas profesionales y contribuir al desarrollo sostenible de sus comunidades."
+      }
+    ]
+  }
+]

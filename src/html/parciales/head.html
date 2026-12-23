@@ -1,0 +1,44 @@
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17331f">
+  <style>
+    /* Permite el fade entre páginas. Sus tiempos están en css/motion/transicion.css */
+    @media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+  </style>
+  <script>
+    // Avisa que hay JavaScript y si toca el preloader. Si los módulos no cargan en 4 s, muestra todo.
+    (function (raiz) {
+      var clases = raiz.classList;
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      clases.add('con-movimiento');
+      performance.mark('inicio-preloader');
+      try {
+        var pedido = /[?&]preloader\b/.test(location.search);
+        var visto = sessionStorage.getItem('preloader-visto');
+        if (raiz.dataset.pagina === 'inicio' && !location.hash && (pedido || !visto)) clases.add('con-preloader');
+      } catch (error) {}
+      setTimeout(function () {
+        if (!clases.contains('esta-iniciado')) clases.remove('con-movimiento', 'con-preloader');
+      }, 4000);
+    })(document.documentElement);
+
+    // Avisa si se llegó desde otra página con un fade. En el Inicio, el preloader va sin él
+    window.llegada = 'onpagereveal' in window && new Promise(function (avisar) {
+      addEventListener('pagereveal', function (evento) {
+        var transicion = evento.viewTransition;
+        if (transicion && document.documentElement.classList.contains('con-preloader')) {
+          transicion.ready.catch(function () {}); // saltarla no es un error
+          transicion.skipTransition();
+          transicion = null;
+        }
+        avisar(transicion);
+      }, { once: true });
+    });
+  </script>
+  <link rel="preload" href="/assets/fuentes/poppins-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fuentes/montserrat-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/main.css">
+  <script type="module" src="/js/main.js"></script>
+  <script type="speculationrules">
+    { "prefetch": [{ "where": { "and": [{ "href_matches": "/*" }, { "not": { "href_matches": "/assets/*" } }] }, "eagerness": "moderate" }] }
+  </script>

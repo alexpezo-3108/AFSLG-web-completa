@@ -1,0 +1,361 @@
+.footer {
+  position: relative;
+  background: var(--degradado-footer), var(--verde-noche);
+  color: var(--blanco);
+}
+
+.footer::before {
+  position: absolute;
+  inset: 0;
+  background: url('/assets/iconos/patron.png') 0 0 / 24px;
+  opacity: .16;
+  pointer-events: none;
+  content: '';
+}
+
+.footer__contenido {
+  position: relative;
+  display: grid;
+  gap: 36px;
+  padding-block: 56px 40px;
+  letter-spacing: -.02em;
+}
+
+.footer__marca img {
+  width: 180px;
+  height: auto;
+}
+
+.footer__marca p {
+  max-width: 360px;
+  margin-top: 16px;
+  font-weight: 600;
+  letter-spacing: -.03em;
+}
+
+.footer__frase {
+  padding-bottom: 36px;
+  border-bottom: 1px solid var(--linea-clara);
+  font-family: var(--titulos);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.footer__frase strong {
+  color: var(--lima);
+  font-weight: inherit;
+}
+
+.footer__rotulo {
+  color: var(--lima);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.footer__menu {
+  scroll-margin-top: 100px;
+}
+
+.footer__menu:focus {
+  outline: none;
+}
+
+.footer__enlaces {
+  margin-top: 8px;
+}
+
+.footer__enlaces a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+}
+
+.footer__menu .footer__enlaces {
+  columns: 2;
+  column-gap: 0;
+}
+
+.footer__interes .footer__enlaces {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.footer__contacto dl {
+  display: grid;
+  gap: 24px;
+  margin-top: 14px;
+}
+
+.footer__contacto dt {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 8px;
+  color: rgb(255 255 255 / .72);
+  font-size: 13px;
+  letter-spacing: -.01em;
+}
+
+.footer__contacto dt img {
+  opacity: .72;
+}
+
+.footer__contacto dd {
+  line-height: 1.4;
+}
+
+.footer__proveedor {
+  padding: 20px 18px;
+  border-radius: var(--radio);
+  background: rgb(255 255 255 / .04);
+}
+
+.footer__proveedor p {
+  margin-top: 6px;
+}
+
+.footer__proveedor a {
+  color: var(--amarillo);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.footer__redes ul {
+  display: flex;
+  gap: 4px;
+  margin: 11px 0 0 -4px;
+}
+
+/* Al pasar el mouse, el ícono sube un poco y deja su sombra abajo. El enlace no se mueve, para que no parpadee en el borde */
+.footer__redes a {
+  position: relative;
+  display: block;
+  border-radius: 50%;
+}
+
+.footer__redes a::after {
+  position: absolute;
+  inset: 3px 4px 5px;
+  border-radius: 50%;
+  box-shadow: 0 10px 16px -3px rgb(0 0 0 / .32);
+  opacity: 0;
+  pointer-events: none;
+  content: '';
+}
+
+@media (hover: hover) {
+  .footer__redes a:hover img,
+  .footer__redes a:hover::after {
+    transform: translateY(-5px);
+  }
+
+  .footer__redes a:hover::after {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .footer__redes img,
+  .footer__redes a::after {
+    transition: transform .35s var(--curva-entrada), opacity .35s var(--curva-entrada);
+  }
+}
+
+.footer__legal {
+  position: relative;
+  border-top: 1px solid var(--linea-clara);
+}
+
+.footer__legal > .contenedor {
+  padding-block: 16px 24px;
+}
+
+.footer__legal ul {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 24px;
+}
+
+.footer__legal a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  letter-spacing: -.02em;
+}
+
+.footer__legal p {
+  letter-spacing: -.02em;
+  text-wrap: balance;
+}
+
+/* La misma línea lima del navbar: nace en el centro del enlace, crece hacia los lados y se recoge más rápido */
+.footer__enlaces a,
+.footer__contacto a,
+.footer__legal a {
+  position: relative;
+}
+
+.footer__contacto a {
+  display: inline-block;
+}
+
+.footer__enlaces a::after,
+.footer__contacto a::after,
+.footer__legal a::after {
+  position: absolute;
+  bottom: 6px;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--lima);
+  clip-path: inset(0 50%);
+  pointer-events: none;
+  content: '';
+}
+
+.footer__contacto a::after {
+  bottom: -3px;
+}
+
+.con-movimiento .footer__enlaces a::after,
+.con-movimiento .footer__contacto a::after,
+.con-movimiento .footer__legal a::after {
+  transition: clip-path .12s var(--curva-panel);
+}
+
+.footer__enlaces a:focus-visible::after,
+.footer__contacto a:focus-visible::after,
+.footer__legal a:focus-visible::after {
+  clip-path: inset(0);
+}
+
+@media (hover: hover) {
+  .footer__enlaces a:hover::after,
+  .footer__contacto a:hover::after,
+  .footer__legal a:hover::after {
+    clip-path: inset(0);
+  }
+
+  .con-movimiento .footer__enlaces a:hover::after,
+  .con-movimiento .footer__contacto a:hover::after,
+  .con-movimiento .footer__legal a:hover::after {
+    transition: clip-path .4s var(--curva-entrada);
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .footer__contenido {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .footer__marca,
+  .footer__frase {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 1024px) {
+  .footer__contenido {
+    grid-template:
+      'marca frase frase frase' auto
+      'redes menu contacto atencion' auto
+      'redes menu contacto interes' 1fr
+      'proveedor menu contacto interes' auto
+      / 1fr auto 250px auto;
+    gap: 28px 64px;
+    padding-block: 104px 64px;
+  }
+
+  .footer__marca {
+    grid-area: marca;
+  }
+
+  .footer__marca img {
+    width: 212px;
+  }
+
+  .footer__frase {
+    grid-area: frase;
+    max-width: 706px;
+    padding: 0;
+    border: 0;
+    font-size: 32px;
+    line-height: 1.25;
+  }
+
+  /* Línea que separa las dos filas, de lado a lado */
+  .footer__marca,
+  .footer__frase {
+    margin-bottom: 84px;
+  }
+
+  .footer__contenido::before {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    align-self: start;
+    height: 1px;
+    margin-top: -56px;
+    background: var(--linea-clara);
+    content: '';
+  }
+
+  .footer__menu {
+    position: relative;
+    grid-area: menu;
+  }
+
+  .footer__menu::before {
+    position: absolute;
+    inset: -56px auto -64px -64px;
+    width: 1px;
+    background: var(--linea-clara);
+    content: '';
+  }
+
+  .footer__menu .footer__enlaces {
+    columns: auto;
+  }
+
+  .footer__contacto {
+    grid-area: contacto;
+  }
+
+  .footer__atencion {
+    grid-area: atencion;
+  }
+
+  .footer__interes {
+    grid-area: interes;
+  }
+
+  .footer__interes .footer__enlaces {
+    display: block;
+  }
+
+  .footer__enlaces a {
+    min-height: 36px;
+  }
+
+  .footer__proveedor {
+    grid-area: proveedor;
+    justify-self: start;
+    width: 312px;
+  }
+
+  .footer__redes {
+    grid-area: redes;
+  }
+
+  .footer__legal > .contenedor {
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: 12px;
+  }
+}

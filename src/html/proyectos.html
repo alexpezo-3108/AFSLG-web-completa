@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="es-PE" data-pagina="proyectos">
+<head>
+  <title>Proyectos · Asociación Fondo Social La Granja</title>
+  <meta name="description" content="Conoce los proyectos que la Asociación Fondo Social La Granja impulsa junto a las comunidades de su zona de influencia.">
+  <!-- incluir: parciales/head.html -->
+</head>
+<body class="con-cabecera-clara">
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <!-- incluir: parciales/cabecera.html -->
+  <!-- incluir: parciales/menu-movil.html -->
+  <!-- incluir: parciales/buscador.html -->
+
+  <main id="contenido">
+    <header class="encabezado contenedor">
+      <h1 class="encabezado__titulo titulo-resorte" data-entrada>Proyectos</h1>
+      <div class="encabezado__bajada sube" data-entrada>
+        <p>Conoce los proyectos que impulsamos <strong>junto a las comunidades</strong> de nuestra zona de influencia.</p>
+      </div>
+    </header>
+
+    <!-- Los proyectos salen de src/datos/proyectos.json. Los filtros y las páginas, de los que haya -->
+    <div class="listado" data-listado="proyecto" data-por-pagina="9">
+      <div class="filtros contenedor">
+        <div class="filtros__barra">
+          <div class="filtros__opciones" role="group" aria-label="Categoría">
+            <button class="opcion" type="button" data-filtro="" aria-pressed="true">Todos</button>
+            <button class="opcion" type="button" data-filtro="Educación" aria-pressed="false">Educación</button>
+            <button class="opcion" type="button" data-filtro="Agua" aria-pressed="false" hidden>Agua</button>
+            <button class="opcion" type="button" data-filtro="Infraestructura" aria-pressed="false">Infraestructura</button>
+            <button class="opcion" type="button" data-filtro="Productivo" aria-pressed="false">Productivo</button>
+          </div>
+          <button class="filtros__abrir" type="button" aria-haspopup="dialog" data-abrir-filtros>
+            <img src="/assets/iconos/filtros.svg" alt="" width="18" height="18">
+            Filtros
+          </button>
+          <label class="filtros__orden">
+            <span>Ordenar por:</span>
+            <select data-orden>
+              <option value="recientes">Más recientes</option>
+              <option value="antiguas">Más antiguos</option>
+              <option value="alfabetico">A – Z</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <section class="ultimo contenedor" aria-label="Último proyecto" data-ultimo>
+        <!-- proyectos: parciales/ultimo-proyecto.html 1-1 -->
+      </section>
+
+      <section class="publicaciones contenedor" aria-labelledby="titulo-publicaciones" data-publicaciones>
+        <h2 class="titulo-seccion titulo-resorte" id="titulo-publicaciones">Más <span class="titulo-seccion__acento">proyectos</span></h2>
+        <div class="publicaciones__grilla" data-grilla>
+          <!-- El último proyecto también va aquí, escondido: sale al filtrar, cuando la tarjeta grande no se ve -->
+          <!-- proyectos: parciales/tarjeta-proyecto.html 1-1 {"destacada": " data-destacada hidden"} -->
+          <!-- proyectos: parciales/tarjeta-proyecto.html 2- -->
+        </div>
+        <nav class="paginacion" aria-label="Páginas de proyectos" data-paginacion hidden></nav>
+      </section>
+
+      <div class="sin-resultados sin-resultados--pagina" data-vacio hidden>
+        <img src="/assets/iconos/sin-resultados.svg" alt="" width="200" height="162">
+        <div>
+          <h2 class="sin-resultados__titulo">No hay proyectos con este filtro</h2>
+          <p class="sin-resultados__texto">Prueba con otra categoría o vuelve a ver todos los proyectos.</p>
+        </div>
+        <button class="boton boton--suave" type="button" data-limpiar-filtros>Ver todos</button>
+      </div>
+      <p class="solo-lectores" aria-live="polite" data-estado></p>
+
+      <dialog class="panel-filtros" aria-labelledby="titulo-filtros" data-panel-filtros>
+        <div class="panel-filtros__fondo" data-cerrar-panel></div>
+        <div class="panel-filtros__hoja">
+          <div class="panel-filtros__cabecera">
+            <h2 id="titulo-filtros">Filtrar proyectos</h2>
+            <button class="panel-filtros__cerrar" type="button" aria-label="Cerrar filtros" data-cerrar-panel>
+              <img src="/assets/iconos/cerrar-fino.svg" alt="" width="18" height="18">
+            </button>
+          </div>
+          <div class="panel-filtros__grupo" role="group" aria-labelledby="filtro-categoria">
+            <h3 id="filtro-categoria">Categoría</h3>
+            <button class="opcion" type="button" data-filtro="" aria-pressed="true">Todos</button>
+            <button class="opcion" type="button" data-filtro="Educación" aria-pressed="false">Educación</button>
+            <button class="opcion" type="button" data-filtro="Agua" aria-pressed="false" hidden>Agua</button>
+            <button class="opcion" type="button" data-filtro="Infraestructura" aria-pressed="false">Infraestructura</button>
+            <button class="opcion" type="button" data-filtro="Productivo" aria-pressed="false">Productivo</button>
+          </div>
+          <div class="panel-filtros__grupo" role="group" aria-labelledby="filtro-orden">
+            <h3 id="filtro-orden">Ordenar por</h3>
+            <button class="opcion" type="button" data-opcion-orden="recientes" aria-pressed="true">Más recientes</button>
+            <button class="opcion" type="button" data-opcion-orden="antiguas" aria-pressed="false">Más antiguos</button>
+            <button class="opcion" type="button" data-opcion-orden="alfabetico" aria-pressed="false">A – Z</button>
+          </div>
+          <div class="panel-filtros__pie">
+            <button class="panel-filtros__limpiar" type="button" data-limpiar-filtros>
+              <img src="/assets/iconos/reiniciar.svg" alt="" width="18" height="18">
+              Limpiar
+            </button>
+            <button class="boton boton--principal" type="button" data-cerrar-panel>
+              <span data-ver-resultados>Ver proyectos</span>
+              <span class="boton__icono">
+                <img class="boton__flecha" src="/assets/iconos/flecha.svg" alt="" width="16" height="14">
+              </span>
+            </button>
+          </div>
+        </div>
+      </dialog>
+    </div>
+
+    <!-- incluir: parciales/cta-mesa-de-partes.html -->
+  </main>
+  <!-- incluir: parciales/footer.html -->
+  <!-- incluir: parciales/aviso-cookies.html -->
+</body>
+</html>

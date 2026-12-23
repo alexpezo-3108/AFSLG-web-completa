@@ -1,0 +1,43 @@
+/* Galería de un proyecto en grande. Usa el mismo fondo, movimiento y botón de cerrar que el visor del flyer */
+.visor-galeria__escena {
+  --alto: min(100svh - 210px, 720px);
+  position: relative;
+  width: 100%;
+  height: var(--alto);
+  overflow: clip;
+  touch-action: pan-y pinch-zoom;
+}
+
+.visor-galeria__escena > * {
+  position: absolute;
+  inset: 0;
+  width: min(100%, var(--alto) * var(--forma, 1));
+  height: auto;
+  aspect-ratio: var(--forma, 1);
+  margin: auto;
+  border-radius: var(--radio);
+}
+
+.visor-galeria__escena > .foto-vacia {
+  width: 100%;
+  max-width: 1080px;
+  height: 100%;
+  aspect-ratio: auto;
+}
+
+.visor-galeria__controles {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+
+.visor-galeria__flecha {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 999px;
+  background: var(--vidrio-medio);
+}

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es-PE" data-pagina="convocatoria">
+<head>
+  <title>{{titulo}} · Asociación Fondo Social La Granja</title>
+  <meta name="description" content="{{descripcion}}">
+  <!-- incluir: parciales/head.html -->
+</head>
+<body class="con-cabecera-clara">
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <!-- incluir: parciales/cabecera.html -->
+  <!-- incluir: parciales/menu-movil.html -->
+  <!-- incluir: parciales/buscador.html -->
+
+  <!-- Los datos salen de src/datos/convocatorias.json -->
+  <main id="contenido">
+    <article>
+      <header class="noticia__encabezado noticia__encabezado--migas contenedor">
+        <nav class="migas" aria-label="Ruta de la página">
+          <ol>
+            <li><a href="/">Inicio</a></li>
+            <li><a href="/convocatorias">Convocatorias</a></li>
+            <li aria-current="page">{{nombre}}</li>
+          </ol>
+        </nav>
+        <span class="etiqueta etiqueta--{{etiqueta}}">{{estado}}</span>
+        <h1 class="noticia__titulo titulo-resorte" data-entrada>{{titulo}}</h1>
+      </header>
+
+      <div class="convocatoria contenedor">
+        <div class="convocatoria__flyer">
+{{tarjetaFlyer}}
+        </div>
+        <div class="convocatoria__contenido">
+          <section class="convocatoria__sobre" aria-labelledby="titulo-sobre">
+            <h2 class="noticia__subtitulo" id="titulo-sobre">Sobre la convocatoria</h2>
+            <div class="noticia__parrafos">
+              <p>{{descripcion}}</p>
+            </div>
+          </section>
+          <section aria-labelledby="titulo-documentos">
+            <h2 class="solo-lectores" id="titulo-documentos">Documentos</h2>
+            <div class="documentos__cabecera" aria-hidden="true"><span>Nombre</span> <span>Fecha</span></div>
+            <ul>
+{{documentos}}
+            </ul>
+          </section>
+        </div>
+      </div>
+
+      <div class="convocatoria__compartir contenedor">
+        <!-- incluir: parciales/compartir.html -->
+      </div>
+    </article>
+
+    <!-- incluir: parciales/otras-convocatorias.html -->
+
+    <!-- incluir: parciales/cta-mesa-de-partes.html -->
+  </main>
+{{visorFlyer}}  <!-- incluir: parciales/visor-documento.html -->
+  <!-- incluir: parciales/footer.html -->
+  <!-- incluir: parciales/aviso-cookies.html -->
+</body>
+</html>

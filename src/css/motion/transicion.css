@@ -1,0 +1,29 @@
+/* Cambio de página: una se desvanece y la otra aparece en su lugar. Lo hace el navegador, sin JavaScript.
+   El que no lo conoce cambia de página directo.
+   Se activa en head.html: el permiso tiene que estar antes de que cargue esta hoja */
+
+::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: var(--t-pagina);
+  animation-timing-function: ease-in-out;
+}
+
+/* Mientras dura, la página nueva ya recibe clics y scroll */
+::view-transition {
+  pointer-events: none;
+}
+
+/* El navbar no lleva view-transition-name: como está en el mismo lugar en todas las páginas, se ve quieto,
+   y con el nombre sus botones de vidrio dejarían de desenfocar la foto de atrás */
+
+/* La línea de la página actual se desliza hasta la nueva opción */
+@media (min-width: 1024px) {
+  html:not(.con-panel) .enlaces-principales > li > [aria-current]::after {
+    view-transition-name: linea-actual;
+  }
+
+  ::view-transition-group(linea-actual) {
+    animation-timing-function: var(--curva-entrada);
+  }
+}

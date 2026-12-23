@@ -1,0 +1,22 @@
+/* CTA de mesa de partes: el paisaje va más lento que la página y las personas un poco más rápido.
+   Las hojas se mueven solas, con la brisa de hojas-viento.js.
+   --paralaje va de 0 a 1 y la pone paralaje.js */
+.con-movimiento .cta-mesa {
+  --paralaje: 0;
+  --desde-el-medio: calc(var(--paralaje) - .5);
+}
+
+/* La foto es más alta que su cuadro, así nunca deja un borde vacío al moverse */
+.con-movimiento .cta-mesa__fondo img:first-child {
+  position: absolute;
+  top: -13%;
+  height: 126%;
+  transform: translateY(calc(var(--desde-el-medio) * 20%));
+}
+
+/* Lo que bajan se recorta, para que sigan apoyadas en el borde del cuadro */
+.con-movimiento .cta-mesa__personas {
+  --baja: calc((1 - var(--paralaje)) * 56px);
+  clip-path: inset(0 0 var(--baja));
+  transform: translateY(var(--baja));
+}

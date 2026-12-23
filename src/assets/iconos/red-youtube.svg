@@ -1,0 +1,19 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="62" height="62" viewBox="0 0 62 62" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="youtube" filter="url(#filter0_d_0_112)">
+<rect x="4" y="3" width="54" height="54" rx="27" fill="white" fill-opacity="0.08" shape-rendering="crispEdges"/>
+<rect x="4.5" y="3.5" width="53" height="53" rx="26.5" stroke="white" stroke-opacity="0.35" shape-rendering="crispEdges"/>
+<path id="icono-youtube" d="M42.0189 24.4989C41.889 24.0156 41.6327 23.5746 41.2758 23.2199C40.9189 22.8652 40.4739 22.6093 39.9853 22.4778C38.1923 22 31 22 31 22C31 22 23.8077 22 22.0137 22.4778C21.5253 22.6095 21.0806 22.8655 20.7239 23.2202C20.3672 23.5749 20.111 24.0158 19.9811 24.4989C19.5 26.2815 19.5 30 19.5 30C19.5 30 19.5 33.7185 19.9811 35.5011C20.111 35.9844 20.3673 36.4254 20.7242 36.7801C21.0811 37.1348 21.5261 37.3907 22.0147 37.5222C23.8077 38 31 38 31 38C31 38 38.1923 38 39.9863 37.5222C40.4749 37.3908 40.92 37.1349 41.2769 36.7802C41.6338 36.4255 41.89 35.9844 42.0199 35.5011C42.5 33.7185 42.5 30 42.5 30C42.5 30 42.5 26.2815 42.0189 24.4989ZM28.6473 33.376V26.624L34.6589 30L28.6473 33.376Z" fill-rule="evenodd" clip-rule="evenodd" fill="white"/>
+</g>
+<defs>
+<filter id="filter0_d_0_112" x="0" y="0" width="62" height="62" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="1"/>
+<feGaussianBlur stdDeviation="2"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.1 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_112"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_112" result="shape"/>
+</filter>
+</defs>
+</svg>

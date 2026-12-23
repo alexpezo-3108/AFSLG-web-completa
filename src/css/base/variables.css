@@ -1,0 +1,92 @@
+:root {
+  /* Colores */
+  --verde-bosque: #32502a;
+  --verde-noche: #17331f;
+  --lima: #aacc4a;
+  --oliva: #758434;
+  --amarillo: #ecc725;
+  --crema: #f6f3ea;
+  --crema-suave: #fdfcf8;
+  --blanco: #ffffff;
+  --negro: #1c1c1b;
+  --gris-texto: #4d4d4a;
+  --gris-secundario: #707070;
+  --gris-suave: #f7f7f7;
+  --linea: #e2e2e2;
+  --error-borde: #de867b;
+  --error-texto: #ba5245;
+
+  /* Vidrios y velos sobre foto */
+  --vidrio: rgb(255 255 255 / .12);
+  --vidrio-medio: rgb(255 255 255 / .18);
+  --vidrio-borde: rgb(255 255 255 / .3);
+  --vidrio-linea: rgb(255 255 255 / .64);
+  --sombra-barra: rgb(0 0 0 / .32);
+
+  /* Degradados */
+  --degradado-boton: linear-gradient(90deg, #f4f61e 0%, #b8d63a 50%, #7fa83a 100%);
+  --malla-base: #c8de38;
+  --malla-luz: rgb(255 255 210 / .6);
+  --malla-amarillo: #f7f43a;
+  --malla-verde: #a3c640;
+  --oscuro-reposo: linear-gradient(90deg, #1f3f24, #32502a);
+  --oscuro-presionado: linear-gradient(90deg, #17331f, #264a2a);
+  --oscuro-base: #335f30;
+  --oscuro-luz: rgb(170 204 74 / .09);
+  --oscuro-amarillo: #416030;
+  --oscuro-verde: #274a29;
+  --verde-tenue: rgb(50 80 42 / .1);
+  --verde-tenue-hover: rgb(50 80 42 / .16);
+  --degradado-navbar: linear-gradient(90deg, #17331f, #32502a);
+  --degradado-navbar-oscuro: linear-gradient(90deg, #132b1a, #213a20);
+  --velo-tarjeta: linear-gradient(180deg, rgb(15 33 20 / 0) 35%, rgb(15 33 20 / .88) 100%);
+
+  --degradado-etiqueta: linear-gradient(90deg, #f8de55, #ecc725 50%, #ddaf14);
+  --degradado-seccion: rgb(58 98 52), rgb(42 74 47) 50%, rgb(30 57 36) 75%, rgb(18 40 24);
+  --degradado-footer: linear-gradient(180deg, rgb(50 80 42), rgb(50 80 42 / 0));
+
+  /* Líneas y sombras */
+  --linea-verde: rgb(23 51 31 / .18);
+  --linea-verde-suave: rgb(23 51 31 / .1);
+  --linea-clara: rgb(255 255 255 / .18);
+  --sombra-suave: 0 8px 20px rgb(23 51 31 / .08);
+  --sombra-tarjeta: 0 12px 32px rgb(51 79 41 / .12);
+  --sombra-flotante: 0 1px 2px rgb(10 23 15 / .14), 0 6px 10px -3px rgb(10 23 15 / .15), 0 18px 24px -12px rgb(10 23 15 / .21);
+  --sombra-flotante-oscura: 0 2px 3px rgb(0 0 0 / .16), 0 8px 12px -3px rgb(0 0 0 / .18), 0 20px 28px -12px rgb(0 0 0 / .28);
+  --sombra-panel: 0 12px 32px rgb(10 23 15 / .18);
+
+  /* Tipografía */
+  --titulos: 'Poppins', system-ui, sans-serif;
+  --textos: 'Montserrat', system-ui, sans-serif;
+
+  /* Medidas */
+  --margen: 20px;
+  --ancho-maximo: 1536px;
+  --seccion-arriba: 64px;
+  --seccion-abajo: 72px;
+  --radio: 12px;
+  --radio-control: 8px;
+  --radio-interior: 6px;
+
+  /* Tiempos */
+  --t-rapido: .25s;
+  --t-medio: .5s;
+  --t-largo: .9s;
+  --t-titulo: .75s;
+  --paso: .08s;
+  --paso-palabra: .06s;
+  --t-pagina: .45s;
+
+  /* Curvas */
+  --curva-entrada: cubic-bezier(.22, 1, .36, 1);
+  --curva-resorte: cubic-bezier(.3, 1.5, .5, 1);
+  --curva-panel: cubic-bezier(.65, 0, .15, 1);
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --margen: 48px;
+    --seccion-arriba: 104px;
+    --seccion-abajo: 112px;
+  }
+}

@@ -1,0 +1,117 @@
+.compartir {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px 12px;
+  padding-block: 34px 24px;
+  border-block: 1px solid var(--linea);
+}
+
+.compartir__redes {
+  display: flex;
+  gap: 8px;
+}
+
+.compartir__redes a {
+  display: block;
+  border-radius: 999px;
+}
+
+.compartir__redes img {
+  width: 40px;
+  height: 40px;
+}
+
+.compartir__copiar {
+  position: relative;
+  width: 100%;
+  height: 44px;
+}
+
+/* Aparece al copiar y luego se va. El margen compensa su ancho y su espacio, para que el texto no se corra */
+.compartir__check {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin-right: -32px;
+  border-radius: 50%;
+  background: var(--verde-bosque);
+  transform: scale(0);
+}
+
+.compartir__check::before {
+  display: block;
+  height: 100%;
+  background: url('/assets/iconos/check.svg') center / contain no-repeat;
+  clip-path: inset(0 100% 0 0);
+  content: '';
+}
+
+.esta-copiado .compartir__check {
+  transform: none;
+}
+
+.esta-copiado .compartir__check::before {
+  clip-path: inset(0);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .compartir__check {
+    transition: transform var(--t-rapido) var(--curva-panel);
+  }
+
+  .esta-copiado .compartir__check {
+    transition: transform var(--t-medio) var(--curva-resorte);
+  }
+
+  /* El trazo se dibuja cuando el círculo ya está */
+  .esta-copiado .compartir__check::before {
+    transition: clip-path .35s .2s var(--curva-entrada);
+  }
+}
+
+/* Los enlaces los arma compartir.js */
+@media (scripting: none) {
+  .compartir {
+    display: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  .compartir {
+    gap: 16px;
+    padding-block: 24px;
+  }
+
+  .compartir__redes img {
+    width: 44px;
+    height: 44px;
+  }
+
+  .compartir__copiar {
+    width: 150px;
+    margin-left: auto;
+    padding-inline: 0;
+  }
+
+  .compartir__check {
+    position: absolute;
+    top: calc(50% - 15px);
+    right: calc(100% + 12px);
+    width: 30px;
+    height: 30px;
+    margin-right: 0;
+  }
+}
+
+/* Como las redes del footer: suben un poco */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .compartir__redes a {
+    transition: transform .35s var(--curva-entrada), box-shadow .35s var(--curva-entrada);
+  }
+
+  .compartir__redes a:hover {
+    box-shadow: 0 8px 14px -6px rgb(10 23 15 / .3);
+    transform: translateY(-3px);
+  }
+}

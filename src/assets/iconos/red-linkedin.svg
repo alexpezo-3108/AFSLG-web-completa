@@ -1,0 +1,19 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="62" height="62" viewBox="0 0 62 62" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="linkedin" filter="url(#filter0_d_0_108)">
+<rect x="4" y="3" width="54" height="54" rx="27" fill="white" fill-opacity="0.08" shape-rendering="crispEdges"/>
+<rect x="4.5" y="3.5" width="53" height="53" rx="26.5" stroke="white" stroke-opacity="0.35" shape-rendering="crispEdges"/>
+<path id="icono-linkedin" d="M39.095 38.0998H35.6891V32.7629C35.6891 31.4902 35.6632 29.8524 33.9143 29.8524C32.1385 29.8524 31.8673 31.2372 31.8673 32.669V38.0998H28.4614V27.125H31.7331V28.621H31.7772C32.2343 27.7585 33.346 26.848 35.0068 26.848C38.4578 26.848 39.096 29.1193 39.096 32.0758L39.095 38.0998ZM24.6146 25.6233C23.5183 25.6233 22.6376 24.7359 22.6376 23.6443C22.6376 22.5538 23.5192 21.6673 24.6146 21.6673C25.7071 21.6673 26.5926 22.5538 26.5926 23.6443C26.5926 24.7359 25.7062 25.6233 24.6146 25.6233ZM26.3224 38.0998H22.9069V27.125H26.3224V38.0998ZM40.799 18.5H21.1972C20.259 18.5 19.5 19.2418 19.5 20.157V39.843C19.5 40.7592 20.259 41.5 21.1972 41.5H40.7961C41.7333 41.5 42.5 40.7592 42.5 39.843V20.157C42.5 19.2418 41.7333 18.5 40.7961 18.5H40.799Z" fill="white"/>
+</g>
+<defs>
+<filter id="filter0_d_0_108" x="0" y="0" width="62" height="62" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="1"/>
+<feGaussianBlur stdDeviation="2"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.1 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_108"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_108" result="shape"/>
+</filter>
+</defs>
+</svg>

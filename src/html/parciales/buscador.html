@@ -1,0 +1,52 @@
+<dialog class="buscador" aria-label="Buscador" data-buscador>
+  <div class="buscador__fondo" data-cerrar-panel></div>
+  <div class="buscador__capa">
+    <div class="buscador__panel">
+      <form class="buscador__campo" role="search" data-buscador-formulario>
+        <img src="/assets/iconos/lupa-verde.svg" alt="" width="22" height="22">
+        <input type="search" name="busqueda" placeholder="Busca en la web" aria-label="Busca en la web" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+        <button class="buscador__cerrar" type="button" aria-label="Cerrar buscador" data-cerrar-panel>
+          <img src="/assets/iconos/cerrar-fino.svg" alt="" width="18" height="18">
+        </button>
+      </form>
+      <p class="buscador__ayuda">Busca en noticias, convocatorias, proyectos y documentos. Presiona Enter para ver todos los resultados.</p>
+      <p class="solo-lectores" role="status" data-buscador-aviso></p>
+
+      <div class="buscador__contenido" data-lenis-prevent data-buscador-contenido hidden>
+        <div class="buscador__columnas" data-buscador-resultados></div>
+        <div class="buscador__pie" data-buscador-pie>
+          <button class="boton boton--suave" type="button" data-buscador-todos>
+            <span data-buscador-todos-texto></span>
+            <img src="/assets/iconos/flecha.svg" alt="" width="16" height="14">
+          </button>
+        </div>
+        <div class="sin-resultados" data-buscador-vacio hidden>
+          <img src="/assets/iconos/sin-resultados.svg" alt="" width="200" height="162">
+          <div>
+            <h2 class="sin-resultados__titulo">No encontramos resultados para “<span data-buscador-frase></span>”</h2>
+            <p class="sin-resultados__texto">Revisa la ortografía o prueba con palabras más generales, como “reglamento” o “convocatoria”.</p>
+          </div>
+          <button class="boton boton--suave" type="button" data-buscador-limpiar>Limpiar búsqueda</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <template data-plantilla-grupo>
+    <section class="buscador__grupo">
+      <h2 class="buscador__etiqueta"></h2>
+      <ul></ul>
+    </section>
+  </template>
+  <template data-plantilla-resultado>
+    <li>
+      <a class="resultado">
+        <span class="resultado__icono"></span>
+        <span class="resultado__texto">
+          <span class="resultado__titulo"></span>
+          <span class="resultado__detalle"></span>
+        </span>
+      </a>
+    </li>
+  </template>
+</dialog>

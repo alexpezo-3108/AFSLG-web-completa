@@ -1,0 +1,306 @@
+.tarjeta-noticia {
+  position: relative;
+  border-radius: var(--radio);
+  color: var(--blanco);
+}
+
+/* El enlace del título cubre toda la tarjeta. Por eso el texto se ubica con grid y no con position */
+.tarjeta-noticia__titulo a::after {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  border-radius: var(--radio);
+  content: '';
+}
+
+.tarjeta-noticia__titulo a:focus-visible {
+  outline: none;
+}
+
+.tarjeta-noticia__titulo a:focus-visible::after {
+  outline: 2px solid var(--lima);
+  outline-offset: -4px;
+}
+
+.tarjeta-noticia__titulo {
+  font-family: var(--titulos);
+  font-weight: 600;
+}
+
+.tarjeta-noticia__datos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+}
+
+.tarjeta-noticia time {
+  color: rgb(255 255 255 / .8);
+  font-size: 13px;
+  letter-spacing: -.01em;
+}
+
+/* Destacada: la foto llena la tarjeta */
+.tarjeta-noticia--destacada {
+  display: grid;
+  grid-template: 100% / 100%;
+  height: 440px;
+  overflow: clip;
+}
+
+.tarjeta-noticia--destacada .tarjeta-noticia__foto {
+  grid-area: 1 / 1;
+  height: 100%;
+}
+
+.tarjeta-noticia--destacada .tarjeta-noticia__foto::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgb(15 33 20 / 0) 30%, rgb(15 33 20 / .78) 75%, rgb(15 33 20 / .8));
+  content: '';
+}
+
+.tarjeta-noticia--destacada .etiqueta {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+}
+
+.tarjeta-noticia--destacada .tarjeta-noticia__texto {
+  z-index: 1;
+  grid-area: 1 / 1;
+  align-self: end;
+  margin: 0 16px 16px 16px;
+}
+
+.tarjeta-noticia--destacada .tarjeta-noticia__titulo {
+  margin-block: 10px;
+  font-size: 20px;
+  line-height: 1.22;
+  letter-spacing: -.02em;
+}
+
+.tarjeta-noticia--destacada .tarjeta-noticia__texto > p:last-child {
+  line-height: 1.4;
+  letter-spacing: -.02em;
+}
+
+.tarjeta-noticia .boton-redondo {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+}
+
+/* Compacta: foto chica a la izquierda */
+.tarjeta-noticia--compacta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px 12px 12px;
+  background: rgb(255 255 255 / .1);
+}
+
+.tarjeta-noticia--compacta .tarjeta-noticia__foto {
+  flex: none;
+  width: 88px;
+  height: 104px;
+  border-radius: var(--radio-control);
+}
+
+.tarjeta-noticia--compacta .tarjeta-noticia__titulo {
+  margin-top: 8px;
+  font-size: 17px;
+  line-height: 1.25;
+  letter-spacing: -.03em;
+}
+
+/* De lista: la foto llena la tarjeta y el texto va abajo. La flecha solo sale al pasar el mouse */
+.tarjeta-noticia--lista {
+  display: grid;
+  grid-template: 100% / 100%;
+  height: 300px;
+  overflow: clip;
+}
+
+.tarjeta-noticia--lista .tarjeta-noticia__foto {
+  grid-area: 1 / 1;
+  height: 100%;
+}
+
+.tarjeta-noticia--lista .tarjeta-noticia__foto::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgb(10 13 10 / 0) 30%, rgb(10 13 10 / .85));
+  content: '';
+}
+
+.tarjeta-noticia--lista .etiqueta {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+}
+
+.tarjeta-noticia--lista .tarjeta-noticia__texto {
+  z-index: 1;
+  grid-area: 1 / 1;
+  align-self: end;
+  margin: 0 20px 20px 20px;
+}
+
+.tarjeta-noticia--lista .tarjeta-noticia__datos {
+  font-size: 13px;
+  letter-spacing: -.01em;
+}
+
+.tarjeta-noticia--lista .tarjeta-noticia__titulo {
+  margin-top: 6px;
+  font-size: 17px;
+  line-height: 1.25;
+  letter-spacing: -.03em;
+}
+
+.tarjeta-noticia--lista .boton-redondo {
+  top: auto;
+  right: 20px;
+  bottom: 20px;
+  transform: scale(0);
+}
+
+@media (min-width: 1024px) {
+  .tarjeta-noticia--lista {
+    height: 440px;
+  }
+
+  .tarjeta-noticia--lista .etiqueta {
+    top: 28px;
+    left: 28px;
+  }
+
+  .tarjeta-noticia--lista .tarjeta-noticia__texto {
+    margin: 0 92px 28px 28px;
+  }
+
+  .tarjeta-noticia--lista .tarjeta-noticia__titulo {
+    margin-top: 8px;
+    font-size: 20px;
+    line-height: 1.22;
+    letter-spacing: -.02em;
+  }
+
+  .tarjeta-noticia--destacada {
+    height: 100%;
+    min-height: 584px;
+  }
+
+  .tarjeta-noticia--destacada .etiqueta {
+    top: 24px;
+    left: 24px;
+  }
+
+  .tarjeta-noticia--destacada .tarjeta-noticia__texto {
+    margin: 0 100px 24px 24px;
+    max-width: 520px;
+  }
+
+  .tarjeta-noticia--destacada .tarjeta-noticia__titulo {
+    font-size: 24px;
+    line-height: 1.25;
+  }
+
+  .tarjeta-noticia--destacada .tarjeta-noticia__texto > p:last-child {
+    max-width: 340px;
+  }
+
+  .tarjeta-noticia .boton-redondo {
+    top: auto;
+    right: 24px;
+    bottom: 24px;
+  }
+
+  .tarjeta-noticia--compacta {
+    gap: 24px;
+    min-height: 184px;
+    padding: 12px 24px 12px 12px;
+  }
+
+  .tarjeta-noticia--compacta .tarjeta-noticia__foto {
+    align-self: stretch;
+    width: clamp(150px, 13vw, 184px);
+    height: auto;
+  }
+
+  .tarjeta-noticia--compacta .tarjeta-noticia__titulo {
+    margin-top: 14px;
+    font-size: clamp(20px, 1.55vw, 22px);
+    line-height: 1.22;
+    letter-spacing: -.02em;
+  }
+}
+
+/* Destacada: una segunda flecha espera fuera del círculo, abajo a la izquierda */
+.tarjeta-noticia--destacada .boton-redondo {
+  overflow: clip;
+}
+
+.tarjeta-noticia--destacada .boton-redondo > img,
+.tarjeta-noticia--destacada .boton-redondo::after {
+  grid-area: 1 / 1;
+}
+
+.tarjeta-noticia--destacada .boton-redondo::after {
+  width: 18px;
+  height: 18px;
+  background: url('/assets/iconos/flecha-diagonal.svg') center / contain no-repeat;
+  transform: translate(-32px, 32px);
+  content: '';
+}
+
+/* Al pasar el mouse la tarjeta se aclara. En la destacada, además, la flecha sale por la diagonal y entra la otra */
+@media (hover: hover) {
+  .tarjeta-noticia--lista:hover .tarjeta-noticia__foto > * {
+    filter: brightness(1.12);
+  }
+
+  .tarjeta-noticia--lista:hover .boton-redondo {
+    transform: none;
+  }
+
+  .tarjeta-noticia--compacta:hover {
+    background: rgb(255 255 255 / .17);
+  }
+
+  .tarjeta-noticia--destacada:hover .tarjeta-noticia__foto img {
+    filter: brightness(1.12);
+  }
+
+  .tarjeta-noticia--destacada:hover .boton-redondo > img {
+    transform: translate(32px, -32px);
+  }
+
+  .tarjeta-noticia--destacada:hover .boton-redondo::after {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tarjeta-noticia--lista .tarjeta-noticia__foto > * {
+    transition: scale var(--t-medio) var(--curva-entrada), filter .35s var(--curva-entrada);
+  }
+
+  .tarjeta-noticia--lista .boton-redondo {
+    transition: transform .4s var(--curva-entrada);
+  }
+
+  .tarjeta-noticia--compacta {
+    transition: background-color .35s var(--curva-entrada);
+  }
+
+  .tarjeta-noticia--destacada .boton-redondo > img,
+  .tarjeta-noticia--destacada .boton-redondo::after {
+    transition: transform .55s var(--curva-panel);
+  }
+
+  .tarjeta-noticia--destacada:hover .boton-redondo::after {
+    transition-delay: .07s;
+  }
+}

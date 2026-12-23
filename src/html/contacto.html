@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="es-PE" data-pagina="contacto">
+<head>
+  <title>Contacto · Asociación Fondo Social La Granja</title>
+  <meta name="description" content="Escribe a la Asociación Fondo Social La Granja: formulario de contacto, mesa de partes virtual y horario de atención en Querocoto.">
+  <!-- incluir: parciales/head.html -->
+</head>
+<body class="con-cabecera-clara">
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <!-- incluir: parciales/cabecera.html -->
+  <!-- incluir: parciales/menu-movil.html -->
+  <!-- incluir: parciales/buscador.html -->
+
+  <main class="contacto contenedor" id="contenido">
+    <!-- PENDIENTE antes de publicar: la dirección que recibe los mensajes va en src/datos/enlaces.json. Mientras esté vacía
+         no se envía nada: solo se muestra la confirmación, con el número de ejemplo de data-prueba. Ver docs/05-ANTES-DE-PUBLICAR -->
+    <section class="formulario formulario--contacto" data-formulario data-destino="{{enlaces.formularioContacto}}" data-prueba="CON-2026-0000">
+      <form class="formulario__cuerpo" method="post">
+        <header class="formulario__cabeza">
+          <h1 class="titulo-seccion titulo-resorte" data-entrada>Escríbenos, <span class="titulo-seccion__acento">estamos para escucharte</span></h1>
+          <p class="formulario__bajada">¿Tienes una consulta sobre convocatorias, proyectos o documentos? Envíanos un mensaje y te responderemos en un plazo de 5 días hábiles.</p>
+        </header>
+        <hr class="formulario__linea">
+        <div class="formulario__campos">
+          <div class="formulario__fila">
+            <!-- incluir: parciales/campo.html {"nombre":"nombres","solo":"letras","maximo":"80","etiqueta":"Nombres y apellidos *","tipo":"text","autocompletar":"name","ejemplo":"Ej. María Pérez","obligatorio":"required"} -->
+            <!-- incluir: parciales/campo.html {"nombre":"celular","solo":"celular","maximo":"20","etiqueta":"Celular *","tipo":"tel","autocompletar":"tel","ejemplo":"Ej. 987 654 321","obligatorio":"required"} -->
+          </div>
+          <div class="formulario__fila">
+            <!-- incluir: parciales/campo.html {"nombre":"correo","solo":"correo","maximo":"120","etiqueta":"Correo electrónico","tipo":"email","autocompletar":"email","ejemplo":"Ej. nombre@correo.com","ayuda":"Opcional"} -->
+            <div class="campo">
+              <label class="campo__etiqueta" for="asunto">Asunto *</label>
+              <select class="campo__control campo__control--lista" id="asunto" name="asunto" required data-error="Elige un asunto.">
+                <option value="" selected disabled hidden>Selecciona un asunto</option>
+                <option>Consulta general</option>
+                <option>Convocatorias</option>
+                <option>Proyectos</option>
+                <option>Documentos</option>
+                <option>Reclamo o sugerencia</option>
+                <option>Otro</option>
+              </select>
+            </div>
+          </div>
+          <div class="campo">
+            <label class="campo__etiqueta" for="mensaje">Mensaje *</label>
+            <textarea class="campo__control campo__control--texto" id="mensaje" name="mensaje" placeholder="Escribe tu mensaje" maxlength="3000" required data-error="Escribe tu mensaje."></textarea>
+          </div>
+          <!-- incluir: parciales/campo-acepto.html -->
+        </div>
+        <!-- incluir: parciales/formulario-enviar.html {"texto":"Enviar mensaje"} -->
+      </form>
+
+      <!-- Reemplaza al formulario cuando el mensaje se envió -->
+      <template data-enviado>
+        <div class="enviado">
+          <img class="enviado__dibujo" src="/assets/iconos/enviado.svg" alt="" width="300" height="240">
+          <div class="enviado__texto">
+            <h1 class="titulo-seccion" tabindex="-1" data-enviado-titulo>¡Mensaje enviado!</h1>
+            <p>Gracias, <span data-nombre></span>. Recibimos tu mensaje y te responderemos en un plazo máximo de 5 días hábiles al correo o celular que nos dejaste.</p>
+          </div>
+          <!-- incluir: parciales/enviado-acciones.html -->
+        </div>
+      </template>
+    </section>
+
+    <aside class="contacto__lado" aria-label="Canales de atención">
+      <figure class="oficina">
+        <img class="oficina__foto" src="/assets/imagenes/contacto/equipo.webp" alt="Equipo de la Asociación Fondo Social La Granja saludando en un patio" width="1120" height="800">
+        <img class="oficina__arcos" src="/assets/iconos/arcos.svg" alt="" width="560" height="400">
+        <figcaption class="oficina__texto">
+          <strong>Atención presencial en Querocoto</strong>
+          <span>Pasaje José Olaya Cuadra 01 N.º 100, Querocoto, Chota, Cajamarca</span>
+        </figcaption>
+      </figure>
+
+      <ul class="canales">
+        <li>
+          <a class="canal canal--verde" href="mailto:mesadepartes@afslg.org">
+            <span class="canal__icono"><img src="/assets/iconos/canal-mesa.svg" alt="" width="24" height="24"></span>
+            <span class="canal__texto">
+              <span class="canal__nombre">Mesa de partes virtual</span>
+              <span class="canal__dato">mesadepartes@<wbr>afslg.org</span>
+              <span class="canal__nombre">Solicitudes, cartas y expedientes en PDF.</span>
+            </span>
+            <span class="enlace-circulo canal__enviar">
+              <span class="enlace-circulo__texto">Enviar</span>
+              <img src="/assets/iconos/flecha-circulo.svg" alt="" width="32" height="32">
+            </span>
+          </a>
+        </li>
+        <li class="canal">
+          <span class="canal__icono"><img src="/assets/iconos/canal-horario.svg" alt="" width="24" height="24"></span>
+          <span class="canal__texto">
+            <span class="canal__nombre">Horario de atención</span>
+            <span class="canal__dato">Lunes a viernes, 8:00&nbsp;a.&nbsp;m. a 5:00&nbsp;p.&nbsp;m.</span>
+          </span>
+        </li>
+      </ul>
+
+      <div class="contacto__redes">
+        <h2>Síguenos</h2>
+        <ul>
+          <li><a href="{{enlaces.facebook}}" target="_blank" rel="noopener"><img src="/assets/iconos/red-facebook-color.svg" alt="Facebook" width="48" height="48"></a></li>
+          <li><a href="{{enlaces.instagram}}" target="_blank" rel="noopener"><img src="/assets/iconos/red-instagram-color.svg" alt="Instagram" width="48" height="48"></a></li>
+          <li><a href="{{enlaces.linkedin}}" target="_blank" rel="noopener"><img src="/assets/iconos/red-linkedin-color.svg" alt="LinkedIn" width="48" height="48"></a></li>
+          <li><a href="{{enlaces.youtube}}" target="_blank" rel="noopener"><img src="/assets/iconos/red-youtube-color.svg" alt="YouTube" width="48" height="48"></a></li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <!-- incluir: parciales/footer.html -->
+  <!-- incluir: parciales/aviso-cookies.html -->
+</body>
+</html>

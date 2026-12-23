@@ -1,0 +1,1503 @@
+/* 01 · Hero */
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: max(100svh, 620px);
+  overflow: clip;
+  background: var(--verde-noche);
+  color: var(--blanco);
+}
+
+/* La foto siempre cubre su marco. --foco es el punto que queda al centro, contado sobre la foto 4:3 original.
+   El archivo no trae la franja de abajo, donde estaba impresa la fecha de la cámara. */
+.hero__foto {
+  --zoom-ancho: 294cqw;
+  --zoom-alto: 175cqh;
+  --foco-x: .5;
+  --foco-y: .6;
+  position: absolute;
+  inset: 0 0 auto;
+  height: 64.5%;
+  container-type: size;
+}
+
+.hero__foto img {
+  --ancho: max(var(--zoom-ancho), var(--zoom-alto) * 4 / 3);
+  position: absolute;
+  top: calc(50cqh - var(--ancho) * .75 * var(--foco-y));
+  left: calc(50cqw - var(--ancho) * var(--foco-x));
+  width: var(--ancho);
+  max-width: none;
+  height: auto;
+  aspect-ratio: 2400 / 1632;
+}
+
+/* El velo son dos capas para que cada una entre desde su lado en el preloader */
+.hero__velo {
+  position: absolute;
+  inset: 0;
+}
+
+.hero__velo--arriba {
+  background: linear-gradient(180deg, rgb(23 51 31 / .7) 0%, rgb(23 51 31 / .1) 17%, rgb(23 51 31 / 0) 34%);
+}
+
+.hero__velo--abajo {
+  background: linear-gradient(
+    180deg,
+    rgb(23 51 31 / 0) 17%,
+    rgb(23 51 31 / .05) 34%,
+    rgb(23 51 31 / .86) 55%,
+    rgb(23 51 31) 64%
+  );
+}
+
+.hero__contenido {
+  position: relative;
+  padding-block: 88px 20px;
+}
+
+.hero__texto {
+  --tras-titulo: .36s;
+}
+
+.hero__titulo {
+  font-family: var(--titulos);
+  letter-spacing: -.02em;
+}
+
+.hero__linea {
+  display: block;
+  font-size: clamp(18px, 6.1vw, 22px);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.hero__linea--destacada {
+  font-size: clamp(48px, 15.47vw, 72px);
+  font-weight: 700;
+  line-height: .95;
+  letter-spacing: -.026em;
+}
+
+.hero__bajada {
+  max-width: 560px;
+  margin-top: 20px;
+  font-weight: 600;
+  letter-spacing: -.03em;
+}
+
+.hero__bajada strong {
+  font-weight: inherit;
+}
+
+.hero__botones {
+  display: flex;
+  gap: 8px;
+  max-width: 420px;
+  margin-top: 20px;
+}
+
+.hero__botones .boton {
+  flex: 1 1 0;
+}
+
+.hero__pie {
+  position: relative;
+  border-top: 1px solid rgb(255 255 255 / .2);
+}
+
+.hero__pie > .contenedor {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 12px;
+}
+
+.hero__flechas {
+  display: none;
+}
+
+.hero__contador {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -.01em;
+}
+
+.hero__sello {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -.02em;
+}
+
+.hero__sello img {
+  width: auto;
+  height: 38px;
+}
+
+/* Las fotos 2 y 3 esperan ocultas. Las abre slider-hero.js */
+.hero__foto + .hero__foto {
+  visibility: hidden;
+}
+
+.hero__foto + .hero__foto.es-actual {
+  visibility: visible;
+}
+
+.hero__foto.esta-entrando {
+  z-index: 1;
+}
+
+.hero__foto.esta-entrando ~ .hero__velo,
+.hero__contenido,
+.hero__pie {
+  z-index: 1;
+}
+
+.hero__foto + .hero__foto img {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  object-fit: cover;
+}
+
+.hero__control {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.hero__pausa {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-block: -8px;
+}
+
+.hero__icono-seguir,
+.hero__pausa.esta-en-pausa .hero__icono-pausa {
+  display: none;
+}
+
+.hero__pausa.esta-en-pausa .hero__icono-seguir {
+  display: inline;
+}
+
+/* Sin JavaScript no hay slider que controlar */
+html:not(.esta-iniciado) .hero__control {
+  visibility: hidden;
+}
+
+/* Estas fotos son más claras: un velo arriba y a la izquierda para leer el menú y el título */
+.hero__foto + .hero__foto::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgb(10 23 15 / .6), rgb(10 23 15 / 0) 30%);
+  content: '';
+}
+
+/* Los dos botones entran en una línea sin salirse del margen */
+@media (max-width: 389px) {
+  .hero__botones .boton--principal {
+    gap: 8px;
+    padding-left: 12px;
+  }
+
+  .hero__botones .boton--vidrio {
+    padding-inline: 8px;
+  }
+}
+
+@media (max-width: 374px) {
+  .hero__botones .boton {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 359px) {
+  .hero__botones {
+    flex-direction: column;
+  }
+
+  .hero__botones .boton {
+    flex: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero__foto {
+    --zoom-ancho: 133.9cqw;
+    --zoom-alto: 160.7cqh;
+    --foco-x: .38;
+    --foco-y: .584;
+    height: 100%;
+  }
+
+  /* El cielo de la foto del puente queda detrás del menú. Se aclara en varios pasos para que no se note dónde termina */
+  .hero__foto:first-child::after {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 280px;
+    background: linear-gradient(
+      180deg,
+      rgb(10 23 15 / .45) 0,
+      rgb(10 23 15 / .42) 30%,
+      rgb(10 23 15 / .24) 53%,
+      rgb(10 23 15 / .08) 77%,
+      rgb(10 23 15 / 0) 100%
+    );
+    content: '';
+  }
+
+  .hero__foto + .hero__foto::after {
+    background:
+      linear-gradient(180deg, rgb(10 23 15 / .7), rgb(10 23 15 / 0) 28%),
+      linear-gradient(90deg, rgb(10 23 15 / .6), rgb(10 23 15 / 0) 62%);
+  }
+
+  /* El pueblo ya es oscuro arriba: necesita menos velo que la inauguración */
+  .hero__foto + .hero__foto--pueblo::after {
+    background:
+      linear-gradient(180deg, rgb(10 23 15 / .46) 0, rgb(10 23 15 / .36) 10%, rgb(10 23 15 / .12) 22%, rgb(10 23 15 / 0) 32%),
+      linear-gradient(90deg, rgb(10 23 15 / .4), rgb(10 23 15 / .26) 30%, rgb(10 23 15 / 0) 62%);
+  }
+
+  .hero__velo--arriba {
+    display: none;
+  }
+
+  .hero__velo--abajo {
+    background:
+      radial-gradient(42% 25% at 30% 72%, rgb(10 23 15 / .5) 0, rgb(10 23 15 / .44) 55%, rgb(10 23 15 / 0) 100%),
+      linear-gradient(270deg, rgb(0 0 0 / 0) 19.8%, rgb(0 0 0 / .24) 100%);
+  }
+
+  .hero__contenido {
+    padding-block: 150px 56px;
+  }
+
+  /* En Figma el bloque de texto sale 8 px del margen */
+  .hero__texto {
+    max-width: min(56vw, 745px);
+    margin-left: -8px;
+  }
+
+  .hero__linea {
+    font-size: min(3.056vw, 44px);
+    line-height: .9;
+  }
+
+  .hero__linea--destacada {
+    font-size: min(7.605vw, 109.5px);
+  }
+
+  .hero__bajada {
+    max-width: none;
+    margin-top: 24px;
+    font-size: 18px;
+    line-height: 1.6;
+  }
+
+  .hero__bajada strong {
+    font-weight: 800;
+  }
+
+  .hero__botones {
+    gap: 12px;
+    max-width: none;
+    margin-top: 36px;
+  }
+
+  .hero__botones .boton {
+    flex: none;
+  }
+
+  .hero__pie {
+    border-color: var(--vidrio-linea);
+    background: var(--sombra-barra);
+  }
+
+  .hero__pie > .contenedor {
+    padding-block: 24px;
+  }
+
+  .hero__control {
+    gap: 20px;
+  }
+
+  .hero__pausa {
+    margin-left: -12px;
+  }
+
+  .hero__flechas {
+    display: flex;
+    gap: 18px;
+  }
+
+  /* El mismo vidrio de "Ver convocatorias". El borde y el fondo vienen en el ícono */
+  .hero__flechas button {
+    display: grid;
+    border-radius: var(--radio-control);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+  }
+
+  .hero__contador {
+    font-size: 18px;
+    line-height: 1.6;
+  }
+
+  .hero__sello {
+    gap: 14px;
+  }
+
+  .hero__sello img {
+    height: 44px;
+  }
+}
+
+/* 02 · ¿Qué es la Asociación Fondo Social La Granja? */
+.que-es,
+.explora {
+  position: relative;
+  background: var(--crema);
+}
+
+.que-es::before,
+.explora::before {
+  position: absolute;
+  inset: 0;
+  background: url('/assets/iconos/patron.png') 0 0 / 24px;
+  opacity: .02;
+  pointer-events: none;
+  content: '';
+}
+
+.que-es__pantalla {
+  position: relative;
+  overflow: clip;
+}
+
+.que-es__escena {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  max-width: 680px;
+  margin-inline: auto;
+  padding: var(--seccion-arriba) var(--margen) var(--seccion-abajo);
+}
+
+.que-es__foto {
+  height: clamp(120px, 32vw, 220px);
+}
+
+.que-es__foto--mirador {
+  grid-column: 1 / -1;
+  height: clamp(240px, 64vw, 440px);
+}
+
+.que-es__foto picture {
+  height: 100%;
+}
+
+.que-es__foto--mirador img {
+  object-position: 50% 80%;
+}
+
+.que-es__titulo {
+  grid-column: 1 / -1;
+  margin-top: 24px;
+  color: var(--verde-bosque);
+  font-size: 34px;
+}
+
+/* En laptop el título se parte en "¿Qué es la Asociación Fondo / Social La Granja?" */
+.que-es__corte {
+  display: none;
+}
+
+.que-es__parrafo {
+  grid-column: 1 / -1;
+  margin-top: 4px;
+  color: #000;
+  font-family: var(--titulos);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: -.01em;
+}
+
+.que-es__parrafo strong {
+  color: var(--verde-bosque);
+  font-weight: 500;
+}
+
+.que-es__cifras {
+  grid-column: 1 / -1;
+  margin-top: 24px;
+}
+
+.que-es__cifras dl > div {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  gap: 16px;
+  padding-block: 16px;
+  border-top: 1px solid var(--linea-verde-suave);
+}
+
+.que-es__cifras dt {
+  flex: 1;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.22;
+  letter-spacing: -.01em;
+}
+
+.que-es__cifras dd {
+  width: 170px;
+  color: var(--oliva);
+  font-family: var(--titulos);
+  font-size: 34px;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -.02em;
+}
+
+.que-es .hoja--arriba {
+  top: -32px;
+  right: -64px;
+  width: 146px;
+  transform: rotate(160deg);
+}
+
+.que-es .hoja--abajo {
+  bottom: -20px;
+  left: -40px;
+  width: 126px;
+  transform: rotate(-20deg);
+}
+
+@media (min-width: 1024px) {
+  /* --u es un pixel del Figma de 1440 x 900, ajustado a la pantalla */
+  .que-es {
+    --u: min(1px, 100vw / 1440, 100svh / 900);
+  }
+
+  .que-es__escena {
+    display: block;
+    width: calc(1440 * var(--u));
+    max-width: none;
+    height: calc(900 * var(--u));
+    padding: 0;
+  }
+
+  .que-es__foto {
+    position: absolute;
+  }
+
+  .que-es__foto--paisaje {
+    top: calc(74 * var(--u));
+    left: calc(93 * var(--u));
+    width: calc(473 * var(--u));
+    height: calc(190 * var(--u));
+  }
+
+  .que-es__foto--personas {
+    top: calc(351 * var(--u));
+    left: calc(15 * var(--u));
+    width: calc(423 * var(--u));
+    height: calc(275 * var(--u));
+  }
+
+  .que-es__foto--mirador {
+    top: calc(63 * var(--u));
+    left: calc(648 * var(--u));
+    width: calc(777 * var(--u));
+    height: calc(770 * var(--u));
+  }
+
+  .que-es__foto--mirador img {
+    object-position: 40% 100%;
+  }
+
+  .que-es__titulo {
+    position: absolute;
+    top: calc(223 * var(--u));
+    right: calc(215 * var(--u));
+    width: calc(780 * var(--u));
+    margin: 0;
+    font-size: calc(46 * var(--u));
+    line-height: 1.22;
+    letter-spacing: -.03em;
+    text-align: right;
+  }
+
+  .que-es__corte {
+    display: inline;
+  }
+
+  .que-es__parrafo {
+    position: absolute;
+    top: calc(375 * var(--u));
+    right: calc(213 * var(--u));
+    width: calc(825 * var(--u));
+    margin: 0;
+    font-size: calc(24 * var(--u));
+    line-height: 1.4;
+    text-align: right;
+  }
+
+  .que-es__cifras {
+    position: absolute;
+    top: calc(589 * var(--u));
+    right: calc(213 * var(--u));
+    width: calc(774 * var(--u));
+    margin: 0;
+  }
+
+  .que-es__cifras dl {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .que-es__cifras dl > div {
+    flex-direction: column-reverse;
+    gap: 6px;
+    padding: 0;
+    border: 0;
+    text-align: center;
+  }
+
+  /* Lo que mide "S/ 138 M": así las otras cifras no se corren mientras cuenta */
+  .que-es__cifras dl > div:first-child {
+    min-width: calc(183 * var(--u));
+  }
+
+  .que-es__cifras dl > div + div {
+    padding-left: calc(56 * var(--u));
+    border-left: .75px solid var(--linea-verde-suave);
+  }
+
+  .que-es__cifras dt {
+    font-size: max(13px, 14 * var(--u));
+    font-weight: 500;
+    max-width: 200px;
+    line-height: 1.4;
+  }
+
+  .que-es__cifras dl {
+    align-items: flex-start;
+  }
+
+  .que-es__cifras dd {
+    width: auto;
+    font-size: calc(48 * var(--u));
+    font-weight: 700;
+    letter-spacing: -.03em;
+  }
+
+  .que-es .hoja--arriba {
+    top: calc(-25 * var(--u));
+    right: calc(-56 * var(--u));
+    width: calc(236 * var(--u));
+    transform: rotate(180deg);
+  }
+
+  .que-es .hoja--abajo {
+    bottom: 0;
+    left: calc(-61 * var(--u));
+    width: calc(236 * var(--u));
+    transform: none;
+  }
+}
+
+/* 03 · Lo último de la AFSLG */
+.novedades {
+  overflow: clip;
+}
+
+.novedades__contenido {
+  position: relative;
+  display: grid;
+  padding-block: var(--seccion-arriba) var(--seccion-abajo);
+}
+
+.novedades__bajada {
+  margin-top: 16px;
+  color: rgb(255 255 255 / .85);
+  font-weight: 600;
+  letter-spacing: -.03em;
+}
+
+.novedades__todas {
+  order: 1;
+  margin-top: 24px;
+}
+
+.novedades__grilla,
+.novedades__lista {
+  display: grid;
+  gap: 12px;
+}
+
+.novedades__grilla {
+  margin-top: 32px;
+}
+
+@media (min-width: 1024px) {
+  .novedades {
+    background-image: radial-gradient(960px 522px at 50% 20%, var(--degradado-seccion));
+  }
+
+  .novedades__contenido {
+    grid-template-columns: 1fr min(500px, 40%);
+    align-items: start;
+  }
+
+  .novedades__contenido > .titulo-seccion {
+    grid-row: 1 / 3;
+  }
+
+  .novedades__bajada {
+    margin-top: 0;
+    font-size: 17px;
+    line-height: 1.54;
+  }
+
+  .novedades__todas {
+    order: 0;
+    margin-top: 18px;
+  }
+
+  .novedades__grilla {
+    grid-column: 1 / -1;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 48px;
+  }
+
+  /* Las tres se reparten el alto de la noticia grande */
+  .novedades__lista {
+    grid-auto-rows: 1fr;
+    gap: 16px;
+  }
+}
+
+/* 04 · Explora más */
+.explora > .contenedor {
+  container-type: inline-size;
+  position: relative;
+  padding-block: var(--seccion-arriba) var(--seccion-abajo);
+}
+
+.explora__bajada {
+  max-width: 560px;
+  margin-top: 16px;
+  font-weight: 600;
+  letter-spacing: -.03em;
+}
+
+.explora__grilla {
+  display: grid;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.explora__tarjeta {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 264px;
+  padding: 16px 16px 18px;
+  overflow: clip;
+  border-radius: var(--radio);
+  color: var(--blanco);
+}
+
+.explora__foto {
+  position: absolute;
+  inset: 0;
+}
+
+.explora__foto::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgb(0 0 0 / .55), rgb(0 0 0 / .15) 30%, rgb(0 0 0 / .3) 50%, rgb(0 0 0 / .72) 68%, rgb(0 0 0 / .9));
+  content: '';
+}
+
+.explora__tarjeta--proyectos img {
+  object-position: 90% 50%;
+}
+
+.explora__tarjeta--documentos img {
+  object-position: 50% 79%;
+}
+
+.explora__tarjeta h3 {
+  z-index: 1;
+  padding-top: 10px;
+  font-family: var(--titulos);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.22;
+  letter-spacing: -.02em;
+}
+
+.explora__tarjeta p {
+  position: relative;
+  max-width: 480px;
+  color: rgb(255 255 255 / .9);
+  font-weight: 600;
+  letter-spacing: -.03em;
+}
+
+.explora__tarjeta .boton-redondo {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+}
+
+/* El enlace cubre toda la tarjeta */
+.explora__tarjeta a::after {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  border-radius: var(--radio);
+  content: '';
+}
+
+.explora__tarjeta a:focus-visible {
+  outline: none;
+}
+
+.explora__tarjeta a:focus-visible::after {
+  outline: 2px solid var(--lima);
+  outline-offset: -4px;
+}
+
+@media (min-width: 1024px) {
+  .explora .titulo-seccion {
+    text-align: center;
+  }
+
+  .explora__bajada {
+    margin: 20px auto 0;
+    font-size: 17px;
+    line-height: 1.54;
+    text-align: center;
+  }
+
+  /* Las tres tarjetas miden lo mismo y se recortan arriba y abajo. --corte es cuánto:
+     en reposo todas quedan bajas y solo la señalada se abre entera */
+  .explora__grilla {
+    --bajo: calc((100cqw - 32px) / 3 * .105);
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 56px;
+  }
+
+  .explora__tarjeta {
+    --corte: var(--bajo);
+    height: auto;
+    aspect-ratio: 324 / 532;
+    padding: 24px;
+    clip-path: inset(var(--corte) 0 round var(--radio));
+  }
+
+  /* Se mueve el texto y no el h3: un transform en el h3 encerraría al enlace, que debe cubrir la tarjeta */
+  .explora__tarjeta h3 span {
+    display: inline-block;
+    transform: translateY(var(--corte));
+  }
+
+  .explora__tarjeta p {
+    transform: translateY(calc(-1 * var(--corte)));
+  }
+
+  .explora__tarjeta:has(:focus-visible) {
+    --corte: 0px;
+  }
+
+  .explora__tarjeta:has(:focus-visible) .boton-redondo {
+    transform: none;
+  }
+
+  .explora__foto::after {
+    background: linear-gradient(180deg, rgb(0 0 0 / .45), rgb(0 0 0 / .08) 25%, rgb(0 0 0 / 0) 45%, rgb(0 0 0 / .35) 70%, rgb(0 0 0 / .78));
+  }
+
+  .explora__tarjeta--proyectos img {
+    object-position: 69% 50%;
+  }
+
+  .explora__tarjeta--convocatorias img {
+    object-position: 77% 50%;
+  }
+
+  .explora__tarjeta h3 {
+    padding: 0;
+    font-size: 24px;
+  }
+
+  /* Deja libre el lugar del círculo (52 px y 24 de aire) para que el texto no salte de línea */
+  .explora__tarjeta p {
+    max-width: min(313px, 100% - 76px);
+    font-size: 17px;
+    line-height: 1.54;
+  }
+
+  /* El mismo círculo de las noticias en lista: crece desde cero. translate lo mantiene a 24 px del borde visible */
+  .explora__tarjeta .boton-redondo {
+    top: auto;
+    right: 24px;
+    bottom: 24px;
+    transform: scale(0);
+    translate: 0 calc(-1 * var(--corte));
+  }
+}
+
+@media (min-width: 1024px) and (hover: hover) {
+  .explora__tarjeta:hover {
+    --corte: 0px;
+  }
+
+  .explora__tarjeta:hover .boton-redondo {
+    transform: none;
+  }
+}
+
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .explora__tarjeta,
+  .explora__tarjeta h3 span,
+  .explora__tarjeta p {
+    transition: clip-path var(--t-medio) var(--curva-entrada), transform var(--t-medio) var(--curva-entrada);
+  }
+
+  .explora__tarjeta .boton-redondo {
+    transition: transform .4s var(--curva-entrada), translate var(--t-medio) var(--curva-entrada);
+  }
+}
+
+/* 05 · Misión */
+.mision {
+  background: var(--crema);
+  color: var(--blanco);
+}
+
+.mision__escena {
+  position: relative;
+  height: 560px;
+  overflow: clip;
+}
+
+.mision__mosaico {
+  display: grid;
+  grid-template:
+    'cocina feria' 1fr
+    'comunidad comunidad' 1fr
+    'riego tradicion' 1fr
+    / 1fr 1fr;
+  gap: 8px;
+  height: 100%;
+}
+
+.mision__foto {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  border-radius: var(--radio-control);
+  object-fit: cover;
+}
+
+.mision__foto--cocina {
+  grid-area: cocina;
+  object-position: 50% 17%;
+}
+
+.mision__foto--feria {
+  grid-area: feria;
+}
+
+.mision__foto--comunidad {
+  grid-area: comunidad;
+  object-position: 50% 70%;
+}
+
+.mision__foto--riego {
+  grid-area: riego;
+  object-position: 39% 50%;
+}
+
+.mision__foto--tradicion {
+  grid-area: tradicion;
+}
+
+.mision__foto--ganado,
+.mision__foto--puente {
+  display: none;
+}
+
+.mision__velo {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding-inline: var(--margen);
+}
+
+/* El color va aparte para que su fade no se lleve la orquídea ni la frase */
+.mision__velo::before {
+  position: absolute;
+  inset: 0;
+  background: rgb(10 23 15 / .72);
+  content: '';
+}
+
+.mision__frase {
+  position: relative;
+  max-width: 720px;
+  text-align: center;
+}
+
+.mision__orquidea {
+  width: 44px;
+  margin: 0 auto 16px;
+  perspective: 600px;
+}
+
+.mision__orquidea img {
+  height: auto;
+}
+
+.mision__titulo {
+  font-family: var(--titulos);
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -.02em;
+}
+
+.mision__frase p {
+  max-width: 320px;
+  margin: 16px auto 0;
+  font-family: var(--titulos);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -.02em;
+}
+
+.mision__titulo strong {
+  color: var(--amarillo);
+  font-weight: inherit;
+}
+
+@media (min-width: 1024px) {
+  .mision__escena {
+    height: 100svh;
+    min-height: 560px;
+  }
+
+  .mision__mosaico {
+    grid-template:
+      'cocina ganado feria' 142fr
+      'cocina ganado feria' 142fr
+      'cocina comunidad feria' 142fr
+      'riego comunidad tradicion' 142fr
+      'riego puente tradicion' 142fr
+      'riego puente tradicion' 142fr
+      / 453fr 502fr 453fr;
+    gap: 16px;
+  }
+
+  .mision__foto {
+    border-radius: var(--radio);
+  }
+
+  .mision__foto--comunidad {
+    object-position: 50% 60%;
+  }
+
+  .mision__foto--ganado {
+    grid-area: ganado;
+    display: block;
+  }
+
+  .mision__foto--puente {
+    grid-area: puente;
+    display: block;
+  }
+
+  .mision__velo::before {
+    background: rgb(10 23 15 / .66);
+  }
+
+  .mision__orquidea {
+    width: 48px;
+  }
+
+  .mision__frase {
+    max-width: 760px;
+  }
+
+  .mision__titulo {
+    font-size: 48px;
+    line-height: 1.2;
+  }
+
+  .mision__frase p {
+    max-width: none;
+    font-size: 32px;
+    line-height: 1.25;
+  }
+}
+
+/* 06 · Enfoques: carrusel en móvil y rueda en laptop */
+.enfoques {
+  background: var(--crema-suave);
+}
+
+.enfoques__escena {
+  padding-block: 64px;
+}
+
+.enfoques__encabezado p {
+  max-width: 560px;
+  margin-top: 16px;
+  font-weight: 600;
+  letter-spacing: -.03em;
+}
+
+.enfoques__rueda {
+  display: flex;
+  gap: 12px;
+  margin-top: 40px;
+  padding: 0 var(--margen) 4px;
+  overflow: auto clip;
+  overscroll-behavior-x: contain;
+  scroll-padding-inline: var(--margen);
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+
+.enfoques__rueda::-webkit-scrollbar {
+  display: none;
+}
+
+/* Con mouse, las tarjetas se agarran y se arrastran (arrastre.js) */
+@media (scripting: enabled) and (hover: hover) {
+  .enfoques__rueda {
+    cursor: grab;
+    user-select: none;
+  }
+}
+
+.enfoques__rueda.esta-arrastrando {
+  cursor: grabbing;
+}
+
+.enfoques__rueda.esta-arrastrando,
+.enfoques__rueda.esta-soltando {
+  scroll-snap-type: none;
+}
+
+.enfoques__tarjeta {
+  position: relative;
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  width: min(308px, 100vw - 2 * var(--margen));
+  min-height: 382px;
+  padding: 48px 25px 32px;
+  border-radius: 16px;
+  background: var(--amarillo);
+  color: var(--verde-noche);
+  text-align: center;
+  scroll-snap-align: start;
+}
+
+.enfoques__tarjeta::before {
+  position: absolute;
+  inset: 8px;
+  border: 1px solid rgb(23 51 31 / .22);
+  border-radius: 10px;
+  content: '';
+}
+
+.enfoques__tarjeta:nth-child(3n + 1) {
+  background: var(--verde-bosque);
+  color: var(--blanco);
+}
+
+.enfoques__tarjeta:nth-child(3n + 1)::before {
+  border-color: rgb(255 255 255 / .22);
+}
+
+.enfoques__tarjeta:nth-child(3n + 2) {
+  background: var(--lima);
+}
+
+.enfoques__tarjeta h3 {
+  margin-block: 18px 10px;
+  font-family: var(--titulos);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.22;
+  letter-spacing: -.02em;
+}
+
+.enfoques__tarjeta p {
+  font-weight: 600;
+  letter-spacing: -.03em;
+}
+
+.enfoques__avance {
+  height: 3px;
+  margin: 24px var(--margen) 0;
+  overflow: clip;
+  border-radius: 2px;
+  background: rgb(23 51 31 / .15);
+}
+
+.enfoques__avance span {
+  display: block;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--verde-noche);
+  transform: scaleX(calc(1 / 6 + 5 / 6 * var(--avance, 0)));
+  transform-origin: 0 0;
+}
+
+@media (min-width: 1024px) {
+  .enfoques__escena {
+    padding-block: var(--seccion-arriba) var(--seccion-abajo);
+  }
+
+  .enfoques__encabezado {
+    text-align: center;
+  }
+
+  .enfoques__encabezado p {
+    margin: 24px auto 0;
+    font-size: 17px;
+    line-height: 1.54;
+  }
+
+  /* Sin movimiento, las seis tarjetas se ven juntas */
+  .enfoques__rueda {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 24px;
+    max-width: 1160px;
+    margin: 72px auto 0;
+    overflow: visible;
+  }
+
+  .enfoques__tarjeta {
+    width: 336px;
+    min-height: 440px;
+    padding: 60px 22px 36px;
+  }
+
+  .enfoques__tarjeta h3 {
+    margin-block: 20px 12px;
+    font-size: 24px;
+  }
+
+  .enfoques__tarjeta p {
+    font-size: 17px;
+    line-height: 1.54;
+  }
+
+  .enfoques__avance {
+    display: none;
+  }
+}
+
+/* 08 · Instagram */
+.instagram {
+  --u: 1px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  padding-block: 56px 64px;
+  overflow: clip;
+  background: var(--crema-suave);
+}
+
+.instagram__curvas {
+  position: absolute;
+  top: -60px;
+  left: 50%;
+  width: 1440px;
+  height: 900px;
+  margin-left: -720px;
+  background: url('/assets/iconos/curvas-de-nivel.svg') 0 0 / 100% 100%;
+  -webkit-mask-image: radial-gradient(800px 471px at 50% 495px, #000 50%, transparent);
+  mask-image: radial-gradient(800px 471px at 50% 495px, #000 50%, transparent);
+  pointer-events: none;
+}
+
+/* Con movimiento, el dibujo pasa a un lienzo que ondula: js/motion/curvas-de-nivel.js */
+.instagram__curvas.es-viva {
+  --linea: var(--oliva);
+  --relleno: var(--lima);
+  background: none;
+}
+
+.instagram__olas {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: var(--ancho);
+  height: 100%;
+  transform: translateX(-50%);
+  opacity: .32;
+}
+
+.instagram__encabezado {
+  position: relative;
+  text-align: center;
+}
+
+.instagram__usuario {
+  color: var(--oliva);
+  font-family: var(--titulos);
+  font-size: min(13.3vw, 112px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -.04em;
+}
+
+.instagram__encabezado p {
+  max-width: 420px;
+  margin: 12px auto 0;
+  font-weight: 600;
+  letter-spacing: -.03em;
+}
+
+/* Móvil: una publicación grande y tres debajo */
+.instagram__fila {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  width: min(100% - 2 * var(--margen), 440px);
+}
+
+.instagram__publicacion {
+  position: relative;
+  display: block;
+  overflow: clip;
+  aspect-ratio: 106 / 142;
+  border-radius: var(--radio-control);
+}
+
+.instagram__publicacion--principal {
+  aspect-ratio: 335 / 447;
+  border-radius: var(--radio);
+}
+
+.instagram__publicacion--extremo {
+  display: none;
+}
+
+.instagram__foto {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.instagram__celular {
+  grid-column: 1 / -1;
+  order: -1;
+}
+
+.instagram__cuenta,
+.instagram__acciones,
+.instagram__capa {
+  display: none;
+}
+
+.instagram > .boton {
+  position: relative;
+  margin-top: 8px;
+  min-width: 204px;
+}
+
+@media (min-width: 1024px) {
+  .instagram {
+    --u: min(1px, 100vw / 1440);
+    gap: 48px;
+    padding-block: 64px 104px;
+  }
+
+  .instagram__curvas {
+    top: 60px;
+  }
+
+  .instagram > .boton {
+    margin-top: 12px;
+  }
+
+  .instagram__usuario {
+    line-height: 1;
+  }
+
+  .instagram__encabezado p {
+    max-width: none;
+    margin-top: 24px;
+    font-size: 17px;
+    line-height: 1.54;
+  }
+
+  /* Laptop: el celular al centro y las demás a los lados */
+  .instagram__fila {
+    display: flex;
+    align-items: center;
+    gap: calc(24 * var(--u));
+    width: auto;
+  }
+
+  .instagram__publicacion {
+    flex: none;
+    width: calc(244 * var(--u));
+    height: calc(325 * var(--u));
+    aspect-ratio: auto;
+    box-shadow: var(--sombra-suave);
+  }
+
+  .instagram__publicacion--extremo {
+    display: block;
+  }
+
+  .instagram__publicacion--principal {
+    width: auto;
+    height: auto;
+    aspect-ratio: 248 / 330;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .instagram__celular {
+    position: relative;
+    flex: none;
+    order: 0;
+    width: 264px;
+    height: 500px;
+    padding: 6px 8px;
+    border-radius: 40px;
+    background: var(--verde-noche);
+    box-shadow: 0 12px 28px rgb(23 51 31 / .14);
+  }
+
+  /* La isla del celular */
+  .instagram__celular::after {
+    position: absolute;
+    top: 18px;
+    left: 50%;
+    width: 56px;
+    height: 12px;
+    border-radius: 12px;
+    background: #000;
+    transform: translateX(-50%);
+    content: '';
+  }
+
+  .instagram__pantalla {
+    height: 100%;
+    padding-top: 47px;
+    overflow: clip;
+    border-radius: 31px;
+    background: var(--blanco);
+  }
+
+  .instagram__cuenta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 2px 14px 10px;
+    color: var(--verde-noche);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: -.01em;
+  }
+
+  .instagram__cuenta span {
+    width: 28px;
+    height: 28px;
+    border-radius: 999px;
+    background: var(--verde-bosque);
+  }
+
+  .instagram__cuenta b {
+    margin-left: auto;
+  }
+
+  .instagram__acciones {
+    display: flex;
+    gap: 14px;
+    padding: 12px 14px;
+  }
+
+  .instagram__acciones img {
+    width: 20px;
+    height: 20px;
+  }
+
+  .instagram__acciones img:last-child {
+    margin-left: auto;
+  }
+
+  /* Al señalar una publicación, una capa oscura con blur la cubre con un fade. Pedido de NERD */
+  .instagram__capa {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    background: rgb(10 23 15 / .58);
+    color: var(--blanco);
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: -.01em;
+    opacity: 0;
+    transition: opacity .3s ease;
+    -webkit-backdrop-filter: blur(7px);
+    backdrop-filter: blur(7px);
+  }
+
+  .instagram__publicacion:focus-visible .instagram__capa {
+    opacity: 1;
+    transition-duration: .4s;
+  }
+
+  .instagram__publicacion:focus-visible {
+    outline-offset: 3px;
+  }
+}
+
+@media (min-width: 1024px) and (hover: hover) {
+  .instagram__publicacion:hover .instagram__capa {
+    opacity: 1;
+    transition-duration: .4s;
+  }
+}

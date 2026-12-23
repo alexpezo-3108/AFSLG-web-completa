@@ -1,0 +1,14 @@
+          <article class="tarjeta-convocatoria" data-publicacion="{{estado}}"{{cierre}}>
+            <div class="tarjeta-convocatoria__flyer">
+            {{flyer}}
+            </div>
+            <span class="etiqueta etiqueta--{{etiqueta}}">{{estado}}</span>
+            <div class="tarjeta-convocatoria__texto">
+              <h3 class="tarjeta-convocatoria__titulo"><a href="/convocatorias/{{slug}}">{{titulo}}</a></h3>
+              <p class="tarjeta-convocatoria__fecha"><img src="/assets/iconos/dato-fecha.svg" alt="" width="16" height="16"> <span>Publicado el <time datetime="{{fecha}}">{{fechaVisible}}</time></span></p>
+            </div>
+            <span class="boton boton--oscuro" aria-hidden="true">
+              <span class="boton__texto">Ver convocatoria</span>
+              <span class="boton__entrada"><img src="/assets/iconos/flecha-blanca.svg" alt="" width="16" height="16"></span>
+            </span>
+          </article>

@@ -1,0 +1,486 @@
+/* Movimientos de Nosotros, con las mismas reglas del Inicio */
+
+/* Portada: la foto baja un poco más lento que la página. Solo se mueve hacia abajo, así no deja un borde vacío ni cambia el encuadre */
+.con-movimiento .portada {
+  --paralaje: .5;
+}
+
+.con-movimiento .portada__foto img {
+  transform: translateY(calc(max(0, var(--paralaje) - .5) * 18%));
+}
+
+/* Las líneas se dibujan al cargar, una tras otra, desde el borde derecho */
+.con-movimiento .portada__lineas path {
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: -1.01;
+}
+
+.con-movimiento .portada__lineas.esta-visible path {
+  animation: dibuja-linea 1.4s cubic-bezier(.55, 0, .25, 1) calc(.2s + var(--i, 0) * 35ms) forwards;
+}
+
+@keyframes dibuja-linea {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Los chevrons bajan uno tras otro y vuelven, sin parar */
+.con-movimiento .conoce-mas__chevrons path {
+  animation: baja-chevron 2.4s ease-in-out infinite;
+}
+
+.con-movimiento .conoce-mas__chevrons path:nth-child(2) {
+  animation-delay: .2s;
+}
+
+.con-movimiento .conoce-mas__chevrons path:nth-child(3) {
+  animation-delay: .4s;
+}
+
+@keyframes baja-chevron {
+  0%,
+  60%,
+  to {
+    transform: none;
+  }
+
+  26% {
+    transform: translateY(6px);
+  }
+}
+
+/*
+  Fotos pequeñas: no están al llegar. Con el scroll aparecen una por una, crecen desde cero y siguen subiendo.
+  --desde es el punto del recorrido en que sale cada una y --ritmo, cuánto sube después
+*/
+.con-movimiento .somos__foto {
+  --sale: clamp(0, (var(--paralaje) - var(--desde)) / .13, 1);
+  --crece: calc(1 - (1 - var(--sale)) * (1 - var(--sale)));
+  transform: translateY(calc((.5 - var(--paralaje)) * var(--ritmo) + (1 - var(--crece)) * 90px)) scale(var(--crece));
+}
+
+.somos__foto--local { --desde: .12; --ritmo: 90px; }
+.somos__foto--acuerdo { --desde: .17; --ritmo: 40px; }
+.somos__foto--cosecha { --desde: .22; --ritmo: 110px; }
+.somos__foto--campo { --desde: .5; --ritmo: 50px; }
+.somos__foto--laptops { --desde: .54; --ritmo: 100px; }
+.somos__foto--reunion { --desde: .58; --ritmo: 45px; }
+.somos__foto--plaza { --desde: .62; --ritmo: 70px; }
+
+@media (min-width: 1024px) {
+  .somos__foto--campo { --desde: .16; --ritmo: 60px; }
+  .somos__foto--laptops { --desde: .205; --ritmo: 260px; }
+  .somos__foto--local { --desde: .25; --ritmo: 220px; }
+  .somos__foto--reunion { --desde: .295; --ritmo: 100px; }
+  .somos__foto--acuerdo { --desde: .34; --ritmo: 90px; }
+  .somos__foto--plaza { --desde: .385; --ritmo: 170px; }
+  .somos__foto--cosecha { --desde: .42; --ritmo: 280px; }
+}
+
+/* Orquídeas: la primera da su vuelta sola, una vez, apenas entra en pantalla */
+.con-movimiento .somos__orquidea:not(.esta-visible) .orquidea {
+  --giro: -360deg;
+}
+
+.con-movimiento .somos__orquidea.esta-visible .orquidea {
+  transition: transform 1.8s cubic-bezier(.45, 0, .2, 1);
+}
+
+/* La de la tarjeta gira mientras la sección llega y ya está de frente cuando ocupa la pantalla */
+.con-movimiento .cifras__orquidea .orquidea {
+  --t: clamp(0, (var(--paralaje) - .27) / .17, 1);
+  --giro: calc(var(--t) * var(--t) * (3 - 2 * var(--t)) * 360deg - 360deg);
+}
+
+/* Cifras: cada tarjeta crece mientras la sección llega y ya está completa cuando ocupa la pantalla.
+   --desde y --dura van en el mismo recorrido de 0 a 1 */
+.con-movimiento .cifras__tarjeta {
+  --sale: clamp(0, (var(--paralaje) - var(--desde)) / var(--dura), 1);
+  transform: scale(calc(1 - (1 - var(--sale)) * (1 - var(--sale)) * .35));
+}
+
+.cifras__tarjeta { --desde: .48; --dura: .18; }
+.cifras__tarjeta--proyectos { --desde: .03; }
+.cifras__tarjeta--compromiso { --desde: .24; }
+.cifras__tarjeta--inversion { --desde: .36; }
+
+@media (min-width: 1024px) {
+  .cifras__tarjeta { --desde: .2; --dura: .23; }
+  .cifras__tarjeta--proyectos,
+  .cifras__tarjeta--compromiso { --desde: .06; --dura: .3; }
+}
+
+/* Polaroids: llegan en un montón y se reparten, una tras otra */
+.con-movimiento .cifras__polaroids:not(.esta-visible) .polaroid {
+  transform: translate(calc((var(--medio-x) - var(--x)) * var(--c)), calc((var(--medio-y) - var(--y)) * var(--c))) rotate(calc(var(--giro) * .3));
+}
+
+.cifras__polaroids {
+  --medio-x: 143;
+  --medio-y: 145;
+}
+
+@media (min-width: 1024px) {
+  .cifras__polaroids {
+    --medio-x: 427;
+    --medio-y: 170;
+  }
+}
+
+.con-movimiento .polaroid {
+  transition: transform var(--t-largo) var(--curva-resorte), translate var(--t-medio) var(--curva-entrada);
+}
+
+.con-movimiento .polaroid:nth-child(2) { transition-delay: var(--paso), 0s; }
+.con-movimiento .polaroid:nth-child(3) { transition-delay: calc(var(--paso) * 2), 0s; }
+.con-movimiento .polaroid:nth-child(4) { transition-delay: calc(var(--paso) * 3), 0s; }
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .polaroid:hover {
+    translate: 0 -8px;
+  }
+}
+
+/* El número que cuenta lleva el color de su cifra, no el del signo */
+.cifras__dato .conteo,
+.mitad__cifras .conteo {
+  color: inherit;
+}
+
+/* Misión y Visión: la foto se abre desde su esquina de arriba, la derecha en Misión y la izquierda en Visión,
+   y termina pegada a los bordes */
+.mitad__foto {
+  --cierra: calc(var(--falta) * 100%);
+  --redondo: calc(min(1, var(--falta) * 6) * var(--radio));
+  border-radius: 0;
+}
+
+.mitad__foto img {
+  transform: scale(calc(1 + var(--falta) * .3));
+}
+
+.mitad--mision .mitad__foto {
+  clip-path: inset(0 0 var(--cierra) var(--cierra) round 0 0 0 var(--redondo));
+}
+
+.mitad--mision .mitad__foto img {
+  transform-origin: 100% 0;
+}
+
+.mitad--vision .mitad__foto {
+  clip-path: inset(0 var(--cierra) var(--cierra) 0 round 0 0 var(--redondo));
+}
+
+.mitad--vision .mitad__foto img {
+  transform-origin: 0 0;
+}
+
+/*
+  Zona de influencia: una sola pantalla fija, también en móvil. --p va de 0 a 1 y la pone secciones-fijas.js.
+  0–5 %: el título y la foto pequeña, que asoma desde abajo. 5–23 %: la foto sube, crece desde el centro y llena la
+  pantalla. 23 %: entra el círculo con el dato de 14 °C. 27–47 %: el círculo avanza con el scroll hasta 1876.
+  54–78 %: la primera foto se va hacia arriba, con su imagen más lenta, y descubre la segunda, que ya estaba debajo.
+  77–98 %: con el scroll salen las líneas hacia las comunidades. Lo que entra por su cuenta lleva data-frase.
+  En móvil todo pasa a la misma velocidad, pero la sección es 1,55 veces más larga: después del 78 % las comunidades se
+  presentan una por una. --q es el avance en la escala de arriba: en laptop va de 0 a 1 y en móvil, de 0 a 1,55
+*/
+.con-movimiento .zona {
+  --q: calc(var(--p) * 1.55);
+  --s: clamp(0, (var(--q) - .04) / .1, 1);
+  --sube-foto: calc(1 - (1 - var(--s)) * (1 - var(--s)));
+  --k: clamp(0, (var(--q) - .055) / .17, 1);
+  --crece: calc(var(--k) * var(--k) * (3 - 2 * var(--k)));
+  --arco: clamp(0, (var(--q) - .266) / .208, 1);
+  --se-va: clamp(0, (var(--q) - .54) / .241, 1);
+  height: 580svh;
+}
+
+/* Mide lvh y no svh: en el celular la barra del navegador se esconde y dejaría una franja abajo.
+   Los textos se separan del borde esa misma diferencia */
+.con-movimiento .zona__pantalla {
+  position: sticky;
+  top: 0;
+  height: 100lvh;
+  overflow: clip;
+}
+
+.con-movimiento .zona__titulo {
+  position: absolute;
+  top: 50svh;
+  right: 0;
+  left: 0;
+  padding-block: 0;
+  translate: 0 -50%;
+}
+
+.con-movimiento .zona__cuadro {
+  position: absolute;
+  inset: 0;
+  height: auto;
+  min-height: 0;
+}
+
+.con-movimiento .zona__texto {
+  bottom: calc(100lvh - 100svh + 40px);
+}
+
+.con-movimiento .zona__cuadro--territorio {
+  z-index: 1;
+  background: none;
+  transform: translateY(calc(var(--se-va) * -101%));
+}
+
+/* La foto está en su tamaño final y se ve por una ventana que se abre. Por dentro se aleja a la vez,
+   para que al inicio se vea el pueblo entero */
+.con-movimiento .zona__cuadro--territorio .zona__foto {
+  --ventana-ancho: 90px;
+  --ventana-alto: 124px;
+  clip-path: inset(
+    calc((1 - var(--crece)) * (50% - var(--ventana-alto) / 2))
+    calc((1 - var(--crece)) * (50% - var(--ventana-ancho) / 2))
+  );
+  transform: translateY(calc((1 - var(--sube-foto)) * (50svh - 10px)));
+}
+
+.con-movimiento .zona__cuadro--territorio .zona__foto img {
+  transform: translateY(calc(var(--se-va) * 42%)) scale(calc(1 - (1 - var(--crece)) * (1 - var(--escala-ventana))));
+}
+
+.zona {
+  --escala-ventana: .3;
+}
+
+/* Se oscurece al mismo ritmo con que crece, como la foto de Misión en el Inicio */
+.con-movimiento .zona__cuadro--territorio .zona__foto::after {
+  opacity: clamp(0, (var(--crece) - .55) / .45, 1);
+}
+
+/* La segunda foto espera fuera de la pantalla hasta que la primera la tapa entera, para no cubrir el título */
+.con-movimiento .zona__cuadro--comunidades {
+  transform: translateY(calc((1 - clamp(0, (var(--q) - .234) * 1000, 1)) * 200%));
+}
+
+/* Datos del círculo: la línea tenue se dibuja sola y la fuerte sigue al scroll */
+.con-movimiento .territorio .territorio__fondo {
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset var(--t-rapido) var(--curva-panel);
+}
+
+.con-movimiento .territorio.esta-visible .territorio__fondo {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 1.2s var(--curva-panel);
+}
+
+.con-movimiento .territorio .territorio__avance {
+  stroke-dashoffset: calc(.626 * (1 - var(--arco)));
+}
+
+/* El punto grande sale de los 14 °C y viaja en la punta de la línea hasta 1876 */
+.con-movimiento .territorio::after {
+  position: absolute;
+  top: -9px;
+  left: -9px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--blanco);
+  transform: rotate(calc(var(--arco) * 225deg)) translateY(calc(var(--radio-grafico) * var(--z) * -1)) scale(min(1, var(--arco) * 12));
+  content: '';
+}
+
+.con-movimiento .territorio .territorio__dato--creacion::before {
+  content: none;
+}
+
+.con-movimiento .zona__grafico .chip {
+  clip-path: inset(0 50% round 100px);
+  transition: clip-path var(--t-rapido) var(--curva-panel);
+}
+
+.con-movimiento .zona__grafico.esta-visible .chip {
+  clip-path: inset(0 0% round 100px);
+  transition: clip-path var(--t-medio) var(--curva-entrada) var(--espera, 0s);
+}
+
+.con-movimiento .territorio .territorio__dato--creacion:not(.esta-visible) .chip {
+  clip-path: inset(0 50% round 100px);
+  transition: clip-path var(--t-rapido) var(--curva-panel);
+}
+
+.con-movimiento .territorio__dato::before {
+  scale: 0;
+  transition: scale var(--t-rapido) var(--curva-panel);
+}
+
+.con-movimiento .territorio.esta-visible .territorio__dato::before {
+  scale: 1;
+  transition: scale var(--t-medio) var(--curva-resorte);
+}
+
+.territorio__dato--altura { --espera: .2s; }
+
+/*
+  Comunidades en móvil: cada una ocupa un tramo corto. --u va de 0 a 1 en el suyo: la línea crece, el punto aparece
+  al llegar y el nombre sale desde el punto. Mientras es su turno va en amarillo y más grande (--turno: 1).
+  Cuando empieza la siguiente, --turno baja a 0: pasa a blanco y a su tamaño normal
+*/
+@media (max-width: 1023.98px) {
+  .con-movimiento .comunidad {
+    --u: calc((var(--q) - .8 - var(--i) * .078) / .078);
+    --linea: clamp(0, var(--u) / .55, 1);
+    --crece: clamp(0, (var(--u) - .48) / .2, 1);
+    --nombre: clamp(0, (var(--u) - .55) / .3, 1);
+    --turno: calc(1 - clamp(0, (var(--u) - 1) / .25, 1));
+    --lado: 1;
+    color: color-mix(in srgb, var(--amarillo) calc(var(--turno) * 100%), var(--blanco));
+  }
+
+  .con-movimiento .comunidad:is(:nth-child(1), :nth-child(2), :nth-child(8)) {
+    --lado: -1;
+  }
+
+  .con-movimiento .comunidad::after {
+    background: currentcolor;
+    clip-path: inset(0 calc((1 - var(--linea)) * 100%) 0 0);
+    transform: translate(calc(var(--x) * var(--radio-grafico) * var(--z) * -1), calc(var(--y) * var(--radio-grafico) * var(--z) * -1)) rotate(var(--angulo)) scaleY(calc(1 + var(--turno)));
+  }
+
+  .con-movimiento .comunidad::before {
+    background: currentcolor;
+    box-shadow: 0 0 0 calc(var(--turno) * 5px) rgb(236 199 37 / .35);
+    scale: calc(var(--crece) * (1 + var(--turno) * .43));
+  }
+
+  /* La máscara queda quieta en el punto y el nombre sale de ella */
+  .con-movimiento .comunidad span {
+    --guardado: calc((1 - var(--nombre)) * 37px);
+    --borde: calc(var(--guardado) - 12px - var(--turno) * 6px);
+    clip-path: inset(var(--borde) -12px -12px);
+    transform: translateY(calc(var(--lado) * var(--turno) * 10px)) scale(calc(1 + var(--turno) * .2)) translateY(calc(var(--lado) * -1 * var(--guardado)));
+    transform-origin: 50% 0;
+  }
+
+  .con-movimiento .comunidad:is(:nth-child(1), :nth-child(2), :nth-child(8)) span {
+    clip-path: inset(-12px -12px var(--borde));
+    transform-origin: 50% 100%;
+  }
+}
+
+/* Comunidades en laptop: con el scroll sale la línea, aparece el punto y se descubre el nombre, una tras otra */
+@media (min-width: 1024px) {
+  .con-movimiento .comunidad {
+    --empieza: calc(.77 + var(--i) * .0186);
+    --linea: clamp(0, (var(--q) - var(--empieza)) / .049, 1);
+    --nombre: clamp(0, (var(--q) - var(--empieza) - .038) / .044, 1);
+  }
+
+  .con-movimiento .comunidad::after {
+    clip-path: inset(0 calc((1 - var(--linea)) * 100%) 0 0);
+  }
+
+  .con-movimiento .comunidad::before {
+    scale: clamp(0, (var(--linea) - .7) / .3, 1);
+  }
+
+  .con-movimiento .comunidad span {
+    clip-path: inset(-10px calc((1 - var(--nombre)) * 50% - var(--nombre) * 10px));
+  }
+}
+
+/* Al volver a subir, los textos se guardan rápido */
+.con-movimiento .sube[data-frase]:not(.esta-visible) > * {
+  transition: transform var(--t-rapido) var(--curva-panel);
+}
+
+@media (min-width: 1024px) {
+  .con-movimiento .zona {
+    --q: var(--p);
+    height: 520svh;
+  }
+
+  .con-movimiento .zona__texto {
+    bottom: calc(64 * var(--z));
+  }
+
+  .con-movimiento .zona__cuadro--territorio .zona__foto {
+    --ventana-ancho: 22.2svh;
+    --ventana-alto: 31.1svh;
+    transform: translateY(calc((1 - var(--sube-foto)) * 50svh));
+  }
+
+  .con-movimiento .territorio::after {
+    top: -12px;
+    left: -12px;
+    width: 24px;
+    height: 24px;
+  }
+
+  .zona {
+    --escala-ventana: .34;
+  }
+}
+
+/* Organigrama: se arma de arriba hacia abajo. Cada tarjeta se descubre y la línea baja a la siguiente */
+.con-movimiento .organigrama__diagrama .cargo {
+  clip-path: inset(0 0 100% round var(--radio));
+}
+
+.con-movimiento .organigrama__diagrama.esta-visible .cargo {
+  clip-path: inset(-20px round var(--radio));
+  transition: clip-path var(--t-largo) var(--curva-entrada) var(--turno, 0s);
+}
+
+.con-movimiento .organigrama__lineas span {
+  transform: scaleY(0);
+}
+
+.con-movimiento .organigrama__lineas span:nth-child(2),
+.con-movimiento .organigrama__lineas span:nth-child(4) {
+  transform: scaleX(0);
+}
+
+.con-movimiento .organigrama__diagrama.esta-visible .organigrama__lineas span {
+  transform: none;
+  transition: transform var(--t-medio) var(--curva-entrada) var(--turno, .2s);
+}
+
+.organigrama__gerencia { --turno: .3s; }
+.organigrama__asistente { --turno: .55s; }
+.organigrama__legal { --turno: .6s; }
+.organigrama__area { --turno: calc(.7s + var(--lugar) * var(--paso)); }
+.organigrama__area:nth-child(1) { --lugar: 0; }
+.organigrama__area:nth-child(2) { --lugar: 1; }
+.organigrama__area:nth-child(3) { --lugar: 2; }
+.organigrama__area:nth-child(4) { --lugar: 3; }
+.organigrama__area:nth-child(5) { --lugar: 4; }
+
+.organigrama__lineas span:nth-child(1) { --turno: .15s; }
+.organigrama__lineas span:nth-child(2) { --turno: .45s; }
+.organigrama__lineas span:nth-child(3) { --turno: .45s; }
+.organigrama__lineas span:nth-child(4) { --turno: .55s; }
+.organigrama__lineas span:nth-child(n + 5) { --turno: .7s; }
+
+/* En móvil la línea baja sin pausas, un tramo por cargo, y cada tarjeta se descubre cuando la línea llega a ella */
+@media (max-width: 1023.98px) {
+  .organigrama__nivel .organigrama__nivel li {
+    --baja: calc(.5s + var(--orden) * .12s);
+    --turno: calc(var(--baja) + .06s);
+  }
+
+  .organigrama__nivel .organigrama__nivel .organigrama__gerencia { --baja: .2s; }
+  .organigrama__asistente { --orden: 0; }
+  .organigrama__legal { --orden: 1; }
+  .organigrama__area { --orden: calc(2 + var(--lugar)); }
+
+  .con-movimiento .organigrama__nivel .organigrama__nivel li::before,
+  .con-movimiento .organigrama__nivel li::after {
+    clip-path: inset(0 -1px 100%);
+  }
+
+  .con-movimiento .esta-visible .organigrama__nivel .organigrama__nivel li::before,
+  .con-movimiento .esta-visible .organigrama__nivel li::after {
+    clip-path: inset(0 -1px -1px);
+    transition: clip-path .12s linear var(--baja);
+  }
+}

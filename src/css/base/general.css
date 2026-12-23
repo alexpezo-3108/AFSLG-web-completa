@@ -1,0 +1,184 @@
+body {
+  background: var(--crema-suave);
+  color: var(--gris-texto);
+  font-family: var(--textos);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--lima);
+  outline-offset: 3px;
+}
+
+.contenedor {
+  width: 100%;
+  max-width: calc(var(--ancho-maximo) + 2 * var(--margen));
+  margin-inline: auto;
+  padding-inline: var(--margen);
+}
+
+.titulo-seccion {
+  color: var(--verde-noche);
+  font-family: var(--titulos);
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -.02em;
+}
+
+.titulo-seccion__acento {
+  color: var(--oliva);
+}
+
+.titulo-seccion__acento--linea {
+  display: block;
+}
+
+.titulo-seccion--claro {
+  color: var(--blanco);
+}
+
+.titulo-seccion--claro .titulo-seccion__acento {
+  color: var(--amarillo);
+}
+
+@media (min-width: 1024px) {
+  .titulo-seccion {
+    font-size: 48px;
+    line-height: 1.2;
+  }
+}
+
+/* Etiqueta de categoría */
+.etiqueta {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: var(--radio-interior);
+  background: var(--degradado-etiqueta);
+  color: var(--verde-noche);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: -.02em;
+}
+
+.etiqueta--blanca {
+  background: var(--blanco);
+}
+
+.etiqueta--verde {
+  background: var(--verde-bosque);
+  color: var(--blanco);
+}
+
+/* Estado de un proyecto: culminado con check, en ejecución con reloj */
+.etiqueta--concluido,
+.etiqueta--en-ejecucion {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--lima);
+}
+
+.etiqueta--en-ejecucion {
+  background: var(--amarillo);
+}
+
+/* Estado de una convocatoria */
+.etiqueta--abierta,
+.etiqueta--evaluacion,
+.etiqueta--finalizada {
+  padding: 5px 10px;
+}
+
+.etiqueta--abierta {
+  background: var(--verde-bosque);
+  color: var(--blanco);
+}
+
+.etiqueta--abierta::before {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 6px;
+  border-radius: 999px;
+  background: var(--lima);
+  vertical-align: 2px;
+  content: '';
+}
+
+.etiqueta--evaluacion {
+  background: var(--amarillo);
+}
+
+.etiqueta--finalizada {
+  background: var(--crema);
+  color: var(--gris-texto);
+}
+
+/* Verde de marca con luz arriba y grano */
+.fondo-verde {
+  position: relative;
+  background: var(--verde-noche) radial-gradient(67% 65% at 50% 20%, var(--degradado-seccion));
+  color: var(--blanco);
+}
+
+.fondo-verde::before {
+  position: absolute;
+  inset: 0;
+  background: url('/assets/iconos/ruido-claro.png') 0 0 / 220px;
+  opacity: .5;
+  pointer-events: none;
+  content: '';
+}
+
+/* En pantallas de más densidad el punto se achica, para que el grano siga fino */
+@media (min-resolution: 1.5dppx) {
+  .fondo-verde::before {
+    background-size: 110px;
+  }
+}
+
+/* Hojas de marca, en esquinas opuestas de una sección */
+.hoja {
+  position: absolute;
+  z-index: 1;
+  height: auto;
+  pointer-events: none;
+}
+
+.solo-lectores {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* La página no se mueve con el menú o el buscador abiertos. En laptop lo resuelve panel.js,
+   para que la barra de scroll no desaparezca y mueva todo */
+@media (max-width: 1023.98px) {
+  .con-panel {
+    overflow: hidden;
+  }
+}
+
+.saltar {
+  position: absolute;
+  z-index: 30;
+  top: 12px;
+  left: var(--margen);
+  padding: 12px 16px;
+  border-radius: var(--radio-control);
+  background: var(--blanco);
+  color: var(--verde-noche);
+  font-weight: 600;
+}
+
+.saltar:not(:focus) {
+  clip-path: inset(50%);
+}

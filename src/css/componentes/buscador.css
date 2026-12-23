@@ -1,0 +1,346 @@
+.buscador {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  padding: 0;
+  overflow: clip;
+  border: 0;
+  background: none;
+  color: var(--verde-noche);
+}
+
+.buscador::backdrop {
+  background: none;
+}
+
+.buscador__fondo {
+  position: absolute;
+  inset: 0;
+  background: rgb(23 51 31 / .35);
+  -webkit-backdrop-filter: blur(7px);
+  backdrop-filter: blur(7px);
+}
+
+.buscador__capa {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* El velo entra con un fade y el campo baja desde arriba. Salen igual */
+.buscador__fondo {
+  opacity: 0;
+  transition: opacity .4s ease-out;
+}
+
+.buscador__capa {
+  transform: translateY(-100%);
+  transition: transform .4s var(--curva-panel);
+}
+
+.buscador.esta-abierto .buscador__fondo {
+  opacity: 1;
+  transition-duration: var(--t-medio);
+}
+
+.buscador.esta-abierto .buscador__capa {
+  transform: none;
+  transition-duration: var(--t-medio);
+}
+
+/* En móvil el campo flota sobre la página. Al buscar, el panel ocupa toda la pantalla */
+.buscador__panel {
+  display: flex;
+  flex-direction: column;
+  max-height: 100%;
+  padding-top: 48px;
+  pointer-events: auto;
+}
+
+.con-busqueda .buscador__panel {
+  height: 100%;
+  background: var(--crema-suave);
+}
+
+.buscador__campo {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 10px;
+  height: 56px;
+  margin-inline: 16px;
+  padding: 4px 4px 4px 16px;
+  border: 2px solid var(--lima);
+  border-radius: var(--radio-control);
+  background: var(--blanco);
+}
+
+.buscador__campo img {
+  flex: none;
+}
+
+/* El borde lima del campo ya marca el focus */
+.buscador__campo input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: inherit;
+  font: 500 16px/1.4 var(--textos);
+  letter-spacing: -.02em;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.buscador__campo input::placeholder {
+  color: var(--gris-secundario);
+  opacity: 1;
+}
+
+.buscador__campo input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.buscador__cerrar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--gris-suave);
+}
+
+.buscador__ayuda {
+  display: none;
+}
+
+.buscador__contenido {
+  flex: 1;
+  min-height: 0;
+  margin-top: 8px;
+  padding: 8px 16px 32px;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+}
+
+.buscador__contenido :focus-visible {
+  outline-offset: -2px;
+}
+
+.buscador__columnas,
+.buscador__columna {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+.buscador__columna {
+  display: contents;
+}
+
+.buscador__grupo--paginas {
+  order: 1;
+}
+
+.buscador__etiqueta {
+  margin-bottom: 8px;
+  padding-left: 8px;
+  color: var(--oliva);
+  font-family: var(--textos);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -.02em;
+  text-transform: uppercase;
+}
+
+.buscador__pie {
+  padding-top: 48px;
+}
+
+.buscador__pie .boton {
+  width: 100%;
+}
+
+.buscador__pie .boton span {
+  overflow: hidden;
+  line-height: 1.4;
+  text-overflow: ellipsis;
+}
+
+.buscador__pie .boton img {
+  flex: none;
+}
+
+/* Resultado */
+.resultado {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 8px;
+  border-radius: 12px;
+}
+
+.resultado__icono {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--icono) center / 20px no-repeat, linear-gradient(135deg, var(--tono-claro) 14%, var(--tono-fuerte) 86%);
+}
+
+.resultado__icono--documentos {
+  --icono: url('/assets/iconos/resultado-documento.svg');
+  --tono-claro: #4a8fd9;
+  --tono-fuerte: #2b6cb8;
+}
+
+.resultado__icono--convocatorias {
+  --icono: url('/assets/iconos/resultado-convocatoria.svg');
+  --tono-claro: #ffd84a;
+  --tono-fuerte: #f0b400;
+}
+
+.resultado__icono--proyectos {
+  --icono: url('/assets/iconos/resultado-proyecto.svg');
+  --tono-claro: #4caf5a;
+  --tono-fuerte: #2e7d3a;
+}
+
+.resultado__icono--noticias {
+  --icono: url('/assets/iconos/resultado-noticia.svg');
+  --tono-claro: #f0614a;
+  --tono-fuerte: #d43d2a;
+}
+
+.resultado__icono--paginas {
+  --icono: url('/assets/iconos/resultado-pagina.svg');
+  --tono-claro: #c98a4b;
+  --tono-fuerte: #9a5e28;
+}
+
+.resultado__texto {
+  min-width: 0;
+}
+
+.resultado__titulo {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: -.03em;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.resultado__detalle {
+  display: block;
+  color: var(--gris-secundario);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+@media (hover: hover) {
+  .resultado:hover {
+    background: rgb(50 80 42 / .06);
+  }
+}
+
+@media (min-width: 1024px) {
+  .buscador__panel,
+  .con-busqueda .buscador__panel {
+    width: min(800px, 100% - 2 * var(--margen));
+    height: auto;
+    max-height: calc(100% - 174px);
+    margin: 150px auto 0;
+    padding: 16px;
+    border-radius: 16px;
+    background: var(--blanco);
+  }
+
+  .buscador__campo {
+    margin-inline: 0;
+    padding-left: 18px;
+  }
+
+  .buscador__ayuda {
+    display: block;
+    padding: 16px 8px 2px;
+    color: var(--gris-texto);
+    font-size: 13px;
+    line-height: 1.5;
+    letter-spacing: -.02em;
+  }
+
+  .con-busqueda .buscador__ayuda {
+    display: none;
+  }
+
+  .buscador__contenido {
+    margin-top: 16px;
+    padding: 8px 0 0;
+  }
+
+  .buscador__columnas {
+    display: grid;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    gap: 0;
+  }
+
+  .buscador__columna {
+    display: flex;
+    padding: 0 8px 24px;
+  }
+
+  .buscador__columna + .buscador__columna {
+    padding-left: 28px;
+    border-left: 1px solid var(--linea);
+  }
+
+  .buscador__grupo--paginas {
+    order: 0;
+  }
+
+  .buscador__etiqueta {
+    padding-left: 10px;
+  }
+
+  .resultado {
+    padding: 10px;
+    border-radius: 10px;
+  }
+
+  .resultado__titulo {
+    font-size: 17px;
+    line-height: 1.54;
+  }
+
+  /* El botón queda siempre a la vista aunque la lista se mueva */
+  .buscador__pie {
+    position: sticky;
+    bottom: 0;
+    padding: 16px 8px;
+    border-top: 1px solid var(--linea);
+    background: var(--blanco);
+  }
+
+  .buscador__pie .boton img {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .buscador__fondo,
+  .buscador__capa {
+    transition: none;
+  }
+}

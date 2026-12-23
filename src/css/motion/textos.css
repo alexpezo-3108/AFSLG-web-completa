@@ -1,0 +1,69 @@
+/* Títulos con resorte. Las palabras las separa textos.js */
+.palabra {
+  display: inline-block;
+  clip-path: inset(-.3em -.1em -.2em);
+}
+
+.palabra__texto {
+  display: inline-block;
+}
+
+/* Bajadas y botones que siguen a un título: suben desde su máscara */
+.sube {
+  clip-path: inset(-6px);
+}
+
+/* .con-movimiento la pone head.html: hay JavaScript y no se pidió reducir el movimiento */
+.con-movimiento .titulo-resorte:not(.esta-listo) {
+  visibility: hidden;
+}
+
+.con-movimiento .titulo-resorte .palabra__texto {
+  transform: translateY(125%);
+}
+
+/* La frase de Misión se guarda al volver a subir. Los demás títulos se quedan */
+.con-movimiento .titulo-resorte[data-frase] .palabra__texto {
+  transition: transform var(--t-rapido) var(--curva-panel);
+}
+
+.con-movimiento .titulo-resorte.esta-visible .palabra__texto {
+  transform: none;
+  transition: transform var(--t-titulo) var(--curva-resorte) calc(var(--i) * var(--paso-palabra));
+}
+
+/* La máscara de los botones usa overflow: con clip-path el desenfoque del botón de vidrio no ve la foto de atrás */
+.sube--despues {
+  clip-path: none;
+}
+
+.con-movimiento .sube--despues {
+  overflow: clip;
+  overflow-clip-margin: 6px;
+}
+
+/* Cuando el botón ya subió, la máscara se abre para no cortar su resplandor */
+.con-movimiento .sube--despues.esta-visible {
+  overflow: visible;
+  animation: mantiene-mascara 1.2s;
+}
+
+@keyframes mantiene-mascara {
+  from,
+  to {
+    overflow: clip;
+  }
+}
+
+.con-movimiento .sube > * {
+  transform: translateY(calc(100% + 8px));
+}
+
+.con-movimiento .sube.esta-visible > * {
+  transform: none;
+  transition: transform var(--t-largo) var(--curva-entrada) var(--tras-titulo, .16s);
+}
+
+.con-movimiento .sube--despues.esta-visible > * {
+  transition-delay: calc(var(--tras-titulo, .16s) + var(--paso));
+}

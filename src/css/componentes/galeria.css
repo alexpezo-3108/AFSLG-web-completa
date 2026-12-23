@@ -1,0 +1,131 @@
+/* Una foto grande y dos pequeñas */
+.galeria {
+  display: grid;
+  grid-template: 220px 120px / 1fr 1fr;
+  gap: 8px;
+}
+
+.galeria .foto:first-child {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 1024px) {
+  .galeria {
+    grid-template: 192px 192px / 1fr 240px;
+    gap: 16px;
+  }
+
+  .galeria .foto:first-child {
+    grid-area: 1 / 1 / 3 / 2;
+  }
+
+  .galeria--noticia .foto:nth-child(2):last-child {
+    grid-area: 1 / 2 / 3 / 3;
+  }
+}
+
+/* Galería de un proyecto: se abren en grande. En móvil se ven cinco; en laptop seis, en dos filas con una foto ancha cada una */
+.galeria--proyecto {
+  grid-template: 210px / 1fr 1fr;
+  grid-auto-rows: 150px;
+}
+
+.galeria--noticia .foto,
+.galeria--proyecto .foto {
+  position: relative;
+  display: block;
+  width: 100%;
+  cursor: zoom-in;
+}
+
+/* Una noticia muestra tres; el resto sale al abrirlas en grande */
+.esta-iniciado .galeria--noticia .foto:nth-child(n + 4),
+.esta-iniciado .galeria--proyecto .foto:nth-child(n + 7) {
+  display: none;
+}
+
+.galeria__mas {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  gap: 4px;
+  background: rgb(10 26 15 / .6);
+  color: var(--blanco);
+  font-size: 13px;
+  letter-spacing: -.01em;
+  text-align: center;
+}
+
+.galeria__mas strong {
+  font-family: var(--titulos);
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -.02em;
+}
+
+.galeria--noticia .foto:nth-child(2):last-child {
+  grid-column: 1 / -1;
+}
+
+/* Con dos fotos en móvil, cada una llena su fila */
+.galeria--proyecto .foto:nth-child(2):last-child {
+  grid-column: 1 / -1;
+}
+
+.galeria--noticia .foto:focus-visible,
+.galeria--proyecto .foto:focus-visible {
+  outline-offset: 2px;
+}
+
+@media (max-width: 1023.98px) {
+  /* Una grande y cuatro pequeñas: la quinta deja su lugar a la que dice cuántas faltan */
+  .esta-iniciado .galeria--proyecto .foto:nth-child(5):not(:nth-last-child(-n + 2)) {
+    display: none;
+  }
+
+  /* Si son justo seis, la última cierra a todo el ancho */
+  .galeria--proyecto .foto:nth-child(6):last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 1024px) {
+  .galeria--proyecto {
+    grid-template: 320px / repeat(4, 1fr);
+    grid-auto-rows: 320px;
+  }
+
+  .galeria--proyecto .foto:first-child,
+  .galeria--proyecto .foto:nth-child(6) {
+    grid-area: auto / span 2;
+  }
+
+  /* Con dos o cinco fotos, la última fila también se llena */
+  .galeria--proyecto .foto:nth-child(2):last-child,
+  .galeria--proyecto .foto:nth-child(4):nth-last-child(2),
+  .galeria--proyecto .foto:nth-child(5):last-child {
+    grid-area: auto / span 2;
+  }
+
+  .galeria__mas {
+    font-size: 15px;
+  }
+
+  .galeria__mas strong {
+    font-size: 32px;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .galeria--noticia .foto > :first-child,
+  .galeria--proyecto .foto > :first-child {
+    transition: scale var(--t-medio) var(--curva-entrada);
+  }
+
+  .galeria--noticia .foto:hover > :first-child,
+  .galeria--proyecto .foto:hover > :first-child {
+    scale: 1.05;
+  }
+}

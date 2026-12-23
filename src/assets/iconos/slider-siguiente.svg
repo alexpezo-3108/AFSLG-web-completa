@@ -1,0 +1,10 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+<foreignObject x="-16" y="-16" width="72" height="72"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(8px);clip-path:url(#bgblur_0_0_12_clip_path);height:100%;width:100%"></div></foreignObject><g id="ArrowRight" data-figma-bg-blur-radius="16">
+<rect width="40" height="40" rx="8" fill="white" fill-opacity="0.18"/>
+<rect x="0.5" y="0.5" width="39" height="39" rx="7.5" stroke="white" stroke-opacity="0.3"/>
+<path id="Vector" d="M26.7519 20.6073L21.7128 25.7486C21.555 25.9096 21.341 26 21.1179 26C20.8948 26 20.6808 25.9096 20.523 25.7486C20.3652 25.5876 20.2766 25.3693 20.2766 25.1416C20.2766 24.914 20.3652 24.6957 20.523 24.5347L24.1281 20.858H13.8399C13.6171 20.858 13.4035 20.7677 13.246 20.607C13.0885 20.4463 13 20.2283 13 20.0011C13 19.7738 13.0885 19.5559 13.246 19.3952C13.4035 19.2345 13.6171 19.1442 13.8399 19.1442H24.1281L20.5244 15.4653C20.3666 15.3043 20.278 15.086 20.278 14.8584C20.278 14.6307 20.3666 14.4124 20.5244 14.2514C20.6822 14.0904 20.8962 14 21.1193 14C21.3424 14 21.5564 14.0904 21.7142 14.2514L26.7533 19.3927C26.8316 19.4724 26.8937 19.5671 26.9361 19.6714C26.9784 19.7757 27.0001 19.8874 27 20.0003C26.9999 20.1132 26.9779 20.2249 26.9353 20.3291C26.8927 20.4332 26.8304 20.5278 26.7519 20.6073Z" fill="white"/>
+</g>
+<defs>
+<clipPath id="bgblur_0_0_12_clip_path" transform="translate(16 16)"><rect width="40" height="40" rx="8"/>
+</clipPath></defs>
+</svg>

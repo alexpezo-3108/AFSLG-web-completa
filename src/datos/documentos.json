@@ -1,0 +1,86 @@
+[
+  {
+    "slug": "reglamentos",
+    "nombre": "Reglamentos y políticas",
+    "carpeta": "reglamentos-y-politicas",
+    "documentos": [
+      {
+        "nombre": "Manual de Organización y Funciones (MOF)",
+        "archivo": "manual-de-organizacion-y-funciones.pdf",
+        "fecha": "3 nov 2026"
+      },
+      {
+        "nombre": "Política del Sistema Integrado de Gestión",
+        "archivo": "politica-sistema-integrado-de-gestion.pdf",
+        "fecha": "26 jun 2026"
+      },
+      {
+        "nombre": "Reglamento Interno de Trabajo",
+        "archivo": "reglamento-interno-de-trabajo.pdf",
+        "fecha": "3 jun 2026"
+      },
+      {
+        "nombre": "Política de Desconexión Digital",
+        "archivo": "politica-de-desconexion-digital.pdf",
+        "fecha": "3 jun 2026"
+      },
+      {
+        "nombre": "Reglamento Interno de Seguridad y Salud en el Trabajo (RISST)",
+        "archivo": "reglamento-seguridad-y-salud-risst.pdf",
+        "fecha": "16 ene 2026"
+      },
+      {
+        "nombre": "Prevención y Sanción del Hostigamiento Sexual",
+        "archivo": "prevencion-hostigamiento-sexual.pdf",
+        "fecha": "13 ene 2026"
+      },
+      {
+        "nombre": "Política de Alcohol y Drogas",
+        "archivo": "politica-de-alcohol-y-drogas.pdf",
+        "fecha": "16 set 2025"
+      }
+    ]
+  },
+  {
+    "slug": "marco-normativo",
+    "nombre": "Marco normativo",
+    "claves": "leyes normas",
+    "carpeta": "marco-normativo",
+    "documentos": [
+      {
+        "nombre": "D.S. N.º 238-2016-EF – Modifica el reglamento del D.L. N.º 996",
+        "archivo": "ds-238-2016-ef.pdf",
+        "fecha": "27 jul 2016"
+      },
+      {
+        "nombre": "D.S. N.º 123-2010-EF – Modifica el reglamento del D.L. N.º 996",
+        "archivo": "ds-123-2010-ef.pdf",
+        "fecha": "2 jun 2010"
+      },
+      {
+        "nombre": "D.U. N.º 047-2009 – Fe de erratas",
+        "archivo": "du-047-2009-fe-de-erratas.pdf",
+        "fecha": "10 abr 2009"
+      },
+      {
+        "nombre": "D.L. N.º 996 – Uso de recursos en programas sociales",
+        "archivo": "dl-996.pdf",
+        "fecha": "12 mar 2008"
+      }
+    ]
+  },
+  {
+    "slug": "actas",
+    "nombre": "Actas del Consejo Directivo",
+    "corto": "Actas",
+    "carpeta": "actas",
+    "porAnio": true,
+    "documentos": []
+  },
+  {
+    "slug": "auditorias",
+    "nombre": "Auditorías",
+    "carpeta": "auditorias",
+    "documentos": []
+  }
+]

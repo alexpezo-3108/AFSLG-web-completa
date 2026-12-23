@@ -1,0 +1,31 @@
+<svg preserveAspectRatio="none" width="1440" height="260" viewBox="0 0 1440 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="lineas-onduladas-abajo (Laptop)" opacity="0.64" clip-path="url(#clip0_0_13)">
+<path id="onda-01" d="M0 136.384C441 13.5 545 269.193 1027 112C1304.5 21.5 1440 153.544 1440 136.384" stroke="white" stroke-opacity="0.302"/>
+<path id="onda-02" d="M0 129.539C441 6.65466 545 262.348 1027 105.155C1304.5 14.6547 1440 146.699 1440 129.539" stroke="white" stroke-opacity="0.302"/>
+<path id="onda-03" d="M0 122.693C441 -0.190674 545 255.502 1027 98.3093C1304.5 7.80932 1440 139.853 1440 122.693" stroke="white" stroke-opacity="0.302"/>
+<path id="onda-04" d="M0 115.848C441 -7.03601 545 248.657 1027 91.464C1304.5 0.963984 1440 133.008 1440 115.848" stroke="white" stroke-opacity="0.302"/>
+<path id="onda-05" d="M0 109.003C441 -13.8813 545 241.811 1027 84.6187C1304.5 -5.88135 1440 126.163 1440 109.003" stroke="white" stroke-opacity="0.302"/>
+<path id="onda-06" d="M0 102.157C441 -20.7267 545 234.966 1027 77.7733C1304.5 -12.7267 1440 119.317 1440 102.157" stroke="white" stroke-opacity="0.302"/>
+<path id="onda-07" d="M0 95.3121C441 -27.572 545 228.121 1027 70.928C1304.5 -19.572 1440 112.472 1440 95.3121" stroke="white" stroke-opacity="0.302"/>
+<path id="onda-08" d="M0 88.4668C441 -34.4174 545 221.275 1027 64.0827C1304.5 -26.4174 1440 105.627 1440 88.4668" stroke="white" stroke-opacity="0.302"/>
+<path id="onda-09" d="M0 81.6214C441 -41.2627 545 214.43 1027 57.2373C1304.5 -33.2627 1440 98.7814 1440 81.6214" stroke="white" stroke-opacity="0.302"/>
+<path id="onda-10" d="M0 74.7761C441 -48.108 545 207.585 1027 50.392C1304.5 -40.108 1440 91.9361 1440 74.7761" stroke="white" stroke-opacity="0.302"/>
+<path id="onda-11" d="M0 67.9308C441 -54.9534 545 200.739 1027 43.5466C1304.5 -46.9534 1440 85.0908 1440 67.9308" stroke="white" stroke-opacity="0.302"/>
+<path id="onda-12" d="M0 61.0854C441 -61.7987 545 193.894 1027 36.7013C1304.5 -53.7987 1440 78.2454 1440 61.0854" stroke="white" stroke-opacity="0.302"/>
+<path id="onda-13" d="M0 54.2401C441 -68.644 545 187.049 1027 29.856C1304.5 -60.644 1440 71.4001 1440 54.2401" stroke="white" stroke-opacity="0.302"/>
+<path id="onda-14" d="M0 47.3948C441 -75.4894 545 180.203 1027 23.0106C1304.5 -67.4894 1440 64.5548 1440 47.3948" stroke="white" stroke-opacity="0.302"/>
+<path id="onda-15" d="M0 40.5494C441 -82.3347 545 173.358 1027 16.1653C1304.5 -74.3347 1440 57.7094 1440 40.5494" stroke="white" stroke-opacity="0.302"/>
+<path id="onda-16" d="M0 33.7041C441 -89.1801 545 166.513 1027 9.31996C1304.5 -81.1801 1440 50.8641 1440 33.7041" stroke="white" stroke-opacity="0.302"/>
+<path id="onda-17" d="M0 26.8587C441 -96.0254 545 159.667 1027 2.47463C1304.5 -88.0254 1440 44.0187 1440 26.8587" stroke="white" stroke-opacity="0.302"/>
+<path id="onda-18" d="M0 20.0134C441 -102.871 545 152.822 1027 -4.37071C1304.5 -94.8707 1440 37.1734 1440 20.0134" stroke="white" stroke-opacity="0.302"/>
+<path id="onda-19" d="M0 13.1681C441 -109.716 545 145.977 1027 -11.216C1304.5 -101.716 1440 30.3281 1440 13.1681" stroke="white" stroke-opacity="0.302"/>
+<path id="onda-20" d="M0 6.32274C441 -116.561 545 139.131 1027 -18.0614C1304.5 -108.561 1440 23.4827 1440 6.32274" stroke="white" stroke-opacity="0.302"/>
+<path id="onda-21" d="M0 -0.522598C441 -123.407 545 132.286 1027 -24.9067C1304.5 -115.407 1440 16.6374 1440 -0.522598" stroke="white" stroke-opacity="0.302"/>
+<path id="onda-22" d="M0 -7.36794C441 -130.252 545 125.441 1027 -31.7521C1304.5 -122.252 1440 9.79206 1440 -7.36794" stroke="white" stroke-opacity="0.302"/>
+</g>
+<defs>
+<clipPath id="clip0_0_13">
+<rect width="1440" height="260" fill="white"/>
+</clipPath>
+</defs>
+</svg>

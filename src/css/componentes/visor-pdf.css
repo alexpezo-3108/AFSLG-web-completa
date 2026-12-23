@@ -1,0 +1,401 @@
+/* Documento de un comunicado. Cada página del PDF es una imagen */
+.documento__lugar {
+  height: 424px; /* se mantiene mientras el visor está abierto en su panel */
+}
+
+.documento__acciones {
+  display: grid;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.documento__acciones .boton--suave {
+  height: 48px;
+}
+
+.visor {
+  --ancho-pagina: 255px;
+  --zoom: 1;
+  --giro: 0deg;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: clip;
+  border-radius: var(--radio);
+  background: var(--verde-noche);
+  color: var(--blanco);
+}
+
+.visor__barra {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: 44px;
+  padding-inline: 16px;
+  font-size: 13px;
+  letter-spacing: -.01em;
+}
+
+.visor__nombre {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.visor__total {
+  flex: none;
+  color: rgb(255 255 255 / .7);
+}
+
+.visor__controles,
+.visor__acciones {
+  display: none;
+}
+
+.visor__controles {
+  align-items: center;
+  gap: 12px;
+  height: 40px;
+  padding-inline: 14px 6px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / .1);
+}
+
+.visor__numero {
+  padding-right: 12px;
+  border-right: 1px solid rgb(255 255 255 / .25);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.visor__barra-inclinada {
+  margin-inline: 4px;
+  color: rgb(255 255 255 / .8);
+}
+
+.visor__zoom {
+  width: 38px;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.visor__boton {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid rgb(255 255 255 / .35);
+  border-radius: 999px;
+  background: rgb(255 255 255 / .08);
+}
+
+.visor__boton[aria-disabled='true'] img {
+  opacity: .4;
+}
+
+.visor__boton--icono {
+  width: 36px;
+  height: 36px;
+  border: 0;
+  background: none;
+}
+
+@media (hover: hover) {
+  .visor__boton:hover {
+    background: rgb(255 255 255 / .18);
+  }
+}
+
+.visor__acciones {
+  align-items: center;
+  gap: 8px;
+}
+
+.visor__descargar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: var(--radio-control);
+  background: var(--blanco);
+  color: var(--verde-noche);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.visor__cerrar {
+  width: 40px;
+  height: 40px;
+}
+
+/* Diagonales y luz sobre el degradado de marca */
+.visor__area {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  background:
+    repeating-linear-gradient(135deg, rgb(255 255 255 / .07) 0 1px, transparent 1px 9.9px),
+    radial-gradient(circle at 50% 18%, rgb(170 204 74 / .18), transparent 350px),
+    linear-gradient(148deg, var(--verde-bosque) 14%, #8c9a3a 54%, #f2e8a6 86%);
+}
+
+.visor__area:focus-visible {
+  outline-offset: -4px;
+}
+
+.visor__paginas {
+  display: grid;
+  gap: 16px;
+  justify-items: center;
+  width: max-content;
+  min-width: 100%;
+  padding: 28px 16px;
+}
+
+.visor__pagina {
+  --ancho: calc(var(--ancho-pagina) * var(--zoom));
+  --alto: calc(var(--ancho) * var(--proporcion, 1.4142));
+  position: relative;
+  width: var(--ancho);
+  height: var(--alto);
+}
+
+.visor__pagina img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--ancho);
+  max-width: none;
+  height: var(--alto);
+  border-radius: 4px;
+  background: var(--blanco);
+  box-shadow: 0 16px 40px rgb(0 0 0 / .35);
+  transform: translate(-50%, -50%) rotate(var(--giro));
+}
+
+.visor.esta-acostado .visor__pagina {
+  width: var(--alto);
+  height: var(--ancho);
+}
+
+/* En celular el visor se abre a pantalla completa y sube desde abajo */
+.panel-visor {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  background: var(--verde-noche);
+  transform: translateY(100%);
+}
+
+.panel-visor::backdrop {
+  background: none;
+}
+
+.panel-visor.esta-abierto {
+  transform: none;
+}
+
+.panel-visor .visor {
+  --ancho-pagina: calc(100vw - 32px);
+  border-radius: 0;
+}
+
+.panel-visor .visor__barra {
+  height: 60px;
+  padding-inline: 12px;
+}
+
+.panel-visor .visor__nombre,
+.panel-visor .visor__total,
+.panel-visor .visor__boton--icono {
+  display: none;
+}
+
+.panel-visor .visor__controles,
+.panel-visor .visor__acciones {
+  display: flex;
+}
+
+.panel-visor .visor__descargar span {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+}
+
+.panel-visor .visor__area {
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.panel-visor .visor__paginas {
+  padding-block: 16px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .panel-visor {
+    transition: transform .4s var(--curva-panel);
+  }
+
+  .panel-visor.esta-abierto {
+    transition: transform var(--t-medio) var(--curva-entrada);
+  }
+
+  .visor__pagina img {
+    transition: transform var(--t-medio) var(--curva-entrada);
+  }
+}
+
+@media (min-width: 1024px) {
+  .documento__lugar {
+    height: clamp(520px, 100svh - 48px, 900px);
+  }
+
+  .documento__acciones,
+  .visor__total,
+  .visor__cerrar {
+    display: none;
+  }
+
+  .visor {
+    --ancho-pagina: 600px;
+  }
+
+  .visor__barra {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    height: 64px;
+  }
+
+  .visor__nombre {
+    font-size: 14px;
+  }
+
+  .visor__controles,
+  .visor__acciones {
+    display: flex;
+  }
+
+  .visor__acciones {
+    grid-column: 3;
+    justify-content: flex-end;
+  }
+
+  .visor__descargar {
+    width: auto;
+    margin-left: 4px;
+    padding-inline: 14px 16px;
+  }
+
+  .visor__area {
+    overflow: auto;
+  }
+
+  .visor__paginas {
+    padding-block: 24px;
+  }
+}
+
+/* El de una lista de documentos se abre también en laptop, a pantalla completa. En móvil el nombre va en su propia línea */
+.panel-visor--documento .visor__barra {
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  height: auto;
+  padding-block: 14px 10px;
+}
+
+.panel-visor--documento .visor__nombre {
+  display: block;
+  width: 100%;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+@media (min-width: 640px) {
+  .panel-visor--documento .visor {
+    --ancho-pagina: 600px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .panel-visor--documento .visor {
+    --ancho-pagina: 760px;
+  }
+
+  .panel-visor--documento .visor__barra {
+    height: 72px;
+    padding: 0 20px 0 24px;
+  }
+
+  .panel-visor--documento .visor__boton--icono,
+  .panel-visor--documento .visor__cerrar {
+    display: grid;
+  }
+
+  .panel-visor--documento .visor__nombre {
+    font-size: 16px;
+  }
+
+  .panel-visor--documento .visor__descargar span {
+    position: static;
+    width: auto;
+    height: auto;
+    clip-path: none;
+  }
+
+  .panel-visor--documento .visor__paginas {
+    padding-block: 32px;
+  }
+}
+
+/* Sin JavaScript quedan las páginas, "Abrir documento" y "Descargar" */
+@media (scripting: none) {
+  .visor__controles,
+  .visor__boton--icono {
+    display: none;
+  }
+}
+
+/* Al imprimir desde el visor solo salen las páginas del documento */
+.impresion {
+  display: none;
+}
+
+@media print {
+  .esta-imprimiendo body > :not(.impresion) {
+    display: none;
+  }
+
+  .esta-imprimiendo .impresion {
+    display: block;
+    page: documento;
+  }
+
+  .impresion img {
+    display: block;
+    width: 100%;
+    height: 100vh;
+    object-fit: contain;
+    break-inside: avoid;
+  }
+
+  .impresion img + img {
+    break-before: page;
+  }
+}
+
+@page documento {
+  margin: 0;
+}

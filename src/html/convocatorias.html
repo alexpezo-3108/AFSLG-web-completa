@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="es-PE" data-pagina="convocatorias">
+<head>
+  <title>Convocatorias · Asociación Fondo Social La Granja</title>
+  <meta name="description" content="Revisa los procesos de selección de la Asociación Fondo Social La Granja: bases, fechas clave y resultados.">
+  <!-- incluir: parciales/head.html -->
+</head>
+<body class="con-cabecera-clara">
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <!-- incluir: parciales/cabecera.html -->
+  <!-- incluir: parciales/menu-movil.html -->
+  <!-- incluir: parciales/buscador.html -->
+
+  <main id="contenido">
+    <header class="encabezado contenedor">
+      <h1 class="encabezado__titulo titulo-resorte" data-entrada>Convocatorias</h1>
+      <div class="encabezado__bajada sube" data-entrada>
+        <p>Conoce y participa en nuestros <strong>procesos de selección</strong>. Revisa las bases, las fechas clave y los resultados de cada convocatoria.</p>
+      </div>
+    </header>
+
+    <!-- Las convocatorias salen de src/datos/convocatorias.json. Los filtros de estados que no tienen ninguna se quitan solos -->
+    <div class="listado" data-listado="convocatoria" data-por-pagina="9">
+      <div class="filtros contenedor">
+        <div class="filtros__barra">
+          <div class="filtros__opciones" role="group" aria-label="Estado">
+            <button class="opcion" type="button" data-filtro="" aria-pressed="true">Todas</button>
+            <button class="opcion" type="button" data-filtro="Abierta" aria-pressed="false">Abiertas</button>
+            <button class="opcion" type="button" data-filtro="En evaluación" aria-pressed="false">En evaluación</button>
+            <button class="opcion" type="button" data-filtro="Finalizada" aria-pressed="false">Finalizadas</button>
+          </div>
+          <button class="filtros__abrir" type="button" aria-haspopup="dialog" data-abrir-filtros>
+            <img src="/assets/iconos/filtros.svg" alt="" width="18" height="18">
+            Filtros
+          </button>
+          <label class="filtros__orden">
+            <span>Ordenar por:</span>
+            <select data-orden>
+              <option value="recientes">Más recientes</option>
+              <option value="cierre">Cierre más próximo</option>
+              <option value="alfabetico">A – Z</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <section class="publicaciones publicaciones--directa contenedor" aria-labelledby="titulo-publicaciones" data-publicaciones>
+        <h2 class="solo-lectores" id="titulo-publicaciones">Lista de convocatorias</h2>
+        <p class="publicaciones__cuenta" data-cuenta></p>
+        <div class="publicaciones__grilla" data-grilla>
+          <!-- convocatorias: parciales/tarjeta-convocatoria.html 1- -->
+        </div>
+        <nav class="paginacion" aria-label="Páginas de convocatorias" data-paginacion hidden></nav>
+      </section>
+
+      <div class="sin-resultados sin-resultados--pagina" data-vacio hidden>
+        <img src="/assets/iconos/sin-resultados.svg" alt="" width="200" height="162">
+        <div>
+          <h2 class="sin-resultados__titulo">No hay convocatorias con este filtro</h2>
+          <p class="sin-resultados__texto">Prueba con otro estado o vuelve a ver todas las convocatorias.</p>
+        </div>
+        <button class="boton boton--suave" type="button" data-limpiar-filtros>Ver todas</button>
+      </div>
+      <p class="solo-lectores" aria-live="polite" data-estado></p>
+
+      <dialog class="panel-filtros" aria-labelledby="titulo-filtros" data-panel-filtros>
+        <div class="panel-filtros__fondo" data-cerrar-panel></div>
+        <div class="panel-filtros__hoja">
+          <div class="panel-filtros__cabecera">
+            <h2 id="titulo-filtros">Filtrar convocatorias</h2>
+            <button class="panel-filtros__cerrar" type="button" aria-label="Cerrar filtros" data-cerrar-panel>
+              <img src="/assets/iconos/cerrar-fino.svg" alt="" width="18" height="18">
+            </button>
+          </div>
+          <div class="panel-filtros__grupo" role="group" aria-labelledby="filtro-categoria">
+            <h3 id="filtro-categoria">Estado</h3>
+            <button class="opcion" type="button" data-filtro="" aria-pressed="true">Todas</button>
+            <button class="opcion" type="button" data-filtro="Abierta" aria-pressed="false">Abiertas</button>
+            <button class="opcion" type="button" data-filtro="En evaluación" aria-pressed="false">En evaluación</button>
+            <button class="opcion" type="button" data-filtro="Finalizada" aria-pressed="false">Finalizadas</button>
+          </div>
+          <div class="panel-filtros__grupo" role="group" aria-labelledby="filtro-orden">
+            <h3 id="filtro-orden">Ordenar por</h3>
+            <button class="opcion" type="button" data-opcion-orden="recientes" aria-pressed="true">Más recientes</button>
+            <button class="opcion" type="button" data-opcion-orden="cierre" aria-pressed="false">Cierre más próximo</button>
+            <button class="opcion" type="button" data-opcion-orden="alfabetico" aria-pressed="false">A – Z</button>
+          </div>
+          <div class="panel-filtros__pie">
+            <button class="panel-filtros__limpiar" type="button" data-limpiar-filtros>
+              <img src="/assets/iconos/reiniciar.svg" alt="" width="18" height="18">
+              Limpiar
+            </button>
+            <button class="boton boton--principal" type="button" data-cerrar-panel>
+              <span data-ver-resultados>Ver convocatorias</span>
+              <span class="boton__icono">
+                <img class="boton__flecha" src="/assets/iconos/flecha.svg" alt="" width="16" height="14">
+              </span>
+            </button>
+          </div>
+        </div>
+      </dialog>
+    </div>
+
+    <!-- incluir: parciales/cta-mesa-de-partes.html -->
+  </main>
+  <!-- incluir: parciales/footer.html -->
+  <!-- incluir: parciales/aviso-cookies.html -->
+</body>
+</html>

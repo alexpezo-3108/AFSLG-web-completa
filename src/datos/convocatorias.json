@@ -1,0 +1,389 @@
+[
+  {
+    "slug": "el-sauce",
+    "carpeta": "01-el-sauce",
+    "estado": "Finalizada",
+    "nombre": "Cobertura metálica · I.E. El Sauce",
+    "titulo": "Comparativo de precios – Tercera convocatoria: cobertura metálica sobre losa deportiva de la I.E. El Sauce",
+    "tipo": "Comparativo de precios · Tercera convocatoria",
+    "fecha": "2026-09-24",
+    "fechaVisible": "24 set 2026",
+    "descripcion": "Proyecto destinado a la construcción de una cobertura metálica sobre la losa deportiva de la I.E. El Sauce, con el propósito de brindar espacios seguros y adecuados para actividades educativas, deportivas y recreativas durante todo el año.",
+    "flyerPropio": {
+      "archivo": "flyer.jpg",
+      "ancho": 500,
+      "alto": 500
+    },
+    "documentos": [
+      {
+        "nombre": "Términos de referencia",
+        "archivo": "02-terminos-de-referencia.pdf",
+        "fecha": "24 set 2026"
+      },
+      {
+        "nombre": "Acta de otorgamiento de buena pro",
+        "archivo": "03-acta-buena-pro.pdf",
+        "fecha": "12 oct 2026"
+      },
+      {
+        "nombre": "Acta de consentimiento de buena pro",
+        "archivo": "04-acta-consentimiento.pdf",
+        "fecha": "16 oct 2026"
+      }
+    ],
+    "sinMostrar": {
+      "presentacionDeOfertas": "7 oct 2026",
+      "buenaPro": "12 oct 2026 · Consentida: 16 oct 2026",
+      "ubicacion": "Localidad El Sauce, centro poblado La Granja, Querocoto",
+      "montoReferencial": "S/ 297 166,26",
+      "montoAdjudicado": "S/ 282 307,95",
+      "plazo": "90 días calendario",
+      "adjudicado": "Consorcio El Sombrero (J&C Techworks E.I.R.L. y Corporación La Pampa Perú S.A.C.)",
+      "postores": [
+        {
+          "nombre": "Consorcio El Sombrero",
+          "puntaje": "110,00"
+        },
+        {
+          "nombre": "Consorcio El Sauce",
+          "puntaje": "105,00"
+        },
+        {
+          "nombre": "Guedi Ingenieros S.A.C.",
+          "puntaje": "105,00"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "tuberias-pvc-u",
+    "carpeta": "02-tuberias-pvc-u",
+    "estado": "Finalizada",
+    "nombre": "Tuberías PVC-U · 29 canales de regadío",
+    "titulo": "Licitación pública N.º 012-2026 – Tuberías PVC-U para 29 canales de regadío",
+    "tipo": "Licitación pública · Primera convocatoria",
+    "fecha": "2026-08-18",
+    "fechaVisible": "18 ago 2026",
+    "descripcion": "Proceso destinado a la adquisición de tuberías PVC-U para alcantarillado, orientado a fortalecer las actividades de mantenimiento de infraestructura hidráulica y mejorar la gestión de los sistemas de conducción de agua en el ámbito de intervención del proyecto.",
+    "flyerRespaldo": {
+      "proceso": "Licitación pública N.º",
+      "codigo": "012-2026",
+      "color": ""
+    },
+    "documentos": [
+      {
+        "nombre": "Bases",
+        "archivo": "01-bases.pdf",
+        "fecha": "18 ago 2026"
+      },
+      {
+        "nombre": "Términos de referencia",
+        "archivo": "02-terminos-de-referencia.pdf",
+        "fecha": "18 ago 2026"
+      },
+      {
+        "nombre": "Acta de otorgamiento de buena pro",
+        "archivo": "03-acta-buena-pro.pdf",
+        "fecha": "26 ago 2026"
+      }
+    ],
+    "sinMostrar": {
+      "presentacionDeOfertas": "24 ago 2026",
+      "buenaPro": "26 ago 2026 (consentida)",
+      "ubicacion": "Distrito de Querocoto",
+      "montoReferencial": "S/ 230 000,00",
+      "montoAdjudicado": "S/ 218 500,00",
+      "adjudicado": "Vásquez Pérez Edward Miguel",
+      "puntaje": "110"
+    }
+  },
+  {
+    "slug": "mangueras-hdpe",
+    "carpeta": "03-mangueras-hdpe",
+    "estado": "Finalizada",
+    "nombre": "Mangueras HDPE · 29 canales de regadío",
+    "titulo": "Licitación pública N.º 011-2026 – Mangueras HDPE y accesorios para 29 canales de regadío",
+    "tipo": "Licitación pública · Primera convocatoria",
+    "fecha": "2026-08-18",
+    "fechaVisible": "18 ago 2026",
+    "descripcion": "Proceso destinado a la adquisición de mangueras HDPE y accesorios para riego con la finalidad de fortalecer el mantenimiento y operatividad de 29 canales de regadío del distrito de Querocoto, contribuyendo a mejorar la disponibilidad y conducción del agua para uso agrícola.",
+    "flyerRespaldo": {
+      "proceso": "Licitación pública N.º",
+      "codigo": "011-2026",
+      "color": "lima"
+    },
+    "documentos": [
+      {
+        "nombre": "Bases",
+        "archivo": "01-bases.pdf",
+        "fecha": "18 ago 2026"
+      },
+      {
+        "nombre": "Términos de referencia",
+        "archivo": "02-terminos-de-referencia.pdf",
+        "fecha": "18 ago 2026"
+      },
+      {
+        "nombre": "Acta de otorgamiento de buena pro",
+        "archivo": "03-acta-buena-pro.pdf",
+        "fecha": "26 ago 2026"
+      }
+    ],
+    "sinMostrar": {
+      "presentacionDeOfertas": "24 ago 2026",
+      "buenaPro": "26 ago 2026 (consentida)",
+      "ubicacion": "Distrito de Querocoto",
+      "montoReferencial": "S/ 130 000,00",
+      "montoAdjudicado": "S/ 110 500,00",
+      "adjudicado": "Vásquez Cubas Rosa Areli",
+      "puntaje": "110"
+    }
+  },
+  {
+    "slug": "expediente-tecnico-ie-10851",
+    "carpeta": "04-expediente-tecnico-ie-10851",
+    "estado": "Finalizada",
+    "nombre": "Preinversión y expediente técnico · I.E. N.º 10851 La Pampa",
+    "titulo": "Licitación pública N.º 010-2026 – 2.ª convocatoria – Expediente técnico I.E. N.º 10851",
+    "tipo": "Licitación pública · Segunda convocatoria",
+    "fecha": "2026-07-24",
+    "fechaVisible": "24 jul 2026",
+    "descripcion": "Contratación de una consultoría especializada para la formulación del estudio de preinversión y elaboración del expediente técnico del proyecto de mejoramiento y ampliación de la Institución Educativa Inicial N.° 10851 La Pampa, documento fundamental para la futura ejecución de la infraestructura educativa.",
+    "flyerRespaldo": {
+      "proceso": "Licitación pública N.º",
+      "codigo": "010-2026",
+      "color": "amarillo"
+    },
+    "documentos": [
+      {
+        "nombre": "Bases",
+        "archivo": "01-bases.pdf",
+        "fecha": "24 jul 2026"
+      },
+      {
+        "nombre": "Términos de referencia",
+        "archivo": "02-terminos-de-referencia.pdf",
+        "fecha": "24 jul 2026"
+      },
+      {
+        "nombre": "Acta de otorgamiento de buena pro",
+        "archivo": "03-acta-buena-pro.pdf",
+        "fecha": "13 ago 2026"
+      }
+    ],
+    "sinMostrar": {
+      "presentacionDeOfertas": "11 ago 2026",
+      "buenaPro": "13 ago 2026",
+      "ubicacion": "Centro poblado La Pampa, Querocoto",
+      "nota": "Monto: no se muestra (las bases indican que el valor referencial no se publica)",
+      "plazo": "105 días calendario",
+      "adjudicado": "Consorcio Ingeniería (Magaly Sánchez Dávalos y Jorge Luis Huatay Castrejón)",
+      "puntaje": "100,00"
+    }
+  },
+  {
+    "slug": "cobertura-secundaria-la-granja",
+    "carpeta": "05-cobertura-secundaria-la-granja",
+    "estado": "Finalizada",
+    "nombre": "Cobertura metálica · I.E. Secundaria La Granja",
+    "titulo": "Licitación pública N.º 008-2026 – Cobertura metálica de la I.E. Secundaria La Granja",
+    "tipo": "Licitación pública · Primera convocatoria",
+    "fecha": "2026-07-21",
+    "fechaVisible": "21 jul 2026",
+    "descripcion": "Proyecto destinado a mejorar la infraestructura deportiva de la I.E. Secundaria La Granja mediante la construcción de una cobertura metálica sobre la losa deportiva, graderías de concreto, malla galvanizada lateral, instalaciones eléctricas y sistema de evacuación de aguas pluviales.",
+    "flyerRespaldo": {
+      "proceso": "Licitación pública N.º",
+      "codigo": "008-2026",
+      "color": ""
+    },
+    "documentos": [
+      {
+        "nombre": "Bases",
+        "archivo": "01-bases.pdf",
+        "fecha": "21 jul 2026"
+      },
+      {
+        "nombre": "Términos de referencia",
+        "archivo": "02-terminos-de-referencia.pdf",
+        "fecha": "21 jul 2026"
+      },
+      {
+        "nombre": "Acta de otorgamiento de buena pro",
+        "archivo": "03-acta-buena-pro.pdf",
+        "fecha": "26 ago 2026"
+      }
+    ],
+    "sinMostrar": {
+      "presentacionDeOfertas": "17 ago 2026",
+      "buenaPro": "26 ago 2026",
+      "ubicacion": "Centro poblado La Granja, Querocoto",
+      "montoReferencial": "S/ 918 182,79",
+      "plazo": "90 días calendario",
+      "adjudicado": "Consorcio Educativo La Granja (Corporación La Granja S.A.C., 80 %, y Construcciones e Inversiones Villamar S.A.C., 20 %)",
+      "postores": [
+        {
+          "nombre": "Consorcio Educativo La Granja",
+          "puntaje": "110,00"
+        },
+        {
+          "nombre": "Consorcio La Granja Alto Paltic",
+          "puntaje": "110,00"
+        }
+      ],
+      "desempate": "sorteo público el 26 ago 2026, en presencia del juez de paz de Querocoto."
+    }
+  },
+  {
+    "slug": "cobertura-primaria-la-granja",
+    "carpeta": "06-cobertura-primaria-la-granja",
+    "estado": "Finalizada",
+    "nombre": "Cobertura metálica · I.E. Primaria La Granja",
+    "titulo": "Licitación pública N.º 007-2026 – Cobertura metálica de la I.E. Primaria La Granja",
+    "tipo": "Licitación pública · Primera convocatoria",
+    "fecha": "2026-07-21",
+    "fechaVisible": "21 jul 2026",
+    "descripcion": "Proyecto destinado al mejoramiento de la infraestructura deportiva de la I.E. Primaria La Granja mediante la construcción de una cobertura metálica que permitirá proteger a estudiantes y docentes durante el desarrollo de actividades académicas, deportivas, recreativas y culturales.",
+    "flyerRespaldo": {
+      "proceso": "Licitación pública N.º",
+      "codigo": "007-2026",
+      "color": "lima"
+    },
+    "documentos": [
+      {
+        "nombre": "Bases integradas",
+        "archivo": "01-bases-integradas.pdf",
+        "fecha": "17 ago 2026"
+      },
+      {
+        "nombre": "Términos de referencia",
+        "archivo": "02-terminos-de-referencia.pdf",
+        "fecha": "21 jul 2026"
+      },
+      {
+        "nombre": "Acta de otorgamiento de buena pro",
+        "archivo": "03-acta-buena-pro.pdf",
+        "fecha": "7 set 2026"
+      }
+    ],
+    "sinMostrar": {
+      "presentacionDeOfertas": "20 ago 2026",
+      "buenaPro": "7 set 2026",
+      "ubicacion": "Centro poblado La Granja, Querocoto",
+      "montoReferencial": "S/ 823 159,90",
+      "montoAdjudicado": "S/ 782 001,91",
+      "plazo": "90 días calendario",
+      "adjudicado": "Consorcio Santa Fe (Servicios Generales del Río La Granja S.A.C., 50 %, y 4BM Obras, Bienes y Servicios S.A.C., 50 %)",
+      "postores": [
+        {
+          "nombre": "Consorcio Santa Fe",
+          "puntaje": "107,50"
+        },
+        {
+          "nombre": "Consorcio Ejecutor Río Bravo",
+          "puntaje": "107,50"
+        },
+        {
+          "nombre": "Consorcio Faiba Quero",
+          "puntaje": "107,50"
+        },
+        {
+          "nombre": "Consorcio Guevara Jara",
+          "puntaje": "107,50"
+        },
+        {
+          "nombre": "Consorcio Señor de los Milagros",
+          "puntaje": "107,50"
+        }
+      ],
+      "desempate": "sorteo público el 4 set 2026 entre Santa Fe, Ejecutor Río Bravo y Faiba Quero."
+    }
+  },
+  {
+    "slug": "cobertura-primaria-la-pampa",
+    "carpeta": "07-cobertura-primaria-la-pampa",
+    "estado": "Finalizada",
+    "nombre": "Cobertura metálica · I.E. Primaria La Pampa",
+    "titulo": "Comparativo de precios N.º 002-2026 – 2.ª convocatoria – Cobertura metálica de la I.E. Primaria La Pampa",
+    "tipo": "Comparativo de precios · Segunda convocatoria",
+    "fecha": "2026-07-20",
+    "fechaVisible": "20 jul 2026",
+    "descripcion": "Proyecto orientado a la construcción de una cobertura metálica sobre la losa deportiva de la I.E. Primaria La Pampa, con el objetivo de proteger a los estudiantes durante el desarrollo de actividades deportivas, recreativas y educativas. La obra contempla cimentaciones de concreto armado, estructura metálica, cobertura de Aluzinc, instalaciones eléctricas y evacuación de aguas pluviales.",
+    "flyerRespaldo": {
+      "proceso": "Comparativo de precios N.º",
+      "codigo": "002-2026",
+      "color": ""
+    },
+    "documentos": [
+      {
+        "nombre": "Términos de referencia",
+        "archivo": "02-terminos-de-referencia.pdf",
+        "fecha": "20 jul 2026"
+      },
+      {
+        "nombre": "Acta de otorgamiento de buena pro",
+        "archivo": "03-acta-buena-pro.pdf",
+        "fecha": "12 ago 2026"
+      }
+    ],
+    "sinMostrar": {
+      "presentacionDeOfertas": "6 ago 2026",
+      "buenaPro": "12 ago 2026",
+      "ubicacion": "Centro poblado La Pampa, Querocoto",
+      "montoReferencial": "S/ 492 838,62",
+      "plazo": "90 días calendario",
+      "adjudicado": "Consorcio Andino (Servicios Múltiples Valle La Pampa E.I.R.L. y PROSOLVA E.I.R.L.)",
+      "postores": [
+        {
+          "nombre": "Consorcio Andino",
+          "puntaje": "107,50"
+        },
+        {
+          "nombre": "Consorcio Nueva Visión La Pampa",
+          "puntaje": "106,26"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "local-multiusos-santa-isabel",
+    "carpeta": "08-local-multiusos-santa-isabel",
+    "estado": "Finalizada",
+    "nombre": "Local multiusos · Santa Isabel, Paraguay",
+    "titulo": "Licitación pública N.º 004-2026 – Local multiusos en Santa Isabel, Paraguay",
+    "tipo": "Licitación pública · Primera convocatoria",
+    "fecha": "2026-06-24",
+    "fechaVisible": "24 jun 2026",
+    "descripcion": "Proyecto destinado a la construcción de un local multiusos para fortalecer los servicios sociales dirigidos a la población vulnerable del sector Santa Isabel. La infraestructura contempla cobertura metálica, graderías, servicios higiénicos, camerinos, almacén, instalaciones sanitarias, eléctricas y obras complementarias.",
+    "flyerRespaldo": {
+      "proceso": "Licitación pública N.º",
+      "codigo": "004-2026",
+      "color": "amarillo"
+    },
+    "documentos": [
+      {
+        "nombre": "Bases",
+        "archivo": "01-bases.pdf",
+        "fecha": "24 jun 2026"
+      },
+      {
+        "nombre": "Términos de referencia",
+        "archivo": "02-terminos-de-referencia.pdf",
+        "fecha": "24 jun 2026"
+      },
+      {
+        "nombre": "Acta de otorgamiento de buena pro",
+        "archivo": "03-acta-buena-pro.pdf",
+        "fecha": "3 ago 2026"
+      }
+    ],
+    "sinMostrar": {
+      "presentacionDeOfertas": "21 jul 2026",
+      "buenaPro": "3 ago 2026",
+      "ubicacion": "Sector Santa Isabel, localidad Paraguay, Querocoto",
+      "montoReferencial": "S/ 1 049 484,50",
+      "plazo": "120 días calendario",
+      "adjudicado": "Consorcio Jaruf (Constructora y Consultora JARUF E.I.R.L., Inversiones Zamora Rufasto E.I.R.L. y Corporación NEBUSI S.A.C.)",
+      "puntaje": "107,50"
+    }
+  }
+]

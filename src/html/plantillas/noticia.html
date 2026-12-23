@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es-PE" data-pagina="noticia">
+<head>
+  <title>{{titulo}} · Asociación Fondo Social La Granja</title>
+  <meta name="description" content="{{bajada}}">
+  <!-- incluir: parciales/head.html -->
+</head>
+<body class="con-cabecera-clara">
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <!-- incluir: parciales/cabecera.html -->
+  <!-- incluir: parciales/menu-movil.html -->
+  <!-- incluir: parciales/buscador.html -->
+
+  <!-- construir.mjs crea una página por cada noticia de src/datos/noticias.json con esta plantilla -->
+  <main id="contenido">
+    <article class="noticia">
+      <header class="noticia__encabezado contenedor">
+        <span class="etiqueta etiqueta--verde">Noticia</span>
+        <h1 class="noticia__titulo titulo-resorte" data-entrada>{{titulo}}</h1>
+        <ul class="noticia__datos">
+          <li><img src="/assets/iconos/dato-fecha.svg" alt="" width="16" height="16"> <time datetime="{{fecha}}">{{fechaVisible}}</time></li>
+          <li><img src="/assets/iconos/dato-lugar.svg" alt="" width="16" height="16"> {{lugar}}</li>
+          <li><img src="/assets/iconos/dato-lectura.svg" alt="" width="16" height="16"> {{minutos}} min de lectura</li>
+        </ul>
+        <div class="noticia__bajada sube" data-entrada>
+          <p>{{bajada}}</p>
+        </div>
+      </header>
+
+      <div class="noticia__portada contenedor">
+        <div class="noticia__foto foto foto--crece" data-desde-carga>
+          <img {{portada}} alt="{{portadaAlt}}" sizes="(min-width: 1024px) 90vw, 100vw" fetchpriority="high">
+          <img class="hoja hoja--abajo" src="/assets/imagenes/inicio/hoja.webp" alt="" width="840" height="560" data-viento>
+          <img class="hoja hoja--arriba" src="/assets/imagenes/inicio/hoja.webp" alt="" width="840" height="560" data-viento>
+        </div>
+      </div>
+
+      <div class="noticia__cuerpo contenedor">
+{{cuerpo}}
+
+        <!-- incluir: parciales/compartir.html -->
+      </div>
+    </article>
+
+    <!-- incluir: parciales/otras-noticias.html -->
+
+    <!-- incluir: parciales/cta-mesa-de-partes.html -->
+  </main>
+  <!-- incluir: parciales/visor-galeria.html {"de": "de la noticia"} -->
+  <!-- incluir: parciales/footer.html -->
+  <!-- incluir: parciales/aviso-cookies.html -->
+</body>
+</html>

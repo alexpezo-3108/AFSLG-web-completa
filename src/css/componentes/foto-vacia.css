@@ -1,0 +1,17 @@
+/* Lugar de una foto que todavía no llega */
+.foto-vacia {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(160deg, rgb(168 181 150), rgb(122 142 108));
+  container-type: size;
+}
+
+.foto-vacia::before {
+  width: min(24cqw, 24cqh, 97px);
+  aspect-ratio: 97 / 167;
+  background: url('/assets/logos/orquidea-blanca.png') center / contain no-repeat;
+  opacity: .4;
+  content: '';
+}

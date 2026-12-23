@@ -1,0 +1,144 @@
+/* Página no encontrada: ocupa toda la pantalla y no lleva footer */
+.no-encontrada {
+  --angulo: 251deg;
+  position: relative;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  justify-items: center;
+  gap: 40px;
+  min-height: 100svh;
+  padding: 128px 30px 28px;
+  overflow: clip;
+  background:
+    url('/assets/iconos/rayas.svg') 0 0 / 4px,
+    linear-gradient(var(--angulo), #a69d24 24.2%, #123f27 52.8%, #0b2b1c 75.8%);
+  color: var(--blanco);
+  text-align: center;
+}
+
+.no-encontrada__texto,
+.no-encontrada__pie {
+  position: relative;
+  z-index: 2;
+}
+
+.no-encontrada__texto {
+  align-self: center;
+  max-width: 640px;
+}
+
+.no-encontrada__numero {
+  color: var(--lima);
+  font: 800 32px/1.25 var(--titulos);
+  letter-spacing: -.02em;
+}
+
+.no-encontrada__texto h1 {
+  margin-block: 14px;
+}
+
+.no-encontrada__bajada {
+  color: rgb(255 255 255 / .8);
+  font-weight: 600;
+  letter-spacing: -.03em;
+}
+
+.no-encontrada__acciones {
+  display: grid;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.no-encontrada__pie {
+  color: rgb(255 255 255 / .7);
+  font-size: 13px;
+  letter-spacing: -.01em;
+  text-wrap: balance;
+}
+
+.no-encontrada__ondas {
+  position: absolute;
+  right: -210px;
+  bottom: -70px;
+  width: 340px;
+  height: 250px;
+  rotate: 168deg;
+  pointer-events: none;
+}
+
+.no-encontrada .hoja--abajo {
+  bottom: 40px; /* sobre el pie, que ocupa casi todo el ancho */
+  left: -34px;
+  width: 116px;
+}
+
+.no-encontrada .hoja--arriba {
+  top: 96px;
+  right: -34px;
+  width: 120px;
+  transform: rotate(180deg);
+}
+
+/* En celulares bajos no queda sitio para la hoja entre los botones y el pie */
+@media (max-width: 639px) and (max-height: 639px) {
+  .no-encontrada .hoja--abajo {
+    display: none;
+  }
+}
+
+@media (min-width: 640px) {
+  .no-encontrada .hoja--abajo {
+    bottom: -12px;
+    width: 200px;
+  }
+
+  .no-encontrada .hoja--arriba {
+    right: -45px;
+    width: 190px;
+  }
+
+  .no-encontrada__acciones {
+    display: flex;
+    justify-content: center;
+  }
+}
+
+@media (min-width: 1024px) {
+  .no-encontrada {
+    --angulo: 220deg;
+    padding-top: 148px;
+  }
+
+  .no-encontrada__texto h1 {
+    margin-block: 16px;
+  }
+
+  .no-encontrada__bajada {
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.6;
+  }
+
+  .no-encontrada__acciones {
+    margin-top: 36px;
+  }
+
+  .no-encontrada__ondas {
+    right: -6.8%;
+    bottom: -122px;
+    width: 100%;
+    height: 260px;
+  }
+
+  .no-encontrada .hoja--abajo {
+    bottom: -20px;
+    left: -50px;
+    width: 270px;
+  }
+
+  .no-encontrada .hoja--arriba {
+    top: 20px;
+    right: -60px;
+    width: 270px;
+  }
+}

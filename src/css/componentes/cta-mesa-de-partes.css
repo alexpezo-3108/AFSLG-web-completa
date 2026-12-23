@@ -1,0 +1,163 @@
+.cta-mesa {
+  position: relative;
+  padding: 0 16px 56px;
+  overflow: clip;
+  background: var(--crema-suave);
+}
+
+.cta-mesa .hoja--abajo {
+  bottom: -16px;
+  left: -47px;
+  width: 147px;
+}
+
+.cta-mesa .hoja--arriba {
+  top: 0;
+  right: -35px;
+  width: 119px;
+  transform: rotate(180deg);
+}
+
+.cta-mesa__cuadro {
+  position: relative;
+  max-width: 560px;
+  margin-inline: auto;
+  padding: 36px 22px 0;
+  color: var(--blanco);
+}
+
+.cta-mesa__fondo {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  border-radius: 16px;
+}
+
+.cta-mesa__fondo img:first-child {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cta-mesa__fondo::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgb(23 51 31), rgb(23 51 31 / .92) 45%, rgb(23 51 31 / .25) 75%, rgb(23 51 31 / 0));
+  content: '';
+}
+
+.cta-mesa__lineas {
+  display: none;
+}
+
+.cta-mesa__texto {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+
+.cta-mesa__texto p {
+  font-weight: 600;
+  letter-spacing: -.03em;
+  text-shadow: 0 1px 6px rgb(5 15 8 / .35);
+}
+
+.cta-mesa__texto .boton {
+  display: flex;
+}
+
+.cta-mesa__personas {
+  position: relative;
+  width: 100%;
+  max-width: 340px;
+  height: auto;
+  margin: 16px auto 0;
+}
+
+@media (max-width: 359px) {
+  .cta-mesa__cuadro {
+    padding-inline: 14px;
+  }
+
+  .cta-mesa .boton--principal {
+    gap: 6px;
+    padding-left: 12px;
+    font-size: 14px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .cta-mesa {
+    padding: 80px 32px 64px;
+  }
+
+  .cta-mesa .hoja--abajo {
+    bottom: 0;
+    left: -61px;
+    width: 236px;
+  }
+
+  .cta-mesa .hoja--arriba {
+    top: 18px;
+    right: -56px;
+    width: 236px;
+  }
+
+  .cta-mesa__cuadro {
+    display: flex;
+    align-items: center;
+    max-width: calc(var(--ancho-maximo) + 32px);
+    height: 460px;
+    padding: 0 0 0 64px;
+  }
+
+  .cta-mesa__fondo img:first-child {
+    object-position: 77% 88%;
+  }
+
+  .cta-mesa__fondo::after {
+    background:
+      linear-gradient(90deg, rgb(8 20 13 / .75), rgb(8 20 13 / .55) 35%, rgb(8 20 13 / 0) 58%),
+      linear-gradient(180deg, rgb(0 0 0 / 0), rgb(0 0 0 / .32));
+  }
+
+  .cta-mesa__fondo .cta-mesa__lineas {
+    position: absolute;
+    bottom: -114px;
+    left: 0;
+    display: block;
+    height: auto;
+  }
+
+  .cta-mesa__texto {
+    gap: 20px;
+    width: min(639px, 50vw);
+  }
+
+  /* Mismo tamaño que el título de "¿Qué es?", que se ajusta al ancho y al alto de la ventana */
+  .cta-mesa__texto .titulo-seccion {
+    font-size: max(34px, min(46px, 100vw * 46 / 1440, 100svh * 46 / 900));
+  }
+
+  .cta-mesa__texto p {
+    max-width: 480px;
+    font-size: 17px;
+    line-height: 1.54;
+  }
+
+  .cta-mesa__texto .boton {
+    display: inline-flex;
+    margin-top: 12px;
+  }
+
+  /* Las personas salen por arriba del cuadro */
+  .cta-mesa__personas {
+    position: absolute;
+    right: 4%;
+    bottom: 0;
+    width: min(560px, 40vw);
+    max-width: none;
+    margin: 0;
+  }
+}

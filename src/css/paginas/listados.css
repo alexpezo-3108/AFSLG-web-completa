@@ -1,0 +1,130 @@
+/* Páginas que listan: encabezado centrado, filtros y grilla de tarjetas */
+.encabezado {
+  padding-top: 160px;
+  padding-bottom: 108px;
+  text-align: center;
+}
+
+.encabezado__titulo {
+  color: var(--verde-noche);
+  font-family: var(--titulos);
+  font-size: clamp(34px, 11.7vw, 44px); /* "Convocatorias" entra completo en celulares angostos */
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -.02em;
+}
+
+.encabezado__bajada {
+  margin-top: 16px;
+  font-weight: 600;
+  letter-spacing: -.03em;
+}
+
+.encabezado__bajada strong {
+  color: var(--verde-noche);
+  font-weight: 700;
+}
+
+.destacadas {
+  margin-top: 36px;
+}
+
+.ultimo {
+  margin-top: 36px;
+}
+
+.ultimo[hidden] {
+  display: none;
+}
+
+.publicaciones {
+  padding-top: var(--seccion-arriba);
+  padding-bottom: 80px;
+  scroll-margin-top: 24px;
+}
+
+/* Con un filtro elegido, o en Convocatorias, no hay destacadas ni título: la grilla va justo debajo de los filtros */
+.publicaciones--directa,
+.publicaciones.es-filtrada {
+  padding-top: 8px;
+}
+
+/* Cuántas se ven, solo en móvil */
+.publicaciones__cuenta {
+  margin-top: 12px;
+  font-size: 13px;
+  letter-spacing: -.01em;
+}
+
+.publicaciones[hidden] {
+  display: none;
+}
+
+.publicaciones__grilla {
+  display: grid;
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.sin-resultados--pagina {
+  max-width: 560px;
+  min-height: 420px;
+  margin-inline: auto;
+  justify-content: center;
+  color: var(--verde-noche);
+}
+
+@media (min-width: 640px) {
+  .publicaciones__grilla {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 1024px) {
+  .encabezado {
+    padding-top: 252px;
+    padding-bottom: 152px;
+  }
+
+  .encabezado__titulo {
+    font-size: 64px;
+  }
+
+  .encabezado__bajada {
+    max-width: 620px;
+    margin-inline: auto;
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.6;
+    letter-spacing: -.01em;
+  }
+
+  .destacadas,
+  .ultimo {
+    margin-top: 56px;
+  }
+
+  .publicaciones {
+    padding-top: 120px;
+    padding-bottom: 120px;
+  }
+
+  .publicaciones--directa,
+  .publicaciones.es-filtrada {
+    padding-top: 16px;
+  }
+
+  .publicaciones__cuenta {
+    display: none;
+  }
+
+  .publicaciones__grilla {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 40px;
+  }
+
+  .sin-resultados--pagina {
+    min-height: 600px;
+  }
+}

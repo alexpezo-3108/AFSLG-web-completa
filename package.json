@@ -1,0 +1,12 @@
+{
+  "name": "afslg-web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Web de la Asociación Fondo Social La Granja",
+  "scripts": {
+    "dev": "node construir.mjs --dev",
+    "build": "node construir.mjs"
+  },
+  "engines": { "node": ">=20" }
+}

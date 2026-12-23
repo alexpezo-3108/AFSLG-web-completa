@@ -1,0 +1,40 @@
+/* Ruta de la página: Inicio / Proyectos / Título. Solo va en los detalles de convocatoria y proyecto */
+.migas ol {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  padding: 0;
+  color: var(--gris-texto);
+  font-size: 13px;
+  line-height: 20px;
+  letter-spacing: -.01em;
+  list-style: none;
+}
+
+.migas li {
+  flex: none;
+}
+
+/* El último se corta si no entra */
+.migas li:last-child {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--verde-noche);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.migas li + li::before {
+  margin-right: 6px;
+  color: var(--gris-texto);
+  content: '/';
+}
+
+@media (hover: hover) {
+  .migas a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+  }
+}

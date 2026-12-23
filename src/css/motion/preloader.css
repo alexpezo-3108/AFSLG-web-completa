@@ -1,0 +1,133 @@
+/* Preloader de Inicio. La línea de tiempo está en preloader.js */
+.preloader {
+  --foto-ancho: 260px;
+  --foto-alto: calc(var(--foto-ancho) * .6615);
+  --hueco: 12px;
+  --hoja: 210px;
+  --lineas: 260px;
+  --trazo: 1.66; /* en unidades del dibujo: .6 px en pantalla */
+  position: fixed;
+  z-index: 10;
+  inset: 0;
+  display: none;
+  overflow: clip;
+  background: var(--verde-bosque);
+}
+
+.con-preloader .preloader {
+  display: block;
+}
+
+/* La foto del hero es la misma de la cadena: por eso el hero va encima del verde */
+.con-preloader .hero {
+  z-index: 11;
+  background: none;
+}
+
+.con-preloader .hero__foto,
+.con-preloader .hero__velo {
+  visibility: hidden;
+}
+
+.con-preloader.esta-en-marcha .hero__foto:first-child,
+.con-preloader.esta-en-marcha .hero__velo {
+  visibility: visible;
+}
+
+.con-preloader .cabecera:not(.esta-visible) {
+  transform: translateY(-101%);
+}
+
+.con-preloader .hero__pie:not(.esta-visible) {
+  transform: translateY(101%);
+}
+
+.con-movimiento .hero__pie.esta-visible {
+  transition: transform var(--t-largo) var(--curva-entrada);
+}
+
+.preloader__grupo {
+  position: absolute;
+  top: calc(50% - var(--foto-alto) / 2);
+  display: flex;
+  gap: var(--hueco);
+}
+
+.preloader__grupo--antes {
+  right: calc(50% + var(--foto-ancho) / 2 + var(--hueco));
+}
+
+.preloader__grupo--despues {
+  left: calc(50% + var(--foto-ancho) / 2 + var(--hueco));
+}
+
+.preloader__foto {
+  flex: none;
+  width: var(--foto-ancho);
+  height: var(--foto-alto);
+  border-radius: var(--radio);
+  object-fit: cover;
+}
+
+/* Van detrás de las fotos. preloader.js repite la línea y la dibuja desde el borde de la pantalla */
+.preloader__lineas {
+  position: absolute;
+  width: var(--lineas);
+  height: auto;
+  overflow: visible;
+  stroke: rgb(170 204 74 / .42);
+  stroke-width: var(--trazo);
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: 1.01;
+}
+
+.preloader__lineas--arriba {
+  top: calc(var(--lineas) * -.1512);
+  left: 0;
+  scale: -1 1;
+}
+
+.preloader__lineas--abajo {
+  right: 0;
+  bottom: calc(var(--lineas) * -.1368);
+  scale: 1 -1;
+}
+
+.preloader__hoja {
+  position: absolute;
+  width: var(--hoja);
+  height: auto;
+}
+
+.preloader__hoja--abajo {
+  bottom: calc(var(--hoja) * -.053);
+  left: calc(var(--hoja) * -.12);
+}
+
+.preloader__hoja--arriba {
+  top: calc(var(--hoja) * -.053);
+  right: calc(var(--hoja) * -.12);
+  rotate: 180deg;
+}
+
+@media (min-width: 640px) {
+  .preloader {
+    --foto-ancho: 330px;
+    --hueco: 16px;
+    --hoja: 300px;
+    --lineas: 440px;
+    --trazo: 1;
+  }
+}
+
+/* A partir de 1440 px la cadena crece con la pantalla */
+@media (min-width: 1024px) {
+  .preloader {
+    --foto-ancho: clamp(400px, 27.78vw, 640px);
+    --foto-alto: calc(var(--foto-ancho) * .66);
+    --hueco: 20px;
+    --hoja: clamp(340px, 29.17vw, 640px);
+    --lineas: 50.07vw;
+    --trazo: .65;
+  }
+}

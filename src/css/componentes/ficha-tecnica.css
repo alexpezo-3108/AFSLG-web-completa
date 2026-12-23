@@ -1,0 +1,135 @@
+.ficha-tecnica__titulo {
+  color: var(--verde-noche);
+  font-family: var(--titulos);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.22;
+  letter-spacing: -.02em;
+}
+
+.ficha-tecnica__datos {
+  display: grid;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.ficha-tecnica__dato {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  padding: 16px;
+  border: 1px solid var(--linea);
+  border-radius: var(--radio);
+  background: var(--blanco);
+}
+
+.ficha-tecnica__dato dt img {
+  flex: none;
+  box-sizing: border-box;
+  width: 36px;
+  height: 36px;
+  padding: 8px;
+  border-radius: 999px;
+  background: rgb(50 80 42 / .1);
+}
+
+.ficha-tecnica__dato dt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 15px;
+  letter-spacing: -.01em;
+}
+
+.ficha-tecnica__valor {
+  color: var(--verde-noche);
+  font-family: var(--titulos);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.22;
+  letter-spacing: -.02em;
+}
+
+.ficha-tecnica__nota {
+  opacity: .85;
+  font-size: 13px;
+  letter-spacing: -.01em;
+}
+
+.ficha-tecnica__dato--estado,
+.ficha-tecnica__dato--estado .ficha-tecnica__valor {
+  color: var(--blanco);
+}
+
+.ficha-tecnica__dato--estado {
+  border-color: var(--verde-bosque);
+  background: var(--verde-bosque);
+}
+
+.ficha-tecnica__dato--estado dt img {
+  background: var(--lima);
+}
+
+.ficha-tecnica__dato--en-ejecucion dt img {
+  background: var(--amarillo);
+}
+
+/* El enlace cubre todo el recuadro */
+.ficha-tecnica__valor a::after {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radio);
+  content: '';
+}
+
+.ficha-tecnica__valor a:focus-visible {
+  outline: none;
+}
+
+.ficha-tecnica__valor a:focus-visible::after {
+  outline: 2px solid var(--lima);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .ficha-tecnica__valor a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 5px;
+  }
+}
+
+@media (min-width: 640px) {
+  .ficha-tecnica__datos {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .ficha-tecnica__dato--ancho {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 1024px) {
+  /* Acompaña mientras se lee, debajo del navbar */
+  .ficha-tecnica {
+    position: sticky;
+    top: 104px;
+  }
+
+  .ficha-tecnica__titulo {
+    font-size: 20px;
+  }
+
+  .ficha-tecnica__dato {
+    gap: 4px 8px;
+    padding: 20px;
+  }
+
+  .ficha-tecnica__valor {
+    margin-top: 12px;
+    font-size: 24px;
+  }
+}
