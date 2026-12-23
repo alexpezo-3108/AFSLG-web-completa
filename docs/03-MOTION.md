@@ -241,7 +241,7 @@ Cuadros 1313:15066 y 1313:15088. Largo total: 240 % de la pantalla. Aprobado por
 
 | Avance | Qué pasa |
 |---|---|
-| 0–12 % | Las tres fotos grandes y el título abajo |
+| 0–12 % | Las tres fotos grandes y el título abajo, ya visible al llegar, sin el resorte de los títulos (pedido por NERD) |
 | 12–65 % | Las fotos se recogen a los lados |
 | 10–34 % | El título sale por el borde izquierdo, en línea recta |
 | 36–64 % | El título entra desde la derecha, desde detrás de la foto grande, hasta su lugar |
